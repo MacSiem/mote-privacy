@@ -70,7 +70,7 @@
     </div>
 
 <h1>Privacy Policy — Mote</h1>
-<p>Last updated: 2026-08-12 · Effective date: 2026-05-06</p>
+<p>Last updated: 2026-12-02 · Effective date: 2026-05-06</p>
 <h2>1. Who we are</h2>
 <p><strong>Mote</strong> is a mobile app for couples that helps share everyday moments of appreciation between partners. Privacy is the foundation of the product: data is <strong>end-to-end encrypted</strong>, the app is <strong>offline-first</strong>, and most content never leaves your device in a form readable by anyone other than you and your partner.</p>
 <p><strong>Data controller:</strong> Maciej Siemiński — the developer of Mote. <strong>Contact:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -150,6 +150,9 @@
 <p><strong>Sign out</strong> only removes the local session and disables cloud backup on that device. It is not an account-deletion action.</p>
 <p><strong>Delete account</strong>, used while online, sends an authenticated deletion request to the Mote service and then clears the local account, encryption material and app data. If the device was offline or the request could not be confirmed, contact <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> to confirm server-side deletion.</p>
 <p>Uninstalling the app removes app-local data according to the operating system, but does not by itself guarantee deletion of a signed-in server account or encrypted backup.</p>
+<h3 id="remote-notifications">3.11 Notifications and app updates</h3>
+<p>Reminders are scheduled on your device. For notifications from your partner, Mote sends an Expo push token, pair and user identifiers, and your language to its pairing service. Expo and Apple (APNs) or Google (FCM) deliver remote notifications. In versions with an app updates switch, you can separately turn update notifications on or off in Settings.</p>
+<p>When you turn on app update notifications, the app sends its notification service an Expo push token, a random installation identifier, language, platform, app version, build number, release channel, update category and Premium status. Turning this option off requests removal of the registration once connected. You can also revoke notification permission in your system settings.</p>
 <h2>4. Why we process this data (purposes)</h2>
 <ul>
 <li><strong>Run the app on your device</strong> — local storage and (where present) encryption let your data persist between sessions.</li>
@@ -248,5 +251,6 @@
 
     <footer>© 2026 Maciej Siemiński · <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> · <a href="https://macsiem.github.io/mote-privacy/">macsiem.github.io/mote-privacy/</a></footer>
 </div>
+<p><a href="../terms/#en">Terms of Service (PL / EN)</a></p>
 </body>
 </html>

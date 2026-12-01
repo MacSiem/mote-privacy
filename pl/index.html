@@ -70,7 +70,7 @@
     </div>
 
 <h1>Polityka prywatności — Mote</h1>
-<p>Ostatnia aktualizacja: 2026-08-12 · Data wejścia w życie: 2026-05-06</p>
+<p>Ostatnia aktualizacja: 2026-12-02 · Data wejścia w życie: 2026-05-06</p>
 <h2>1. Kim jesteśmy</h2>
 <p><strong>Mote</strong> to aplikacja mobilna dla par, która pomaga dzielić się codziennymi momentami docenienia partnera. Prywatność jest fundamentem produktu: dane są <strong>szyfrowane end-to-end</strong>, aplikacja działa <strong>offline-first</strong>, a większość treści nigdy nie opuszcza Twojego urządzenia w formie czytelnej dla kogokolwiek poza Tobą i Twoją parą.</p>
 <p><strong>Administrator danych:</strong> Maciej Siemiński — twórca aplikacji Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -150,6 +150,9 @@
 <p><strong>Wyloguj</strong> usuwa tylko lokalną sesję i wyłącza kopię w chmurze na tym urządzeniu. Nie jest to usunięcie konta.</p>
 <p><strong>Usuń konto</strong>, użyte podczas połączenia z internetem, wysyła uwierzytelnione żądanie usunięcia do usługi Mote, a następnie czyści lokalne konto, materiał szyfrujący i dane aplikacji. Jeśli urządzenie było offline albo nie udało się potwierdzić żądania, napisz na <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>, aby potwierdzić usunięcie danych serwerowych.</p>
 <p>Odinstalowanie aplikacji usuwa dane lokalne zgodnie z działaniem systemu, ale samo w sobie nie gwarantuje usunięcia zalogowanego konta ani szyfrowanej kopii na serwerze.</p>
+<h3 id="remote-notifications">3.11 Powiadomienia i aktualizacje</h3>
+<p>Przypomnienia są planowane na urządzeniu. Do powiadomień od sparowanej osoby Mote przekazuje token Expo, identyfikator pary i użytkownika oraz język do usługi parowania. Powiadomienia dostarczają Expo i Apple (APNs) lub Google (FCM). Powiadomienia o aktualizacjach możesz osobno włączyć i wyłączyć w Ustawieniach w wersjach z tym przełącznikiem.</p>
+<p>Po włączeniu powiadomień o aktualizacjach aplikacja przesyła do usługi powiadomień token Expo, losowy identyfikator instalacji, język, platformę, wersję aplikacji, numer kompilacji, kanał wydania, kategorię aktualizacji i stan Premium. Wyłączenie tej opcji powoduje żądanie wyrejestrowania po uzyskaniu połączenia. Uprawnienie do powiadomień możesz także cofnąć w ustawieniach systemowych.</p>
 <h2>4. W jakim celu przetwarzamy te dane</h2>
 <ul>
 <li><strong>Uruchamianie aplikacji na Twoim urządzeniu</strong> — lokalna pamięć i (gdy ma to zastosowanie) szyfrowanie pozwalają zachować dane między sesjami.</li>
@@ -248,5 +251,6 @@
 
     <footer>© 2026 Maciej Siemiński · <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> · <a href="https://macsiem.github.io/mote-privacy/">macsiem.github.io/mote-privacy/</a></footer>
 </div>
+<p><a href="../terms/#pl">Regulamin (PL / EN)</a></p>
 </body>
 </html>
