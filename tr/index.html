@@ -96,7 +96,7 @@
 <li>cihaz bilgisi (model, işletim sistemi sürümü, yerel ayar),</li>
 <li>uygulama sürümü ve yapı numarası.</li>
 </ul>
-<p>Sentry yapılandırıldığında çökme ve hata tanı bilgilerini, örneğin yığın izlerini ve cihaz ile uygulama bilgilerini alır. Uygulama hassas alanları kaldırmaya çalışır ancak tanı bilgilerinin kişisel veri içermediğini garanti edemez. Saklama süresi Sentry yapılandırmasına bağlıdır.</p>
+<p>Sentry yapılandırıldığında çökme ve hata tanı bilgilerini, örneğin yığın izlerini ve cihaz ile uygulama bilgilerini alır. Uygulama hassas alanları kaldırmaya çalışır ancak tanı bilgilerinin kişisel veri içermediğini garanti edemez. Mote’un mevcut Sentry planında hata olayları 30 gün saklanır; diğer verilerin saklanması yapılandırmaya bağlıdır.</p>
 <h3 id="ads">3.4 Reklamcılık (Unity Ads)</h3>
 <p>Kişiselleştirilmiş reklamlar uygulamada ayrı bir seçim gerektirir. iOS’ta ayrıca App Tracking Transparency (ATT) sistem izni gerekir; tek başına ATT kişiselleştirmeye rıza değildir. Seçiminizi uygulamada değiştirebilirsiniz. Unity Ads reklam tanımlayıcılarını ve cihaz bilgilerini işleyebilir.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Gerçek zamanlı E2E mesajlar</td><td>Cloudflare rölesi (şifreli)</td><td>Yalnızca eşleştirilmiş cihaza teslim edilene kadar saklanır, sonra silinir</td></tr>
 <tr><td>Rastgele eşleştirme kimliği</td><td>Her iki cihaz + röle</td><td>Eşleştirmeyi kaldırana veya uygulama verilerini silene kadar</td></tr>
 <tr><td>Reklam Kimliği</td><td>Unity Ads sistemleri</td><td>Unity'ın saklama politikasına göre</td></tr>
-<tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Saklama süresi Sentry yapılandırmasına bağlıdır</td></tr>
+<tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Mote’un mevcut Sentry planında hata olayları 30 gün saklanır; diğer verilerin saklanması yapılandırmaya bağlıdır</td></tr>
 <tr><td>Uygulama İçi Satın Alma jetonu / makbuzu</td><td>Cihazınız + Apple / Google</td><td>Siz kaldırana kadar; Apple / Google, işlem kayıtlarını kendi politikalarına göre tutar</td></tr>
 <tr><td>Oturum JWT'si</td><td>Cihazınız (güvenli depolama)</td><td>En fazla 30 gün, son 7 gün içinde yenilenebilir; oturumu kapattığınızda kaldırılır</td></tr>
 <tr><td>Sağlayıcı bağlantısı, dahili hesap kaydı, yetkilendirme kaydı</td><td>Mote arka ucu (Cloudflare)</td><td>Siz Hesabı sil'i kullanana veya destekten silmelerini isteyene kadar</td></tr>

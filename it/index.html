@@ -96,7 +96,7 @@
 <li>informazioni sul dispositivo (modello, versione del sistema operativo, lingua/località),</li>
 <li>versione dell'app e numero di build.</li>
 </ul>
-<p>Quando Sentry è configurato, riceve dati diagnostici su arresti ed errori, come tracce e informazioni sul dispositivo e sull’app. L’app tenta di rimuovere i campi sensibili, ma non può garantire che i dati diagnostici non contengano dati personali. La conservazione dipende dalla configurazione di Sentry.</p>
+<p>Quando Sentry è configurato, riceve dati diagnostici su arresti ed errori, come tracce e informazioni sul dispositivo e sull’app. L’app tenta di rimuovere i campi sensibili, ma non può garantire che i dati diagnostici non contengano dati personali. Nel piano Sentry attuale di Mote, gli eventi di errore sono conservati per 30 giorni; la conservazione degli altri dati dipende dalla configurazione.</p>
 <h3 id="ads">3.4 Pubblicità (Unity Ads)</h3>
 <p>La pubblicità personalizzata richiede una scelta separata nell’app. Su iOS è necessaria anche l’autorizzazione di sistema App Tracking Transparency (ATT); ATT da sola non è consenso alla personalizzazione. Puoi cambiare scelta nell’app. Unity Ads può trattare identificatori pubblicitari e informazioni sul dispositivo.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Messaggi E2E in tempo reale</td><td>Relay Cloudflare (crittografato)</td><td>Conservati solo fino alla consegna al dispositivo abbinato, quindi cancellati</td></tr>
 <tr><td>ID di abbinamento casuale</td><td>Entrambi i dispositivi + relay</td><td>Fino a quando non annulli l'abbinamento o cancelli i dati dell'app</td></tr>
 <tr><td>ID Pubblicitario</td><td>Sistemi Unity Ads</td><td>Secondo la politica di conservazione di Unity</td></tr>
-<tr><td>Dati di crash Sentry</td><td>Sistemi Sentry</td><td>La conservazione dipende dalla configurazione di Sentry</td></tr>
+<tr><td>Dati di crash Sentry</td><td>Sistemi Sentry</td><td>Nel piano Sentry attuale di Mote, gli eventi di errore sono conservati per 30 giorni; la conservazione degli altri dati dipende dalla configurazione</td></tr>
 <tr><td>Token di acquisto / ricevuta IAP</td><td>Il tuo dispositivo + Apple / Google</td><td>Fino alla disinstallazione; Apple / Google conservano i registri delle transazioni secondo le proprie politiche</td></tr>
 <tr><td>JWT di sessione</td><td>Il tuo dispositivo (archiviazione sicura)</td><td>Fino a 30 giorni, rinnovabile durante gli ultimi 7 giorni; rimosso alla disconnessione</td></tr>
 <tr><td>Collegamento al provider, record dell'account interno, record di abilitazione</td><td>Backend di Mote (Cloudflare)</td><td>Fino a quando non utilizzi Elimina account o chiedi all'assistenza di eliminarlo</td></tr>

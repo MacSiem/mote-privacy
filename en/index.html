@@ -96,7 +96,7 @@
 <li>device info (model, OS version, locale),</li>
 <li>app version and build number.</li>
 </ul>
-<p>When configured, Sentry receives crash and error diagnostics, such as stack traces and device and app information. The app attempts to remove sensitive fields, but cannot guarantee that diagnostics contain no personal data. Retention depends on the Sentry service configuration.</p>
+<p>When configured, Sentry receives crash and error diagnostics, such as stack traces and device and app information. The app attempts to remove sensitive fields, but cannot guarantee that diagnostics contain no personal data. In Mote’s current Sentry plan, error events are retained for 30 days; retention of other data depends on the configuration.</p>
 <h3 id="ads">3.4 Advertising (Unity Ads)</h3>
 <p>Personalized advertising requires your separate choice in the app. On iOS, system App Tracking Transparency (ATT) permission is also required; ATT alone is not consent to personalized advertising. You can change your choice in the app. Unity Ads may process advertising identifiers and device information.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Real-time E2E messages</td><td>Cloudflare relay (encrypted)</td><td>Stored only until delivered to the paired device, then deleted</td></tr>
 <tr><td>Random pair ID</td><td>Both devices + relay</td><td>Until you unpair or delete app data</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads systems</td><td>Per Unity's retention policy</td></tr>
-<tr><td>Sentry crash data</td><td>Sentry systems</td><td>Retention depends on the Sentry service configuration</td></tr>
+<tr><td>Sentry crash data</td><td>Sentry systems</td><td>In Mote’s current Sentry plan, error events are retained for 30 days; retention of other data depends on the configuration</td></tr>
 <tr><td>IAP purchase token / receipt</td><td>Your device + Apple / Google</td><td>Until you uninstall; Apple / Google keep transaction records per their own policies</td></tr>
 <tr><td>Session JWT</td><td>Your device (secure storage)</td><td>Up to 30 days, refreshable during the final 7 days; removed when you sign out</td></tr>
 <tr><td>Provider link, internal account record, entitlement record</td><td>Mote backend (Cloudflare)</td><td>Until you use Delete account or ask support to delete it</td></tr>

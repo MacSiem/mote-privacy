@@ -96,7 +96,7 @@
 <li>informace o zařízení (model, verze OS, národní prostředí),</li>
 <li>verzi aplikace a číslo sestavení.</li>
 </ul>
-<p>Je-li Sentry nakonfigurováno, přijímá diagnostiku chyb a pádů, například trasování zásobníku a údaje o zařízení a aplikaci. Aplikace se snaží citlivá pole odstranit, ale nemůže zaručit, že diagnostika neobsahuje osobní údaje. Doba uchování závisí na konfiguraci Sentry.</p>
+<p>Je-li Sentry nakonfigurováno, přijímá diagnostiku chyb a pádů, například trasování zásobníku a údaje o zařízení a aplikaci. Aplikace se snaží citlivá pole odstranit, ale nemůže zaručit, že diagnostika neobsahuje osobní údaje. V současném tarifu Sentry pro Mote se události chyb uchovávají 30 dní; uchování ostatních dat závisí na nastavení.</p>
 <h3 id="ads">3.4 Reklama (Unity Ads)</h3>
 <p>Personalizovaná reklama vyžaduje samostatnou volbu v aplikaci. V iOS je navíc nutné systémové oprávnění App Tracking Transparency (ATT); samotné ATT není souhlasem s personalizací. Volbu můžete v aplikaci změnit. Unity Ads může zpracovávat reklamní identifikátory a údaje o zařízení.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>E2E zprávy v reálném čase</td><td>Relé Cloudflare (šifrované)</td><td>Uloženo pouze do doručení spárovanému zařízení, poté smazáno</td></tr>
 <tr><td>Náhodné ID páru</td><td>Obě zařízení + relé</td><td>Dokud neodpárujete nebo nesmažete data aplikace</td></tr>
 <tr><td>Reklamní ID</td><td>Systémy Unity Ads</td><td>Dle zásad uchování Unity</td></tr>
-<tr><td>Data o pádech Sentry</td><td>Systémy Sentry</td><td>Doba uchování závisí na konfiguraci Sentry</td></tr>
+<tr><td>Data o pádech Sentry</td><td>Systémy Sentry</td><td>V současném tarifu Sentry pro Mote se události chyb uchovávají 30 dní; uchování ostatních dat závisí na nastavení</td></tr>
 <tr><td>Token nákupu IAP / potvrzení</td><td>Vaše zařízení + Apple / Google</td><td>Dokud neodinstalujete; Apple / Google uchovávají záznamy transakcí dle svých zásad</td></tr>
 <tr><td>Token relace JWT</td><td>Vaše zařízení (bezpečné úložiště)</td><td>Až 30 dní, lze obnovit během posledních 7 dní; odstraněno při odhlášení</td></tr>
 <tr><td>Propojení s poskytovatelem, interní záznam účtu, záznam oprávnění</td><td>Backend Mote (Cloudflare)</td><td>Dokud nepoužijete možnost Smazat účet nebo nepožádáte podporu o smazání</td></tr>

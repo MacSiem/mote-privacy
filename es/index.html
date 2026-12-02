@@ -96,7 +96,7 @@
 <li>información del dispositivo (modelo, versión del sistema operativo, idioma),</li>
 <li>versión de la aplicación y número de compilación.</li>
 </ul>
-<p>Cuando Sentry está configurado, recibe diagnósticos de fallos y errores, como trazas e información del dispositivo y de la aplicación. La aplicación intenta eliminar campos sensibles, pero no puede garantizar que los diagnósticos no contengan datos personales. La conservación depende de la configuración de Sentry.</p>
+<p>Cuando Sentry está configurado, recibe diagnósticos de fallos y errores, como trazas e información del dispositivo y de la aplicación. La aplicación intenta eliminar campos sensibles, pero no puede garantizar que los diagnósticos no contengan datos personales. En el plan actual de Sentry de Mote, los eventos de error se conservan durante 30 días; la conservación de otros datos depende de la configuración.</p>
 <h3 id="ads">3.4 Publicidad (Unity Ads)</h3>
 <p>La publicidad personalizada requiere una elección independiente en la aplicación. En iOS también se necesita el permiso del sistema App Tracking Transparency (ATT); ATT por sí solo no es consentimiento para la personalización. Puede cambiar su elección en la aplicación. Unity Ads puede procesar identificadores publicitarios e información del dispositivo.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Mensajes E2E en tiempo real</td><td>Retransmisor de Cloudflare (cifrado)</td><td>Almacenado solo hasta ser entregado al dispositivo emparejado, luego eliminado</td></tr>
 <tr><td>ID de emparejamiento aleatorio</td><td>Ambos dispositivos + retransmisor</td><td>Hasta que desempareje o elimine los datos de la aplicación</td></tr>
 <tr><td>ID de Publicidad</td><td>Sistemas de Unity Ads</td><td>Según la política de retención de Unity</td></tr>
-<tr><td>Datos de fallos de Sentry</td><td>Sistemas de Sentry</td><td>La conservación depende de la configuración de Sentry</td></tr>
+<tr><td>Datos de fallos de Sentry</td><td>Sistemas de Sentry</td><td>En el plan actual de Sentry de Mote, los eventos de error se conservan durante 30 días; la conservación de otros datos depende de la configuración</td></tr>
 <tr><td>Token de compra / recibo IAP</td><td>Su dispositivo + Apple / Google</td><td>Hasta que desinstale; Apple / Google guardan registros de transacciones según sus propias políticas</td></tr>
 <tr><td>JWT de sesión</td><td>Su dispositivo (almacenamiento seguro)</td><td>Hasta 30 días, renovable durante los últimos 7 días; se elimina al cerrar sesión</td></tr>
 <tr><td>Vínculo con el proveedor, registro de cuenta interno, registro de autorización</td><td>Backend de Mote (Cloudflare)</td><td>Hasta que utilice Eliminar cuenta o solicite a soporte que lo elimine</td></tr>

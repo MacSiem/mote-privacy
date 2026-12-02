@@ -96,7 +96,7 @@
 <li>thông tin thiết bị (mô hình, phiên bản hệ điều hành, ngôn ngữ địa phương),</li>
 <li>phiên bản và số bản dựng của ứng dụng.</li>
 </ul>
-<p>Khi được cấu hình, Sentry nhận dữ liệu chẩn đoán lỗi và sự cố, như dấu vết ngăn xếp và thông tin thiết bị, ứng dụng. Ứng dụng cố gắng loại bỏ các trường nhạy cảm nhưng không thể bảo đảm dữ liệu chẩn đoán không chứa dữ liệu cá nhân. Thời gian lưu giữ phụ thuộc vào cấu hình Sentry.</p>
+<p>Khi được cấu hình, Sentry nhận dữ liệu chẩn đoán lỗi và sự cố, như dấu vết ngăn xếp và thông tin thiết bị, ứng dụng. Ứng dụng cố gắng loại bỏ các trường nhạy cảm nhưng không thể bảo đảm dữ liệu chẩn đoán không chứa dữ liệu cá nhân. Trong gói Sentry hiện tại của Mote, sự kiện lỗi được lưu trong 30 ngày; thời gian lưu dữ liệu khác phụ thuộc vào cấu hình.</p>
 <h3 id="ads">3.4 Quảng cáo (Unity Ads)</h3>
 <p>Quảng cáo được cá nhân hóa cần một lựa chọn riêng trong ứng dụng. Trên iOS, còn cần quyền hệ thống App Tracking Transparency (ATT); riêng ATT không phải là sự đồng ý cá nhân hóa. Bạn có thể thay đổi lựa chọn trong ứng dụng. Unity Ads có thể xử lý mã định danh quảng cáo và thông tin thiết bị.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Tin nhắn E2E theo thời gian thực</td><td>Rơ le Cloudflare (đã mã hóa)</td><td>Chỉ lưu trữ cho đến khi được gửi đến thiết bị đã ghép nối, sau đó bị xóa</td></tr>
 <tr><td>ID cặp ngẫu nhiên</td><td>Cả hai thiết bị + rơ le</td><td>Cho đến khi bạn hủy ghép nối hoặc xóa dữ liệu ứng dụng</td></tr>
 <tr><td>ID quảng cáo</td><td>Hệ thống Unity Ads</td><td>Theo chính sách lưu trữ của Unity</td></tr>
-<tr><td>Dữ liệu sự cố Sentry</td><td>Hệ thống Sentry</td><td>Thời gian lưu giữ phụ thuộc vào cấu hình Sentry</td></tr>
+<tr><td>Dữ liệu sự cố Sentry</td><td>Hệ thống Sentry</td><td>Trong gói Sentry hiện tại của Mote, sự kiện lỗi được lưu trong 30 ngày; thời gian lưu dữ liệu khác phụ thuộc vào cấu hình</td></tr>
 <tr><td>Mã thông báo / biên nhận mua hàng IAP</td><td>Thiết bị của bạn + Apple / Google</td><td>Cho đến khi bạn gỡ cài đặt; Apple / Google giữ hồ sơ giao dịch theo chính sách riêng của họ</td></tr>
 <tr><td>JWT phiên</td><td>Thiết bị của bạn (bộ nhớ an toàn)</td><td>Tối đa 30 ngày, có thể làm mới trong 7 ngày cuối cùng; bị xóa khi bạn đăng xuất</td></tr>
 <tr><td>Liên kết nhà cung cấp, bản ghi tài khoản nội bộ, bản ghi quyền lợi</td><td>Máy chủ Mote (Cloudflare)</td><td>Cho đến khi bạn sử dụng Xóa tài khoản hoặc yêu cầu bộ phận hỗ trợ xóa</td></tr>

@@ -96,7 +96,7 @@
 <li>Geräteinformationen (Modell, Betriebssystemversion, Gebietsschema),</li>
 <li>App-Version und Build-Nummer.</li>
 </ul>
-<p>Wenn Sentry konfiguriert ist, erhält der Dienst Absturz- und Fehlerdiagnosen, etwa Stack-Traces sowie Geräte- und App-Informationen. Die App versucht sensible Felder zu entfernen, kann aber nicht garantieren, dass Diagnosedaten keine personenbezogenen Daten enthalten. Die Speicherdauer hängt von der Konfiguration von Sentry ab.</p>
+<p>Wenn Sentry konfiguriert ist, erhält der Dienst Absturz- und Fehlerdiagnosen, etwa Stack-Traces sowie Geräte- und App-Informationen. Die App versucht sensible Felder zu entfernen, kann aber nicht garantieren, dass Diagnosedaten keine personenbezogenen Daten enthalten. Im aktuellen Sentry-Tarif von Mote werden Fehlerereignisse 30 Tage gespeichert; die Speicherung anderer Daten hängt von den Einstellungen ab.</p>
 <h3 id="ads">3.4 Werbung (Unity Ads)</h3>
 <p>Personalisierte Werbung erfordert Ihre separate Entscheidung in der App. Unter iOS ist zusätzlich die Systemfreigabe App Tracking Transparency (ATT) nötig; ATT allein ist keine Einwilligung in personalisierte Werbung. Sie können Ihre Entscheidung in der App ändern. Unity Ads kann Werbekennungen und Geräteinformationen verarbeiten.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Echtzeit-E2E-Nachrichten</td><td>Cloudflare-Relay (verschlüsselt)</td><td>Nur bis zur Zustellung an das gekoppelte Gerät gespeichert, danach gelöscht</td></tr>
 <tr><td>Zufällige Pair-ID</td><td>Beide Geräte + Relay</td><td>Bis Sie die Kopplung aufheben oder App-Daten löschen</td></tr>
 <tr><td>Werbe-ID</td><td>Unity Ads Systeme</td><td>Gemäß Unitys Aufbewahrungsrichtlinie</td></tr>
-<tr><td>Sentry-Absturzdaten</td><td>Sentry-Systeme</td><td>Die Speicherdauer hängt von der Konfiguration von Sentry ab</td></tr>
+<tr><td>Sentry-Absturzdaten</td><td>Sentry-Systeme</td><td>Im aktuellen Sentry-Tarif von Mote werden Fehlerereignisse 30 Tage gespeichert; die Speicherung anderer Daten hängt von den Einstellungen ab</td></tr>
 <tr><td>IAP-Kauftoken / Quittung</td><td>Ihr Gerät + Apple / Google</td><td>Bis zur Deinstallation; Apple / Google speichern Transaktionsaufzeichnungen gemäß ihrer eigenen Richtlinien</td></tr>
 <tr><td>Sitzungs-JWT</td><td>Ihr Gerät (sicherer Speicher)</td><td>Bis zu 30 Tage, erneuerbar während der letzten 7 Tage; wird beim Abmelden entfernt</td></tr>
 <tr><td>Anbieterverknüpfung, interner Kontodatensatz, Berechtigungsdatensatz</td><td>Mote-Backend (Cloudflare)</td><td>Bis Sie Konto löschen verwenden oder den Support um Löschung bitten</td></tr>

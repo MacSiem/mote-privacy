@@ -96,7 +96,7 @@
 <li>enhedsinfo (model, OS-version, lokation),</li>
 <li>appversion og buildnummer.</li>
 </ul>
-<p>Når Sentry er konfigureret, modtager tjenesten diagnostik om nedbrud og fejl, herunder stackspor og oplysninger om enhed og app. Appen forsøger at fjerne følsomme felter, men kan ikke garantere, at diagnostikken er uden personoplysninger. Opbevaringstiden afhænger af Sentrys konfiguration.</p>
+<p>Når Sentry er konfigureret, modtager tjenesten diagnostik om nedbrud og fejl, herunder stackspor og oplysninger om enhed og app. Appen forsøger at fjerne følsomme felter, men kan ikke garantere, at diagnostikken er uden personoplysninger. I Motes nuværende Sentry-plan opbevares fejlhændelser i 30 dage; opbevaring af andre data afhænger af indstillingerne.</p>
 <h3 id="ads">3.4 Annoncering (Unity Ads)</h3>
 <p>Personligt tilpassede annoncer kræver et særskilt valg i appen. På iOS kræves også systemtilladelsen App Tracking Transparency (ATT); ATT alene er ikke samtykke til personalisering. Du kan ændre dit valg i appen. Unity Ads kan behandle annonceidentifikatorer og enhedsoplysninger.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Realtids E2E-beskeder</td><td>Cloudflare-server (krypteret)</td><td>Opbevares kun indtil levering til den parrede enhed, derefter slettet</td></tr>
 <tr><td>Tilfældigt par-ID</td><td>Begge enheder + server</td><td>Indtil du ophæver parringen eller sletter appdata</td></tr>
 <tr><td>Annonce-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys opbevaringspolitik</td></tr>
-<tr><td>Sentry nedbrudsdata</td><td>Sentry-systemer</td><td>Opbevaringstiden afhænger af Sentrys konfiguration</td></tr>
+<tr><td>Sentry nedbrudsdata</td><td>Sentry-systemer</td><td>I Motes nuværende Sentry-plan opbevares fejlhændelser i 30 dage; opbevaring af andre data afhænger af indstillingerne</td></tr>
 <tr><td>IAP-købstoken / kvittering</td><td>Din enhed + Apple / Google</td><td>Indtil du afinstallerer; Apple / Google opbevarer transaktionsoptegnelser i henhold til deres egne politikker</td></tr>
 <tr><td>Sessions-JWT</td><td>Din enhed (sikker lagring)</td><td>Op til 30 dage, kan fornyes i løbet af de sidste 7 dage; fjernes når du logger ud</td></tr>
 <tr><td>Udbyderforbindelse, intern kontopost, rettighedspost</td><td>Mote-backend (Cloudflare)</td><td>Indtil du bruger Slet konto eller beder support om at slette den</td></tr>

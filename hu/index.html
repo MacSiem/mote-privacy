@@ -96,7 +96,7 @@
 <li>eszközadatok (modell, operációs rendszer verziója, területi beállítás),</li>
 <li>alkalmazás verziója és build száma.</li>
 </ul>
-<p>Ha a Sentry konfigurálva van, összeomlási és hibadiagnosztikai adatokat kap, például veremnyomokat és eszköz- és alkalmazásadatokat. Az alkalmazás megpróbálja eltávolítani az érzékeny mezőket, de nem garantálható, hogy a diagnosztika nem tartalmaz személyes adatokat. A megőrzési idő a Sentry beállításaitól függ.</p>
+<p>Ha a Sentry konfigurálva van, összeomlási és hibadiagnosztikai adatokat kap, például veremnyomokat és eszköz- és alkalmazásadatokat. Az alkalmazás megpróbálja eltávolítani az érzékeny mezőket, de nem garantálható, hogy a diagnosztika nem tartalmaz személyes adatokat. A Mote jelenlegi Sentry-csomagjában a hibaeseményeket 30 napig őrzik; az egyéb adatok megőrzése a beállításoktól függ.</p>
 <h3 id="ads">3.4 Hirdetések (Unity Ads)</h3>
 <p>A személyre szabott hirdetéshez külön választás szükséges az alkalmazásban. iOS-en az App Tracking Transparency (ATT) rendszerengedély is szükséges; az ATT önmagában nem hozzájárulás a személyre szabáshoz. A választás az alkalmazásban módosítható. A Unity Ads hirdetési azonosítókat és eszközadatokat kezelhet.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Valós idejű E2E üzenetek</td><td>Cloudflare továbbító (titkosítva)</td><td>Csak addig tárolódik, amíg a párosított eszközre nem kézbesítik, majd törlődik</td></tr>
 <tr><td>Véletlenszerű páros azonosító</td><td>Mindkét eszköz + továbbító</td><td>Amíg nem szünteti meg a párosítást vagy nem törli az alkalmazás adatait</td></tr>
 <tr><td>Hirdetési azonosító</td><td>Unity Ads rendszerek</td><td>A Unity adatmegőrzési szabályzata szerint</td></tr>
-<tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>A megőrzési idő a Sentry beállításaitól függ</td></tr>
+<tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>A Mote jelenlegi Sentry-csomagjában a hibaeseményeket 30 napig őrzik; az egyéb adatok megőrzése a beállításoktól függ</td></tr>
 <tr><td>IAP vásárlási token / nyugta</td><td>Az Ön eszköze + Apple / Google</td><td>Amíg el nem távolítja; az Apple / Google a saját szabályzataik szerint őrzik meg a tranzakciós rekordokat</td></tr>
 <tr><td>Munkamenet-JWT</td><td>Az Ön eszköze (biztonságos tároló)</td><td>Legfeljebb 30 nap, az utolsó 7 napban megújítható; kijelentkezéskor törlődik</td></tr>
 <tr><td>Szolgáltatói kapcsolat, belső fiókrekord, jogosultsági rekord</td><td>Mote backend (Cloudflare)</td><td>Amíg Ön nem használja a Fiók törlése funkciót, vagy nem kéri a támogatástól a törlést</td></tr>

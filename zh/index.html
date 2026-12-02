@@ -96,7 +96,7 @@
 <li>设备信息（型号、操作系统版本、区域设置），</li>
 <li>应用版本和构建号。</li>
 </ul>
-<p>配置 Sentry 后，它会接收崩溃和错误诊断信息，例如堆栈跟踪以及设备和应用信息。应用会尽力移除敏感字段，但无法保证诊断信息不含个人数据。保留期限取决于 Sentry 的配置。</p>
+<p>配置 Sentry 后，它会接收崩溃和错误诊断信息，例如堆栈跟踪以及设备和应用信息。应用会尽力移除敏感字段，但无法保证诊断信息不含个人数据。在 Mote 当前的 Sentry 方案中，错误事件保留 30 天；其他数据的保留期限取决于配置。</p>
 <h3 id="ads">3.4 广告 (Unity Ads)</h3>
 <p>个性化广告需要您在应用内单独选择。在 iOS 上还需要系统的 App Tracking Transparency（ATT）许可；仅有 ATT 并不代表同意个性化广告。您可以在应用内更改选择。Unity Ads 可能处理广告标识符和设备信息。</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>实时 E2E 消息</td><td>Cloudflare 中继（已加密）</td><td>仅存储直到传递到配对设备，然后删除</td></tr>
 <tr><td>随机配对 ID</td><td>两台设备 + 中继</td><td>直到您解除配对或删除应用数据</td></tr>
 <tr><td>广告 ID</td><td>Unity Ads 系统</td><td>根据 Unity 的保留政策</td></tr>
-<tr><td>Sentry 崩溃数据</td><td>Sentry 系统</td><td>保留期限取决于 Sentry 的配置</td></tr>
+<tr><td>Sentry 崩溃数据</td><td>Sentry 系统</td><td>在 Mote 当前的 Sentry 方案中，错误事件保留 30 天；其他数据的保留期限取决于配置</td></tr>
 <tr><td>IAP 购买令牌 / 收据</td><td>您的设备 + Apple / Google</td><td>直到您卸载；Apple / Google 根据其自身政策保留交易记录</td></tr>
 <tr><td>会话 JWT</td><td>您的设备（安全存储）</td><td>最长 30 天，可在最后 7 天内刷新；登出时移除</td></tr>
 <tr><td>服务提供方链接、内部账户记录、权益记录</td><td>Mote 后端（Cloudflare）</td><td>直到您使用删除账户或要求支持团队删除</td></tr>

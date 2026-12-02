@@ -96,7 +96,7 @@
 <li>les informations sur l'appareil (modèle, version du système d'exploitation, paramètres régionaux),</li>
 <li>la version de l'application et le numéro de build.</li>
 </ul>
-<p>Lorsque Sentry est configuré, il reçoit des données de diagnostic des erreurs et plantages, notamment des traces et des informations sur l’appareil et l’application. L’application tente de supprimer les champs sensibles, sans pouvoir garantir l’absence de données personnelles. La durée de conservation dépend de la configuration de Sentry.</p>
+<p>Lorsque Sentry est configuré, il reçoit des données de diagnostic des erreurs et plantages, notamment des traces et des informations sur l’appareil et l’application. L’application tente de supprimer les champs sensibles, sans pouvoir garantir l’absence de données personnelles. Dans le forfait Sentry actuel de Mote, les événements d’erreur sont conservés pendant 30 jours ; la conservation des autres données dépend de la configuration.</p>
 <h3 id="ads">3.4 Publicité (Unity Ads)</h3>
 <p>La publicité personnalisée exige votre choix distinct dans l’application. Sur iOS, l’autorisation système App Tracking Transparency (ATT) est également nécessaire ; ATT seule ne constitue pas un consentement à la publicité personnalisée. Vous pouvez modifier votre choix dans l’application. Unity Ads peut traiter des identifiants publicitaires et des informations sur l’appareil.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Messages E2E en temps réel</td><td>Relais Cloudflare (chiffré)</td><td>Stockés uniquement jusqu'à leur livraison à l'appareil appairé, puis supprimés</td></tr>
 <tr><td>ID de paire aléatoire</td><td>Les deux appareils + relais</td><td>Jusqu'à ce que vous désappairiez ou supprimiez les données de l'application</td></tr>
 <tr><td>Identifiant publicitaire</td><td>Systèmes Unity Ads</td><td>Selon la politique de rétention de Unity</td></tr>
-<tr><td>Données de plantage Sentry</td><td>Systèmes Sentry</td><td>La durée de conservation dépend de la configuration de Sentry</td></tr>
+<tr><td>Données de plantage Sentry</td><td>Systèmes Sentry</td><td>Dans le forfait Sentry actuel de Mote, les événements d’erreur sont conservés pendant 30 jours ; la conservation des autres données dépend de la configuration</td></tr>
 <tr><td>Jeton / reçu d'achat IAP</td><td>Votre appareil + Apple / Google</td><td>Jusqu'à la désinstallation ; Apple / Google conservent les enregistrements de transaction selon leurs propres politiques</td></tr>
 <tr><td>JWT de session</td><td>Votre appareil (stockage sécurisé)</td><td>Jusqu'à 30 jours, renouvelable pendant les 7 derniers jours ; supprimé lors de la déconnexion</td></tr>
 <tr><td>Lien avec le fournisseur, enregistrement de compte interne, enregistrement de droit</td><td>Backend Mote (Cloudflare)</td><td>Jusqu'à ce que vous utilisiez Supprimer le compte ou demandiez au support de le supprimer</td></tr>

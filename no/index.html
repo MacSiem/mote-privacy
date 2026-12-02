@@ -96,7 +96,7 @@
 <li>enhetsinformasjon (modell, OS-versjon, språkinnstilling),</li>
 <li>appversjon og byggnummer.</li>
 </ul>
-<p>Når Sentry er konfigurert, mottar tjenesten diagnostikk om krasj og feil, som stakkspor og informasjon om enheten og appen. Appen forsøker å fjerne sensitive felt, men kan ikke garantere at diagnostikken ikke inneholder personopplysninger. Lagringstiden avhenger av Sentry-konfigurasjonen.</p>
+<p>Når Sentry er konfigurert, mottar tjenesten diagnostikk om krasj og feil, som stakkspor og informasjon om enheten og appen. Appen forsøker å fjerne sensitive felt, men kan ikke garantere at diagnostikken ikke inneholder personopplysninger. I Motes gjeldende Sentry-plan lagres feilhendelser i 30 dager; lagring av andre data avhenger av innstillingene.</p>
 <h3 id="ads">3.4 Annonsering (Unity Ads)</h3>
 <p>Personlig tilpasset reklame krever et separat valg i appen. På iOS kreves også systemtillatelsen App Tracking Transparency (ATT); ATT alene er ikke samtykke til personalisering. Du kan endre valget i appen. Unity Ads kan behandle reklameidentifikatorer og enhetsinformasjon.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Sanntids E2E-meldinger</td><td>Cloudflare-relé (kryptert)</td><td>Lagres kun til levert til den parede enheten, deretter slettet</td></tr>
 <tr><td>Tilfeldig par-ID</td><td>Begge enheter + relé</td><td>Til du opphever paring eller sletter appdata</td></tr>
 <tr><td>Annonserings-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys retningslinjer for oppbevaring</td></tr>
-<tr><td>Sentry krasjdata</td><td>Sentry-systemer</td><td>Lagringstiden avhenger av Sentry-konfigurasjonen</td></tr>
+<tr><td>Sentry krasjdata</td><td>Sentry-systemer</td><td>I Motes gjeldende Sentry-plan lagres feilhendelser i 30 dager; lagring av andre data avhenger av innstillingene</td></tr>
 <tr><td>IAP kjøpstoken / kvittering</td><td>Din enhet + Apple / Google</td><td>Til du avinstallerer; Apple / Google beholder transaksjonsposter i henhold til deres egne retningslinjer</td></tr>
 <tr><td>Økt-JWT</td><td>Din enhet (sikker lagring)</td><td>Opptil 30 dager, kan fornyes i løpet av de siste 7 dagene; fjernes når du logger ut</td></tr>
 <tr><td>Leverandørkobling, intern kontopost, rettighetspost</td><td>Mote-backend (Cloudflare)</td><td>Til du bruker Slett konto eller ber support om å slette den</td></tr>

@@ -96,7 +96,7 @@
 <li>laitetietoja (malli, käyttöjärjestelmän versio, kieli/alue),</li>
 <li>sovelluksen version ja koontiversion numeron.</li>
 </ul>
-<p>Kun Sentry on määritetty, se vastaanottaa kaatumis- ja virhediagnostiikkaa, kuten pinotietoja sekä laite- ja sovellustietoja. Sovellus pyrkii poistamaan arkaluonteiset kentät, mutta ei voi taata, ettei diagnostiikka sisällä henkilötietoja. Säilytysaika riippuu Sentryn asetuksista.</p>
+<p>Kun Sentry on määritetty, se vastaanottaa kaatumis- ja virhediagnostiikkaa, kuten pinotietoja sekä laite- ja sovellustietoja. Sovellus pyrkii poistamaan arkaluonteiset kentät, mutta ei voi taata, ettei diagnostiikka sisällä henkilötietoja. Moten nykyisessä Sentry-paketissa virhetapahtumia säilytetään 30 päivää; muiden tietojen säilytys riippuu asetuksista.</p>
 <h3 id="ads">3.4 Mainonta (Unity Ads)</h3>
 <p>Personoitu mainonta edellyttää erillistä valintaa sovelluksessa. iOS:ssä tarvitaan lisäksi järjestelmän App Tracking Transparency (ATT) -lupa; ATT ei yksin ole suostumus personointiin. Voit muuttaa valintaasi sovelluksessa. Unity Ads voi käsitellä mainostunnisteita ja laitetietoja.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Reaaliaikaiset E2E-viestit</td><td>Cloudflare-rele (salattu)</td><td>Tallennetaan vain, kunnes ne toimitetaan pariksi liitetylle laitteelle, sitten poistetaan</td></tr>
 <tr><td>Satunnainen paritunnus</td><td>Molemmat laitteet + rele</td><td>Kunnes purat pariliitoksen tai poistat sovelluksen tiedot</td></tr>
 <tr><td>Mainostunnus</td><td>Unity Ads -järjestelmät</td><td>Unityn säilytyskäytännön mukaisesti</td></tr>
-<tr><td>Sentryn kaatumistiedot</td><td>Sentryn järjestelmät</td><td>Säilytysaika riippuu Sentryn asetuksista</td></tr>
+<tr><td>Sentryn kaatumistiedot</td><td>Sentryn järjestelmät</td><td>Moten nykyisessä Sentry-paketissa virhetapahtumia säilytetään 30 päivää; muiden tietojen säilytys riippuu asetuksista</td></tr>
 <tr><td>IAP-ostotunnus / kuitti</td><td>Laitteesi + Apple / Google</td><td>Kunnes poistat asennuksen; Apple / Google säilyttävät tapahtumarekisterit omien käytäntöjensä mukaisesti</td></tr>
 <tr><td>Istunto-JWT</td><td>Laitteesi (suojattu tallennustila)</td><td>Enintään 30 päivää, uusittavissa viimeisten 7 päivän aikana; poistetaan uloskirjautuessa</td></tr>
 <tr><td>Palveluntarjoajan linkitys, sisäinen tilitietue, oikeustietue</td><td>Mote-taustajärjestelmä (Cloudflare)</td><td>Kunnes käytät Poista tili -toimintoa tai pyydät tukea poistamaan sen</td></tr>

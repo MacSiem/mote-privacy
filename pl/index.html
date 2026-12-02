@@ -96,7 +96,7 @@
 <li>informacje o urządzeniu (model, wersja systemu, locale);</li>
 <li>wersję aplikacji i build number.</li>
 </ul>
-<p>Jeśli Sentry jest skonfigurowane, otrzymuje dane o awariach i błędach, w tym ślady stosu oraz informacje o urządzeniu i aplikacji. Aplikacja stara się usuwać dane wrażliwe, ale nie może zagwarantować, że dane diagnostyczne nie zawierają danych osobowych. Okres przechowywania zależy od konfiguracji usługi Sentry.</p>
+<p>Jeśli Sentry jest skonfigurowane, otrzymuje dane o awariach i błędach, w tym ślady stosu oraz informacje o urządzeniu i aplikacji. Aplikacja stara się usuwać dane wrażliwe, ale nie może zagwarantować, że dane diagnostyczne nie zawierają danych osobowych. W obecnym planie Sentry Mote zdarzenia błędów są przechowywane przez 30 dni; okres przechowywania innych danych zależy od konfiguracji.</p>
 <h3 id="ads">3.4 Reklamy (Unity Ads)</h3>
 <p>Personalizacja reklam wymaga osobnej decyzji w aplikacji. Na iOS wymagane jest również systemowe uprawnienie App Tracking Transparency (ATT); samo ATT nie jest zgodą na personalizację reklam. Decyzję można zmienić w aplikacji. Unity Ads może przetwarzać identyfikatory reklamowe i informacje o urządzeniu.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Wiadomości E2E real-time</td><td>Przekaźnik Cloudflare (zaszyfrowane)</td><td>Tylko do dostarczenia do urządzenia partnera, potem usuwane</td></tr>
 <tr><td>Losowy ID pary</td><td>Oba urządzenia + przekaźnik</td><td>Do momentu rozparowania lub wyczyszczenia danych aplikacji</td></tr>
 <tr><td>Identyfikator reklamowy</td><td>Systemy Unity Ads</td><td>Zgodnie z polityką retencji Unity</td></tr>
-<tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>Okres przechowywania zależy od konfiguracji usługi Sentry</td></tr>
+<tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>W obecnym planie Sentry Mote zdarzenia błędów są przechowywane przez 30 dni; okres przechowywania innych danych zależy od konfiguracji</td></tr>
 <tr><td>Token zakupu / paragon IAP</td><td>Twoje urządzenie + Apple / Google</td><td>Do odinstalowania; Apple / Google przechowują rekordy transakcji wg własnych polityk</td></tr>
 <tr><td>Token sesji JWT</td><td>Twoje urządzenie (bezpieczny magazyn)</td><td>Do 30 dni, odświeżalny w ciągu ostatnich 7 dni; usuwany przy wylogowaniu</td></tr>
 <tr><td>Powiązanie z dostawcą logowania, wewnętrzny rekord konta, zapis uprawnienia</td><td>Backend Mote (Cloudflare)</td><td>Do momentu użycia opcji Usuń konto lub zgłoszenia usunięcia do wsparcia</td></tr>

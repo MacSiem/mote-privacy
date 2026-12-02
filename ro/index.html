@@ -96,7 +96,7 @@
 <li>informații despre dispozitiv (model, versiune SO, limbă/regiune),</li>
 <li>versiunea aplicației și numărul build-ului.</li>
 </ul>
-<p>Când Sentry este configurat, primește date de diagnostic despre erori și blocări, precum urme ale stivei și informații despre dispozitiv și aplicație. Aplicația încearcă să elimine câmpurile sensibile, dar nu poate garanta că datele diagnostice nu conțin date personale. Perioada de păstrare depinde de configurarea Sentry.</p>
+<p>Când Sentry este configurat, primește date de diagnostic despre erori și blocări, precum urme ale stivei și informații despre dispozitiv și aplicație. Aplicația încearcă să elimine câmpurile sensibile, dar nu poate garanta că datele diagnostice nu conțin date personale. În planul Sentry actual al Mote, evenimentele de eroare sunt păstrate timp de 30 de zile; păstrarea altor date depinde de configurare.</p>
 <h3 id="ads">3.4 Publicitate (Unity Ads)</h3>
 <p>Publicitatea personalizată necesită o alegere separată în aplicație. Pe iOS este necesară și permisiunea de sistem App Tracking Transparency (ATT); ATT singură nu reprezintă consimțământ pentru personalizare. Puteți schimba alegerea în aplicație. Unity Ads poate prelucra identificatori publicitari și informații despre dispozitiv.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Mesaje E2E în timp real</td><td>Releu Cloudflare (criptat)</td><td>Stocate doar până la livrarea către dispozitivul asociat, apoi șterse</td></tr>
 <tr><td>ID de pereche aleatoriu</td><td>Ambele dispozitive + releu</td><td>Până când anulați asocierea sau ștergeți datele aplicației</td></tr>
 <tr><td>Advertising ID</td><td>Sisteme Unity Ads</td><td>Conform politicii de păstrare a Unity</td></tr>
-<tr><td>Date de blocare Sentry</td><td>Sisteme Sentry</td><td>Perioada de păstrare depinde de configurarea Sentry</td></tr>
+<tr><td>Date de blocare Sentry</td><td>Sisteme Sentry</td><td>În planul Sentry actual al Mote, evenimentele de eroare sunt păstrate timp de 30 de zile; păstrarea altor date depinde de configurare</td></tr>
 <tr><td>Token / chitanță de achiziție IAP</td><td>Dispozitivul dvs. + Apple / Google</td><td>Până la dezinstalare; Apple / Google păstrează înregistrările tranzacțiilor conform propriilor politici</td></tr>
 <tr><td>JWT de sesiune</td><td>Dispozitivul dvs. (stocare securizată)</td><td>Până la 30 de zile, se poate reînnoi în ultimele 7 zile; eliminat la deconectare</td></tr>
 <tr><td>Legătura cu furnizorul, înregistrarea internă a contului, înregistrarea dreptului</td><td>Backend Mote (Cloudflare)</td><td>Până când utilizați Șterge contul sau solicitați asistenței să îl șteargă</td></tr>

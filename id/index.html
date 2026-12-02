@@ -96,7 +96,7 @@
 <li>info perangkat (model, versi OS, lokal),</li>
 <li>versi aplikasi dan nomor build.</li>
 </ul>
-<p>Jika Sentry dikonfigurasi, layanan menerima diagnostik kerusakan dan kesalahan, seperti jejak tumpukan serta informasi perangkat dan aplikasi. Aplikasi berupaya menghapus bidang sensitif, tetapi tidak dapat menjamin bahwa diagnostik tidak mengandung data pribadi. Masa penyimpanan bergantung pada konfigurasi Sentry.</p>
+<p>Jika Sentry dikonfigurasi, layanan menerima diagnostik kerusakan dan kesalahan, seperti jejak tumpukan serta informasi perangkat dan aplikasi. Aplikasi berupaya menghapus bidang sensitif, tetapi tidak dapat menjamin bahwa diagnostik tidak mengandung data pribadi. Dalam paket Sentry Mote saat ini, peristiwa kesalahan disimpan selama 30 hari; penyimpanan data lain bergantung pada konfigurasi.</p>
 <h3 id="ads">3.4 Periklanan (Unity Ads)</h3>
 <p>Iklan yang dipersonalisasi memerlukan pilihan terpisah di aplikasi. Di iOS, izin sistem App Tracking Transparency (ATT) juga diperlukan; ATT saja bukan persetujuan untuk personalisasi. Anda dapat mengubah pilihan di aplikasi. Unity Ads dapat memproses pengenal iklan dan informasi perangkat.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Pesan E2E real-time</td><td>Relai Cloudflare (terenkripsi)</td><td>Disimpan hanya sampai dikirim ke perangkat yang terpasang, lalu dihapus</td></tr>
 <tr><td>ID pasangan acak</td><td>Kedua perangkat + relai</td><td>Sampai Anda membatalkan pemasangan atau menghapus data aplikasi</td></tr>
 <tr><td>ID Iklan</td><td>Sistem Unity Ads</td><td>Sesuai kebijakan retensi Unity</td></tr>
-<tr><td>Data kerusakan Sentry</td><td>Sistem Sentry</td><td>Masa penyimpanan bergantung pada konfigurasi Sentry</td></tr>
+<tr><td>Data kerusakan Sentry</td><td>Sistem Sentry</td><td>Dalam paket Sentry Mote saat ini, peristiwa kesalahan disimpan selama 30 hari; penyimpanan data lain bergantung pada konfigurasi</td></tr>
 <tr><td>Token pembelian IAP / tanda terima</td><td>Perangkat Anda + Apple / Google</td><td>Sampai Anda menghapus instalasi; Apple / Google menyimpan catatan transaksi sesuai kebijakan mereka sendiri</td></tr>
 <tr><td>JWT sesi</td><td>Perangkat Anda (penyimpanan aman)</td><td>Hingga 30 hari, dapat diperbarui selama 7 hari terakhir; dihapus saat Anda keluar</td></tr>
 <tr><td>Tautan penyedia, rekaman akun internal, rekaman hak</td><td>Backend Mote (Cloudflare)</td><td>Sampai Anda menggunakan Hapus akun atau meminta dukungan untuk menghapusnya</td></tr>

@@ -97,7 +97,7 @@
 <li>enhetsinformation (modell, OS-version, språkinställning),</li>
 <li>appversion och byggnummer.</li>
 </ul>
-<p>När Sentry är konfigurerat tar tjänsten emot diagnostik om krascher och fel, exempelvis stackspår och information om enheten och appen. Appen försöker ta bort känsliga fält men kan inte garantera att diagnostiken saknar personuppgifter. Lagringstiden beror på Sentrys konfiguration.</p>
+<p>När Sentry är konfigurerat tar tjänsten emot diagnostik om krascher och fel, exempelvis stackspår och information om enheten och appen. Appen försöker ta bort känsliga fält men kan inte garantera att diagnostiken saknar personuppgifter. I Motes nuvarande Sentry-plan lagras felhändelser i 30 dagar; lagring av andra uppgifter beror på inställningarna.</p>
 <h3 id="ads">3.4 Annonsering (Unity Ads)</h3>
 <p>Personanpassad reklam kräver ett separat val i appen. På iOS krävs även systemtillståndet App Tracking Transparency (ATT); ATT ensamt är inte samtycke till personanpassning. Du kan ändra ditt val i appen. Unity Ads kan behandla reklamidentifierare och enhetsinformation.</p>
 <ul>
@@ -202,7 +202,7 @@
 <tr><td>E2E-meddelanden i realtid</td><td>Cloudflare-relä (krypterad)</td><td>Lagras endast tills de levererats till den parkopplade enheten, raderas sedan</td></tr>
 <tr><td>Slumpmässigt par-ID</td><td>Båda enheter + relä</td><td>Tills du avparar eller raderar appdata</td></tr>
 <tr><td>Annonserings-ID</td><td>Unity Ads-system</td><td>Enligt Unitys lagringspolicy</td></tr>
-<tr><td>Sentry kraschdata</td><td>Sentry-system</td><td>Lagringstiden beror på Sentrys konfiguration</td></tr>
+<tr><td>Sentry kraschdata</td><td>Sentry-system</td><td>I Motes nuvarande Sentry-plan lagras felhändelser i 30 dagar; lagring av andra uppgifter beror på inställningarna</td></tr>
 <tr><td>IAP-köptoken / kvitto</td><td>Din enhet + Apple / Google</td><td>Tills du avinstallerar; Apple / Google behåller transaktionshistorik enligt sina egna policyer</td></tr>
 <tr><td>Sessions-JWT</td><td>Din enhet (säker lagring)</td><td>Upp till 30 dagar, förnybar under de sista 7 dagarna; tas bort när du loggar ut</td></tr>
 <tr><td>Leverantörskoppling, intern kontopost, behörighetspost</td><td>Mote-backend (Cloudflare)</td><td>Tills du använder Radera konto eller ber supporten att radera den</td></tr>

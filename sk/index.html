@@ -96,7 +96,7 @@
 <li>informácie o zariadení (model, verzia OS, miestne nastavenia),</li>
 <li>verziu a číslo zostavy aplikácie.</li>
 </ul>
-<p>Ak je Sentry nakonfigurované, prijíma diagnostiku chýb a pádov, napríklad trasovanie zásobníka a údaje o zariadení a aplikácii. Aplikácia sa snaží odstrániť citlivé polia, ale nemôže zaručiť, že diagnostika neobsahuje osobné údaje. Doba uchovávania závisí od konfigurácie Sentry.</p>
+<p>Ak je Sentry nakonfigurované, prijíma diagnostiku chýb a pádov, napríklad trasovanie zásobníka a údaje o zariadení a aplikácii. Aplikácia sa snaží odstrániť citlivé polia, ale nemôže zaručiť, že diagnostika neobsahuje osobné údaje. V súčasnom pláne Sentry pre Mote sa udalosti chýb uchovávajú 30 dní; uchovávanie ostatných údajov závisí od nastavení.</p>
 <h3 id="ads">3.4 Reklama (Unity Ads)</h3>
 <p>Personalizovaná reklama vyžaduje samostatnú voľbu v aplikácii. V iOS je navyše potrebné systémové povolenie App Tracking Transparency (ATT); samotné ATT nie je súhlasom s personalizáciou. Voľbu môžete zmeniť v aplikácii. Unity Ads môže spracúvať reklamné identifikátory a údaje o zariadení.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>E2E správy v reálnom čase</td><td>Relé Cloudflare (šifrované)</td><td>Uložené len do doručenia spárovanému zariadeniu, potom vymazané</td></tr>
 <tr><td>Náhodné ID páru</td><td>Obe zariadenia + relé</td><td>Kým nezrušíte párovanie alebo nevymažete údaje aplikácie</td></tr>
 <tr><td>ID reklamy</td><td>Systémy Unity Ads</td><td>Podľa politiky uchovávania spoločnosti Unity</td></tr>
-<tr><td>Údaje o páde Sentry</td><td>Systémy Sentry</td><td>Doba uchovávania závisí od konfigurácie Sentry</td></tr>
+<tr><td>Údaje o páde Sentry</td><td>Systémy Sentry</td><td>V súčasnom pláne Sentry pre Mote sa udalosti chýb uchovávajú 30 dní; uchovávanie ostatných údajov závisí od nastavení</td></tr>
 <tr><td>Nákupný token / potvrdenie IAP</td><td>Vaše zariadenie + Apple / Google</td><td>Kým neodinstalujete; Apple / Google uchovávajú záznamy transakcií podľa ich vlastných zásad</td></tr>
 <tr><td>JWT token relácie</td><td>Vaše zariadenie (bezpečné úložisko)</td><td>Až 30 dní, obnoviteľný počas posledných 7 dní; odstránený pri odhlásení</td></tr>
 <tr><td>Prepojenie s poskytovateľom, interný záznam účtu, záznam nároku</td><td>Backend Mote (Cloudflare)</td><td>Kým nepoužijete možnosť Vymazať účet alebo nepožiadate podporu o jeho vymazanie</td></tr>

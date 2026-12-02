@@ -96,7 +96,7 @@
 <li>apparaatinformatie (model, OS-versie, landinstelling),</li>
 <li>app-versie en buildnummer.</li>
 </ul>
-<p>Als Sentry is geconfigureerd, ontvangt het crash- en foutdiagnostiek, zoals stacktraces en informatie over apparaat en app. De app probeert gevoelige velden te verwijderen, maar kan niet garanderen dat diagnostiek geen persoonsgegevens bevat. De bewaartermijn hangt af van de configuratie van Sentry.</p>
+<p>Als Sentry is geconfigureerd, ontvangt het crash- en foutdiagnostiek, zoals stacktraces en informatie over apparaat en app. De app probeert gevoelige velden te verwijderen, maar kan niet garanderen dat diagnostiek geen persoonsgegevens bevat. In het huidige Sentry-abonnement van Mote worden foutgebeurtenissen 30 dagen bewaard; de bewaring van andere gegevens hangt af van de configuratie.</p>
 <h3 id="ads">3.4 Advertenties (Unity Ads)</h3>
 <p>Gepersonaliseerde advertenties vereisen een afzonderlijke keuze in de app. Op iOS is ook de systeemtoestemming App Tracking Transparency (ATT) nodig; ATT alleen is geen toestemming voor personalisatie. U kunt uw keuze in de app wijzigen. Unity Ads kan advertentie-ID’s en apparaatgegevens verwerken.</p>
 <ul>
@@ -201,7 +201,7 @@
 <tr><td>Real-time E2E berichten</td><td>Cloudflare relay (versleuteld)</td><td>Alleen opgeslagen totdat geleverd aan het gekoppelde apparaat, daarna verwijderd</td></tr>
 <tr><td>Willekeurige koppelings-ID</td><td>Beide apparaten + relay</td><td>Totdat u de koppeling opheft of app-gegevens verwijdert</td></tr>
 <tr><td>Reclame-ID</td><td>Unity Ads systemen</td><td>Volgens het bewaarbeleid van Unity</td></tr>
-<tr><td>Sentry crashgegevens</td><td>Sentry systemen</td><td>De bewaartermijn hangt af van de configuratie van Sentry</td></tr>
+<tr><td>Sentry crashgegevens</td><td>Sentry systemen</td><td>In het huidige Sentry-abonnement van Mote worden foutgebeurtenissen 30 dagen bewaard; de bewaring van andere gegevens hangt af van de configuratie</td></tr>
 <tr><td>IAP aankooptoken / -bewijs</td><td>Uw apparaat + Apple / Google</td><td>Totdat u deïnstalleert; Apple / Google bewaren transactiegegevens volgens hun eigen beleid</td></tr>
 <tr><td>Sessie-JWT</td><td>Uw apparaat (beveiligde opslag)</td><td>Tot 30 dagen, vernieuwbaar tijdens de laatste 7 dagen; verwijderd bij uitloggen</td></tr>
 <tr><td>Koppeling met provider, intern accountrecord, rechtenrecord</td><td>Mote-backend (Cloudflare)</td><td>Totdat u Account verwijderen gebruikt of de klantenservice vraagt dit te verwijderen</td></tr>
