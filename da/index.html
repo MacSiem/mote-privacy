@@ -77,10 +77,10 @@
 <p>For versionen af appen distribueret via Google Play er datakontrolløren LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Denne privatlivspolitik forklarer, hvilke personoplysninger Mote behandler, hvordan, hvorfor, og hvilke rettigheder du har.</p>
 <h2>2. Kortfattet resumé</h2>
-<p>Vi gemmer ikke indholdet af dine indlæg på vores servere. Dine beskeder, fotos, stemmememoer, stemningsregistreringer og tags er krypteret på din enhed og, når de synkroniseres med din partner, ende-til-ende-krypteret under overførslen. Mote kan bruges fuldt ud uden at oprette en konto; login med Apple eller Google er valgfrit og muliggør synkronisering af Premium-rettigheder og gendannelse af krypteret cloud-backup på tværs af dine enheder — vi modtager aldrig indholdet af din cloud-backup ukrypteret. Vi bruger Unity Ads til ikke-invasive bannerannoncer på hjælpeskærme og Apple/Google-fakturering til at behandle køb i appen. Sentry bruges kun, når det er udtrykkeligt aktiveret i en build for at rapportere nedbrud. Du har fulde GDPR-rettigheder, herunder adgang, sletning og dataportabilitet — de fleste kan udøves direkte i appen.</p>
+<p>Vi gemmer ikke indholdet af dine indlæg på vores servere. Dine beskeder, fotos, stemningsregistreringer og tags er krypteret på din enhed og, når de synkroniseres med din partner, ende-til-ende-krypteret under overførslen. Mote kan bruges fuldt ud uden at oprette en konto; login med Apple eller Google er valgfrit og muliggør synkronisering af Premium-rettigheder og gendannelse af krypteret cloud-backup på tværs af dine enheder — vi modtager aldrig indholdet af din cloud-backup ukrypteret. Vi bruger Unity Ads til ikke-invasive bannerannoncer på hjælpeskærme og Apple/Google-fakturering til at behandle køb i appen. Sentry bruges kun, når det er udtrykkeligt aktiveret i en build for at rapportere nedbrud. Du har fulde GDPR-rettigheder, herunder adgang, sletning og dataportabilitet — de fleste kan udøves direkte i appen.</p>
 <h2>3. Data vi behandler</h2>
 <h3>3.1 Kun lokalt lagrede data</h3>
-<p>Indlæg, beskeder, tags, stemningsregistreringer, fotos og stemmememoer, du tilføjer, gemmes <strong>lokalt på din enhed</strong> i krypteret form (MMKV med en enhedsafledt nøgle opbevaret i Apple Nøglering / Android Keystore). Når indholdet synkroniseres med din partners enhed, er det <strong>ende-til-ende-krypteret</strong> ved hjælp af <code>tweetnacl</code>-nøgler genereret på hver enhed – Motes udvikler kan ikke læse dine indlæg.</p>
+<p>Indlæg, beskeder, tags, stemningsregistreringer, fotos, du tilføjer, gemmes <strong>lokalt på din enhed</strong> i krypteret form (MMKV med en enhedsafledt nøgle opbevaret i Apple Nøglering / Android Keystore). Når indholdet synkroniseres med din partners enhed, er det <strong>ende-til-ende-krypteret</strong> ved hjælp af <code>tweetnacl</code>-nøgler genereret på hver enhed – Motes udvikler kan ikke læse dine indlæg.</p>
 <h3>3.2 Parringsserver (Cloudflare)</h3>
 <p>For at parre to enheder bruger Mote en 6-tegns invitationskode eller QR-kode. Parringsserveren kører på en Cloudflare Worker + Durable Object (SQLite-baseret), hostet af Cloudflare. Serveren:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>enhedsinfo (model, OS-version, lokation),</li>
 <li>appversion og buildnummer.</li>
 </ul>
-<p>Sentry indsamler <strong>ikke</strong> dit indhold (indlæg, filer, vaccinationsoptegnelser, fotos, arkiver), brugernavne eller andre PII. Diagnostiske data opbevares af Sentry i op til <strong>90 dage</strong>. I nogle produktionsbuilds er Sentry bevidst deaktiveret (ingen DSN konfigureret) — i så fald forlader ingen diagnostiske data din enhed.</p>
-<h3>3.4 Annoncering (Unity Ads)</h3>
-<p>Mote viser ikke-invasive annoncer på Indstillinger, Tom tilstand og Eksport. Annoncer leveres af <strong>Unity Ads</strong>, hvis SDK indsamler:</p>
+<p>Når Sentry er konfigureret, modtager tjenesten diagnostik om nedbrud og fejl, herunder stackspor og oplysninger om enhed og app. Appen forsøger at fjerne følsomme felter, men kan ikke garantere, at diagnostikken er uden personoplysninger. Opbevaringstiden afhænger af Sentrys konfiguration.</p>
+<h3 id="ads">3.4 Annoncering (Unity Ads)</h3>
+<p>Personligt tilpassede annoncer kræver et særskilt valg i appen. På iOS kræves også systemtilladelsen App Tracking Transparency (ATT); ATT alene er ikke samtykke til personalisering. Du kan ændre dit valg i appen. Unity Ads kan behandle annonceidentifikatorer og enhedsoplysninger.</p>
 <ul>
 <li><strong>Annonce-ID'et</strong> (Android Advertising ID / Apple IDFA), der deles med Google for at vise annoncer;</li>
 <li>diagnostiske data (enhedsmodel, landespecifik placering, sprog).</li>
 </ul>
-<p>Standardtilstanden er <strong>ikke-personaliserede annoncer</strong>. På iOS beder App Tracking Transparency (ATT)-prompten om dit samtykke, før en sporingsidentifikator bruges; på Android styrer du annonce-ID'et under systemindstillinger. Annoncer kan deaktiveres permanent via Lifetime / Premium IAP.</p>
 <h3>3.5 Køb i appen (IAP)</h3>
 <p>Mote tilbyder betalte funktioner via Apple In-App Purchase (iOS) og Google Play Billing (Android). Når du foretager et køb:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Enhedstilladelser</h3>
 <ul>
 <li><strong>Kamera</strong> (<code>CAMERA</code>): tag fotos til indlæg (valgfrit).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): optag stemmebeskeder (valgfrit).</li>
 <li><strong>Fotos / Medier</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): tilføj eller behandl billeder fra galleriet (valgfrit, medmindre det er påkrævet for appens kernefunktion).</li>
 <li><strong>Notifikationer</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): påmindelser og driftsstatus (valgfrit).</li>
 <li><strong>Vibrere</strong> (<code>VIBRATE</code>): haptisk UI-feedback (valgfrit).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Notifikationer og opdateringer</h3>
 <p>Påmindelser planlægges på enheden. Ved notifikationer fra den tilknyttede person sender Mote et Expo-token, parrets og brugerens id samt sproget til parringstjenesten. Expo og Apple (APNs) eller Google (FCM) leverer notifikationerne. I versioner med en knap til opdateringsnotifikationer kan de slås til eller fra separat i indstillingerne.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Når versionstjenesten er konfigureret, kan Mote sende et vedvarende tilfældigt installations-id, platform, appversion, build og udgivelseskanal til tjenesten uafhængigt af tilladelsen til notifikationer. Opbevaring på serveren afhænger af tjenestens konfiguration.</p>
 <h2>4. Hvorfor vi behandler disse data (formål)</h2>
 <ul>
 <li><strong>Kør appen på din enhed</strong> — lokal lagring og (hvor tilgængeligt) kryptering lader dine data bevares mellem sessioner.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Opfyldelse af en kontrakt</strong> (GDPR artikel 6, stk. 1, litra b)) — drift af appen, synkronisering med din partner, behandling af dine køb.</li>
 <li><strong>Legitim interesse</strong> (GDPR artikel 6, stk. 1, litra f)) — Sentry-diagnostik, forebyggelse af svig/misbrug, ikke-personlig annoncering. Vores interesse er at forbedre stabiliteten og opretholde den gratis version; dette tilsidesætter ikke dine grundlæggende rettigheder.</li>
-<li><strong>Samtykke</strong> (GDPR artikel 6, stk. 1, litra a)) — personlig annoncering, hvor du giver samtykke via ATT-prompten (iOS) eller indstillinger i appen. Du kan til enhver tid trække samtykke tilbage uden at påvirke tidligere behandling.</li>
+<li><strong>Samtykke</strong> (GDPR artikel 6, stk. 1, litra a)) — <a href="#ads">Personligt tilpassede annoncer kræver et særskilt valg i appen.</a> Du kan til enhver tid trække samtykke tilbage uden at påvirke tidligere behandling.</li>
 <li><strong>Samtykke / kontraktvalg for valgfrie funktioner</strong> (GDPR artikel 6, stk. 1, litra a) og b)) — login med Apple eller Google og brug af krypteret cloud-backup er valgfrie handlinger, du vælger at foretage. Den relaterede behandling er baseret på den resulterende kontrakt for den funktion, du valgte, eller dit samtykke; du kan til enhver tid trække dig tilbage ved at logge ud eller slette din konto.</li>
 <li><strong>Retlig forpligtelse</strong> (GDPR artikel 6, stk. 1, litra c)) — kun når vi skal reagere på en lovlig anmodning fra myndighederne.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Realtids E2E-beskeder</td><td>Cloudflare-server (krypteret)</td><td>Opbevares kun indtil levering til den parrede enhed, derefter slettet</td></tr>
 <tr><td>Tilfældigt par-ID</td><td>Begge enheder + server</td><td>Indtil du ophæver parringen eller sletter appdata</td></tr>
 <tr><td>Annonce-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys opbevaringspolitik</td></tr>
-<tr><td>Sentry nedbrudsdata</td><td>Sentry-systemer</td><td>Op til 90 dage fra hændelsen</td></tr>
+<tr><td>Sentry nedbrudsdata</td><td>Sentry-systemer</td><td>Opbevaringstiden afhænger af Sentrys konfiguration</td></tr>
 <tr><td>IAP-købstoken / kvittering</td><td>Din enhed + Apple / Google</td><td>Indtil du afinstallerer; Apple / Google opbevarer transaktionsoptegnelser i henhold til deres egne politikker</td></tr>
 <tr><td>Sessions-JWT</td><td>Din enhed (sikker lagring)</td><td>Op til 30 dage, kan fornyes i løbet af de sidste 7 dage; fjernes når du logger ud</td></tr>
 <tr><td>Udbyderforbindelse, intern kontopost, rettighedspost</td><td>Mote-backend (Cloudflare)</td><td>Indtil du bruger Slet konto eller beder support om at slette den</td></tr>

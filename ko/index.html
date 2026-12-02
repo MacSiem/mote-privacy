@@ -77,10 +77,10 @@
 <p>Google Play를 통해 배포되는 앱 버전에 대한 데이터 컨트롤러는 LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska입니다.</p>
 <p>본 개인정보처리방침은 Mote가 어떤 개인 데이터를 어떻게, 왜 처리하는지, 그리고 귀하가 어떤 권리를 가지고 있는지를 설명합니다.</p>
 <h2>2. 요약 설명</h2>
-<p>당사는 귀하의 기록 내용을 당사 서버에 저장하지 않습니다. 귀하의 메시지, 사진, 음성 메모, 기분 확인 및 태그는 귀하의 장치에서 암호화되며, 파트너와 동기화될 때 전송 중 종단 간 암호화됩니다. Mote는 계정을 생성하지 않아도 완전히 이용할 수 있습니다. Apple 또는 Google로 로그인하는 것은 선택 사항이며, 이를 통해 여러 장치에서 프리미엄 자격 동기화와 암호화된 클라우드 백업 복구가 가능합니다 — 당사는 귀하의 클라우드 백업 내용을 암호화되지 않은 상태로 절대 수신하지 않습니다. 당사는 보조 화면에 비침해적인 배너 광고를 위해 Unity Ads을 사용하고, 인앱 구매 처리를 위해 Apple/Google 청구 시스템을 사용합니다. Sentry는 빌드에서 명시적으로 활성화된 경우에만 충돌 보고를 위해 사용됩니다. 귀하는 접근, 삭제, 데이터 이동성을 포함한 모든 GDPR 권리를 가지며, 대부분 앱 내에서 직접 행사할 수 있습니다.</p>
+<p>당사는 귀하의 기록 내용을 당사 서버에 저장하지 않습니다. 귀하의 메시지, 사진, 기분 확인 및 태그는 귀하의 장치에서 암호화되며, 파트너와 동기화될 때 전송 중 종단 간 암호화됩니다. Mote는 계정을 생성하지 않아도 완전히 이용할 수 있습니다. Apple 또는 Google로 로그인하는 것은 선택 사항이며, 이를 통해 여러 장치에서 프리미엄 자격 동기화와 암호화된 클라우드 백업 복구가 가능합니다 — 당사는 귀하의 클라우드 백업 내용을 암호화되지 않은 상태로 절대 수신하지 않습니다. 당사는 보조 화면에 비침해적인 배너 광고를 위해 Unity Ads을 사용하고, 인앱 구매 처리를 위해 Apple/Google 청구 시스템을 사용합니다. Sentry는 빌드에서 명시적으로 활성화된 경우에만 충돌 보고를 위해 사용됩니다. 귀하는 접근, 삭제, 데이터 이동성을 포함한 모든 GDPR 권리를 가지며, 대부분 앱 내에서 직접 행사할 수 있습니다.</p>
 <h2>3. 당사가 처리하는 데이터</h2>
 <h3>3.1 로컬 전용 데이터</h3>
-<p>귀하가 추가하는 기록, 메시지, 태그, 기분 확인, 사진 및 음성 메모는 암호화된 형태로 (<strong>장치 내에 로컬로 저장</strong>) 됩니다 (Apple Keychain / Android Keystore에 보관된 장치 파생 키가 있는 MMKV 사용). 페어링된 파트너의 장치와 동기화될 때, 콘텐츠는 각 장치에서 생성된 <code>tweetnacl</code> 키를 사용하여 <strong>종단 간 암호화</strong>됩니다. Mote의 개발자는 귀하의 기록을 읽을 수 없습니다.</p>
+<p>귀하가 추가하는 기록, 메시지, 태그, 기분 확인, 사진는 암호화된 형태로 (<strong>장치 내에 로컬로 저장</strong>) 됩니다 (Apple Keychain / Android Keystore에 보관된 장치 파생 키가 있는 MMKV 사용). 페어링된 파트너의 장치와 동기화될 때, 콘텐츠는 각 장치에서 생성된 <code>tweetnacl</code> 키를 사용하여 <strong>종단 간 암호화</strong>됩니다. Mote의 개발자는 귀하의 기록을 읽을 수 없습니다.</p>
 <h3>3.2 페어링 릴레이 (Cloudflare)</h3>
 <p>두 장치를 페어링하기 위해 Mote는 6자리 초대 코드 또는 QR 코드를 사용합니다. 페어링 릴레이는 Cloudflare가 호스팅하는 Cloudflare Worker + Durable Object (SQLite 기반)에서 실행됩니다. 릴레이는:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>장치 정보 (모델, OS 버전, 로케일),</li>
 <li>앱 버전 및 빌드 번호.</li>
 </ul>
-<p>Sentry는 귀하의 콘텐츠 (기록, 파일, 예방접종 기록, 사진, 아카이브), 사용자 이름 또는 기타 PII를 <strong>수집하지 않습니다</strong>. 진단 데이터는 Sentry에 최대 <strong>90일</strong> 동안 보관됩니다. 일부 프로덕션 빌드에서는 Sentry가 의도적으로 비활성화됩니다 (DSN이 구성되지 않음). 이 경우 진단 데이터는 귀하의 장치를 벗어나지 않습니다.</p>
-<h3>3.4 광고 (Unity Ads)</h3>
-<p>Mote는 설정, 빈 상태, 내보내기 화면에 비침해적인 광고를 표시합니다. 광고는 <strong>Unity Ads</strong>에서 제공되며, 해당 SDK는 다음을 수집합니다:</p>
+<p>Sentry가 설정된 경우 충돌 및 오류 진단 정보와 스택 추적, 기기 및 앱 정보를 받습니다. 앱은 민감한 항목을 제거하려고 노력하지만 진단 정보에 개인정보가 없다고 보장할 수는 없습니다. 보관 기간은 Sentry 설정에 따라 달라집니다.</p>
+<h3 id="ads">3.4 광고 (Unity Ads)</h3>
+<p>맞춤 광고에는 앱에서 별도로 선택해야 합니다. iOS에서는 시스템의 App Tracking Transparency(ATT) 권한도 필요하며, ATT만으로 맞춤 광고에 동의한 것은 아닙니다. 앱에서 선택을 변경할 수 있습니다. Unity Ads는 광고 식별자와 기기 정보를 처리할 수 있습니다.</p>
 <ul>
 <li>광고 제공을 위해 Google과 공유되는 <strong>광고 ID</strong> (Android Advertising ID / Apple IDFA);</li>
 <li>진단 데이터 (장치 모델, 국가 수준 위치, 언어).</li>
 </ul>
-<p>기본 모드는 <strong>비개인 맞춤 광고</strong>입니다. iOS에서는 추적 등급 식별자가 사용되기 전에 App Tracking Transparency (ATT) 프롬프트가 동의를 요청합니다. Android에서는 시스템 설정에서 광고 ID를 제어할 수 있습니다. 광고는 평생 / 프리미엄 IAP를 통해 영구적으로 비활성화할 수 있습니다.</p>
 <h3>3.5 인앱 구매 (IAP)</h3>
 <p>Mote는 Apple 인앱 구매 (iOS) 및 Google Play 결제 (Android)를 통해 유료 기능을 제공합니다. 구매 시:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 장치 권한</h3>
 <ul>
 <li><strong>카메라</strong> (<code>CAMERA</code>): 기록용 사진 촬영 (선택 사항).</li>
-<li><strong>마이크</strong> (<code>RECORD_AUDIO</code>): 음성 메시지 녹음 (선택 사항).</li>
 <li><strong>사진 / 미디어</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): 갤러리에서 이미지 추가 또는 처리 (앱의 핵심 기능에 필요하지 않은 경우 선택 사항).</li>
 <li><strong>알림</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): 미리 알림 및 운영 상태 (선택 사항).</li>
 <li><strong>진동</strong> (<code>VIBRATE</code>): 햅틱 UI 피드백 (선택 사항).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 알림 및 앱 업데이트</h3>
 <p>미리 알림은 기기에서 예약됩니다. 연결된 상대방의 알림을 전달하기 위해 Mote는 Expo 푸시 토큰, 페어 및 사용자 식별자와 언어를 연결 서비스에 전송합니다. 알림은 Expo와 Apple(APNs) 또는 Google(FCM)을 통해 전달됩니다. 업데이트 알림 스위치가 있는 버전에서는 설정에서 해당 알림을 별도로 켜거나 끌 수 있습니다.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>버전 서비스가 설정된 경우 Mote는 알림 권한과 관계없이 지속적인 임의 설치 식별자, 플랫폼, 앱 버전, 빌드 및 배포 채널을 서비스에 보낼 수 있습니다. 서버 보관 기간은 서비스 설정에 따라 달라집니다.</p>
 <h2>4. 당사가 이 데이터를 처리하는 이유 (목적)</h2>
 <ul>
 <li><strong>귀하의 장치에서 앱 실행</strong> — 로컬 저장소 및 (있는 경우) 암호화를 통해 세션 간에 데이터가 유지됩니다.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>계약 이행</strong> (GDPR Art. 6(1)(b)) — 앱 실행, 파트너와의 동기화, 구매 처리.</li>
 <li><strong>정당한 이익</strong> (GDPR Art. 6(1)(f)) — Sentry 진단, 사기/남용 방지, 비개인 맞춤 광고. 당사의 이익은 안정성 향상 및 무료 티어 유지이며, 이는 귀하의 기본 권리를 침해하지 않습니다.</li>
-<li><strong>동의</strong> (GDPR Art. 6(1)(a)) — 개인 맞춤 광고, 귀하가 ATT 프롬프트 (iOS) 또는 인앱 환경설정을 통해 동의를 부여하는 경우. 귀하는 이전 처리에 영향을 미치지 않고 언제든지 동의를 철회할 수 있습니다.</li>
+<li><strong>동의</strong> (GDPR Art. 6(1)(a)) — <a href="#ads">맞춤 광고에는 앱에서 별도로 선택해야 합니다.</a> 귀하는 이전 처리에 영향을 미치지 않고 언제든지 동의를 철회할 수 있습니다.</li>
 <li><strong>선택적 기능에 대한 동의 / 계약상 선택</strong> (GDPR Art. 6(1)(a) 및 (b)) — Apple 또는 Google로 로그인하는 것과 암호화된 클라우드 백업을 사용하는 것은 귀하가 선택하는 임의의 행위입니다. 관련 처리는 선택한 기능에 따른 계약 또는 귀하의 동의에 근거합니다. 로그아웃하거나 계정을 삭제하여 언제든지 철회할 수 있습니다.</li>
 <li><strong>법적 의무</strong> (GDPR Art. 6(1)(c)) — 당사가 당국의 합법적인 요청에 응해야 하는 경우에만 해당됩니다.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>실시간 E2E 메시지</td><td>Cloudflare 릴레이 (암호화됨)</td><td>페어링된 장치에 전달될 때까지 저장된 후 삭제됨</td></tr>
 <tr><td>임의 페어 ID</td><td>양쪽 장치 + 릴레이</td><td>페어링을 해제하거나 앱 데이터를 삭제할 때까지</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads 시스템</td><td>Unity의 보존 정책에 따름</td></tr>
-<tr><td>Sentry 충돌 데이터</td><td>Sentry 시스템</td><td>이벤트 발생일로부터 최대 90일</td></tr>
+<tr><td>Sentry 충돌 데이터</td><td>Sentry 시스템</td><td>보관 기간은 Sentry 설정에 따라 달라집니다</td></tr>
 <tr><td>IAP 구매 토큰 / 영수증</td><td>귀하의 장치 + Apple / Google</td><td>귀하가 제거할 때까지; Apple / Google은 자체 정책에 따라 거래 기록을 보관함</td></tr>
 <tr><td>세션 JWT</td><td>귀하의 장치 (보안 저장소)</td><td>최대 30일, 마지막 7일 동안 갱신 가능; 로그아웃 시 제거됨</td></tr>
 <tr><td>제공업체 연동, 내부 계정 기록, 자격 기록</td><td>Mote 백엔드 (Cloudflare)</td><td>귀하가 계정 삭제를 사용하거나 지원팀에 삭제를 요청할 때까지</td></tr>

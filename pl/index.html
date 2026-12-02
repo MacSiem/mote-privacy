@@ -77,10 +77,10 @@
 <p>W przypadku wersji aplikacji dystrybuowanej przez Google Play administratorem danych jest LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Niniejsza polityka opisuje, jakie dane osobowe Mote przetwarza, w jaki sposób, w jakim celu i jakie prawa przysługują Tobie.</p>
 <h2>2. Streszczenie w prostym języku</h2>
-<p>Nie przechowujemy treści Twoich wpisów na naszych serwerach. Wiadomości, zdjęcia, notatki głosowe, mood check-iny i tagi są szyfrowane na Twoim urządzeniu, a podczas synchronizacji z partnerem przesyłane są w formie szyfrowanej end-to-end. Z Mote można w pełni korzystać bez zakładania konta; logowanie przez Apple lub Google jest opcjonalne i umożliwia synchronizację uprawnień Premium oraz odzyskiwanie szyfrowanej kopii zapasowej w chmurze na innych urządzeniach — nigdy nie mamy dostępu do treści kopii zapasowej w formie jawnej. Korzystamy z Unity Ads, aby wyświetlać reklamy bannerowe na ekranach pomocniczych, oraz z Apple/Google billing do obsługi zakupów w aplikacji. Sentry jest używany wyłącznie wtedy, gdy w danej wersji aplikacji jest włączony. Masz pełne prawa wynikające z RODO: dostęp, sprostowanie, usunięcie, przenośność — większość możesz wykonać samodzielnie w aplikacji.</p>
+<p>Nie przechowujemy treści Twoich wpisów na naszych serwerach. Wiadomości, zdjęcia, mood check-iny i tagi są szyfrowane na Twoim urządzeniu, a podczas synchronizacji z partnerem przesyłane są w formie szyfrowanej end-to-end. Z Mote można w pełni korzystać bez zakładania konta; logowanie przez Apple lub Google jest opcjonalne i umożliwia synchronizację uprawnień Premium oraz odzyskiwanie szyfrowanej kopii zapasowej w chmurze na innych urządzeniach — nigdy nie mamy dostępu do treści kopii zapasowej w formie jawnej. Korzystamy z Unity Ads, aby wyświetlać reklamy bannerowe na ekranach pomocniczych, oraz z Apple/Google billing do obsługi zakupów w aplikacji. Sentry jest używany wyłącznie wtedy, gdy w danej wersji aplikacji jest włączony. Masz pełne prawa wynikające z RODO: dostęp, sprostowanie, usunięcie, przenośność — większość możesz wykonać samodzielnie w aplikacji.</p>
 <h2>3. Jakie dane przetwarzamy</h2>
 <h3>3.1 Dane wyłącznie lokalne</h3>
-<p>Wpisy, wiadomości, tagi, mood check-iny, zdjęcia i notatki głosowe są przechowywane <strong>lokalnie na Twoim urządzeniu</strong> w formie zaszyfrowanej (MMKV z kluczem wyprowadzanym z urządzenia, przechowywanym w Apple Keychain / Android Keystore). Podczas synchronizacji z urządzeniem sparowanego partnera treść jest <strong>szyfrowana end-to-end</strong> przy użyciu kluczy <code>tweetnacl</code> generowanych na każdym urządzeniu — twórca Mote nie ma technicznej możliwości odczytania Twoich wpisów.</p>
+<p>Wpisy, wiadomości, tagi, mood check-iny, zdjęcia są przechowywane <strong>lokalnie na Twoim urządzeniu</strong> w formie zaszyfrowanej (MMKV z kluczem wyprowadzanym z urządzenia, przechowywanym w Apple Keychain / Android Keystore). Podczas synchronizacji z urządzeniem sparowanego partnera treść jest <strong>szyfrowana end-to-end</strong> przy użyciu kluczy <code>tweetnacl</code> generowanych na każdym urządzeniu — twórca Mote nie ma technicznej możliwości odczytania Twoich wpisów.</p>
 <h3>3.2 Przekaźnik parowania (Cloudflare)</h3>
 <p>Aby sparować dwa urządzenia, Mote używa 6-znakowego kodu zaproszenia lub kodu QR. Przekaźnik parowania działa na Cloudflare Worker + Durable Object (storage SQLite) hostowanym przez Cloudflare. Przekaźnik:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>informacje o urządzeniu (model, wersja systemu, locale);</li>
 <li>wersję aplikacji i build number.</li>
 </ul>
-<p>Sentry <strong>nie</strong> zbiera Twoich treści (wpisów, plików, danych szczepień, zdjęć, archiwów), nazw użytkownika ani innych PII. Dane diagnostyczne są przechowywane przez Sentry do <strong>90 dni</strong>. W niektórych wersjach produkcyjnych Sentry jest świadomie wyłączony (brak DSN) — w takim przypadku żadne dane diagnostyczne nie opuszczają Twojego urządzenia.</p>
-<h3>3.4 Reklamy (Unity Ads)</h3>
-<p>Mote wyświetla nieinwazyjne reklamy na ekranach: Ustawienia, Empty state i Eksport. Reklamy są dostarczane przez <strong>Unity Ads</strong>, którego SDK zbiera:</p>
+<p>Jeśli Sentry jest skonfigurowane, otrzymuje dane o awariach i błędach, w tym ślady stosu oraz informacje o urządzeniu i aplikacji. Aplikacja stara się usuwać dane wrażliwe, ale nie może zagwarantować, że dane diagnostyczne nie zawierają danych osobowych. Okres przechowywania zależy od konfiguracji usługi Sentry.</p>
+<h3 id="ads">3.4 Reklamy (Unity Ads)</h3>
+<p>Personalizacja reklam wymaga osobnej decyzji w aplikacji. Na iOS wymagane jest również systemowe uprawnienie App Tracking Transparency (ATT); samo ATT nie jest zgodą na personalizację reklam. Decyzję można zmienić w aplikacji. Unity Ads może przetwarzać identyfikatory reklamowe i informacje o urządzeniu.</p>
 <ul>
 <li><strong>identyfikator reklamowy</strong> (Android Advertising ID / Apple IDFA), udostępniany Unity Ads w celu serwowania reklam;</li>
 <li>dane diagnostyczne (model urządzenia, lokalizacja na poziomie kraju, język).</li>
 </ul>
-<p>Domyślnym trybem są <strong>reklamy nie-spersonalizowane</strong>. Na iOS, przed użyciem identyfikatora typu tracking, Mote wyświetla systemowy monit App Tracking Transparency (ATT); na Androidzie identyfikatorem reklamowym zarządzasz w ustawieniach systemu. Reklamy możesz trwale wyłączyć jednorazowym zakupem IAP Lifetime / Premium.</p>
 <h3>3.5 Zakupy w aplikacji (IAP)</h3>
 <p>Mote oferuje funkcje płatne przez Apple In-App Purchase (iOS) i Google Play Billing (Android). Przy zakupie:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Uprawnienia urządzenia</h3>
 <ul>
 <li><strong>Aparat</strong> (<code>CAMERA</code>): robienie zdjęć do wpisów (opcjonalnie).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): nagrywanie wiadomości głosowych (opcjonalnie).</li>
 <li><strong>Zdjęcia / Media</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): dodawanie lub przetwarzanie obrazów z galerii (opcjonalnie, chyba że stanowi to podstawową funkcję aplikacji).</li>
 <li><strong>Powiadomienia</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): przypomnienia i status operacji (opcjonalnie).</li>
 <li><strong>Wibracje</strong> (<code>VIBRATE</code>): haptyczny feedback UI (opcjonalnie).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Powiadomienia i aktualizacje</h3>
 <p>Przypomnienia są planowane na urządzeniu. Do powiadomień od sparowanej osoby Mote przekazuje token Expo, identyfikator pary i użytkownika oraz język do usługi parowania. Powiadomienia dostarczają Expo i Apple (APNs) lub Google (FCM). Powiadomienia o aktualizacjach możesz osobno włączyć i wyłączyć w Ustawieniach w wersjach z tym przełącznikiem.</p>
 <p>Po włączeniu powiadomień o aktualizacjach aplikacja przesyła do usługi powiadomień token Expo, losowy identyfikator instalacji, język, platformę, wersję aplikacji, numer kompilacji, kanał wydania, kategorię aktualizacji i stan Premium. Wyłączenie tej opcji powoduje żądanie wyrejestrowania po uzyskaniu połączenia. Uprawnienie do powiadomień możesz także cofnąć w ustawieniach systemowych.</p>
+<p>Jeśli usługa wersji jest skonfigurowana, Mote może przesyłać do niej trwały losowy identyfikator instalacji, platformę, wersję aplikacji, numer kompilacji i kanał wydania, niezależnie od zgody na powiadomienia. Okres przechowywania na serwerze zależy od konfiguracji usługi.</p>
 <h2>4. W jakim celu przetwarzamy te dane</h2>
 <ul>
 <li><strong>Uruchamianie aplikacji na Twoim urządzeniu</strong> — lokalna pamięć i (gdy ma to zastosowanie) szyfrowanie pozwalają zachować dane między sesjami.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Wykonanie umowy</strong> (art. 6 ust. 1 lit. b RODO) — uruchamianie aplikacji, synchronizacja z partnerem, realizacja zakupów.</li>
 <li><strong>Prawnie uzasadniony interes</strong> (art. 6 ust. 1 lit. f RODO) — diagnostyka Sentry, zapobieganie nadużyciom, reklamy nie-spersonalizowane. Naszym interesem jest poprawa stabilności i utrzymanie wersji bezpłatnej; nie narusza to Twoich praw podstawowych.</li>
-<li><strong>Zgoda</strong> (art. 6 ust. 1 lit. a RODO) — reklamy spersonalizowane, gdy wyrazisz zgodę przez monit ATT (iOS) lub ustawienia w aplikacji. Możesz wycofać zgodę w dowolnym momencie bez wpływu na wcześniejsze przetwarzanie.</li>
+<li><strong>Zgoda</strong> (art. 6 ust. 1 lit. a RODO) — <a href="#ads">Personalizacja reklam wymaga osobnej decyzji w aplikacji.</a> Możesz wycofać zgodę w dowolnym momencie bez wpływu na wcześniejsze przetwarzanie.</li>
 <li><strong>Zgoda / wybór umowny dla funkcji opcjonalnych</strong> (art. 6 ust. 1 lit. a i b RODO) — logowanie przez Apple lub Google oraz korzystanie z szyfrowanej kopii w chmurze to opcjonalne działania, które podejmujesz z własnego wyboru. Powiązane przetwarzanie opiera się na wynikającej z tego umowie dla wybranej funkcji lub na Twojej zgodzie; możesz się wycofać w dowolnym momencie, wylogowując się lub usuwając konto.</li>
 <li><strong>Obowiązek prawny</strong> (art. 6 ust. 1 lit. c RODO) — wyłącznie gdy musimy odpowiedzieć na wiążące żądanie organu.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Wiadomości E2E real-time</td><td>Przekaźnik Cloudflare (zaszyfrowane)</td><td>Tylko do dostarczenia do urządzenia partnera, potem usuwane</td></tr>
 <tr><td>Losowy ID pary</td><td>Oba urządzenia + przekaźnik</td><td>Do momentu rozparowania lub wyczyszczenia danych aplikacji</td></tr>
 <tr><td>Identyfikator reklamowy</td><td>Systemy Unity Ads</td><td>Zgodnie z polityką retencji Unity</td></tr>
-<tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>Do 90 dni od zdarzenia</td></tr>
+<tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>Okres przechowywania zależy od konfiguracji usługi Sentry</td></tr>
 <tr><td>Token zakupu / paragon IAP</td><td>Twoje urządzenie + Apple / Google</td><td>Do odinstalowania; Apple / Google przechowują rekordy transakcji wg własnych polityk</td></tr>
 <tr><td>Token sesji JWT</td><td>Twoje urządzenie (bezpieczny magazyn)</td><td>Do 30 dni, odświeżalny w ciągu ostatnich 7 dni; usuwany przy wylogowaniu</td></tr>
 <tr><td>Powiązanie z dostawcą logowania, wewnętrzny rekord konta, zapis uprawnienia</td><td>Backend Mote (Cloudflare)</td><td>Do momentu użycia opcji Usuń konto lub zgłoszenia usunięcia do wsparcia</td></tr>

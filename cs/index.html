@@ -77,10 +77,10 @@
 <p>Pro verzi aplikace distribuovanou přes Google Play je správcem údajů LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Tyto Zásady ochrany osobních údajů vysvětlují, jaké osobní údaje aplikace Mote zpracovává, jak, proč a jaká máte práva.</p>
 <h2>2. Souhrn ve srozumitelném jazyce</h2>
-<p>Obsah vašich záznamů neukládáme na našich serverech. Vaše zprávy, fotografie, hlasové poznámky, záznamy nálady a štítky jsou šifrovány na vašem zařízení a při synchronizaci s partnerem jsou šifrovány koncově-koncově během přenosu. Mote lze plně používat bez vytvoření účtu; přihlášení přes Apple nebo Google je volitelné a umožňuje synchronizaci oprávnění Premium a obnovu šifrované zálohy v cloudu napříč vašimi zařízeními — obsah vaší cloudové zálohy nikdy nezískáváme nešifrovaný. Pro neinvazivní bannerové reklamy na pomocných obrazovkách používáme Unity Ads a pro zpracování nákupů v aplikaci využíváme fakturaci Apple/Google. Sentry se používá pouze tehdy, je-li explicitně povoleno v sestavení pro hlášení pádů. Máte plná práva dle GDPR, včetně přístupu, výmazu a přenositelnosti — většinu z nich lze uplatnit přímo v aplikaci.</p>
+<p>Obsah vašich záznamů neukládáme na našich serverech. Vaše zprávy, fotografie, záznamy nálady a štítky jsou šifrovány na vašem zařízení a při synchronizaci s partnerem jsou šifrovány koncově-koncově během přenosu. Mote lze plně používat bez vytvoření účtu; přihlášení přes Apple nebo Google je volitelné a umožňuje synchronizaci oprávnění Premium a obnovu šifrované zálohy v cloudu napříč vašimi zařízeními — obsah vaší cloudové zálohy nikdy nezískáváme nešifrovaný. Pro neinvazivní bannerové reklamy na pomocných obrazovkách používáme Unity Ads a pro zpracování nákupů v aplikaci využíváme fakturaci Apple/Google. Sentry se používá pouze tehdy, je-li explicitně povoleno v sestavení pro hlášení pádů. Máte plná práva dle GDPR, včetně přístupu, výmazu a přenositelnosti — většinu z nich lze uplatnit přímo v aplikaci.</p>
 <h2>3. Údaje, které zpracováváme</h2>
 <h3>3.1 Lokální data</h3>
-<p>Záznamy, zprávy, štítky, záznamy nálady, fotografie a hlasové poznámky, které přidáte, jsou uloženy <strong>lokálně na vašem zařízení</strong> v šifrované podobě (MMKV s klíčem odvozeným ze zařízení a uloženým v Apple Keychain / Android Keystore). Při synchronizaci se zařízením vašeho spárovaného partnera je obsah <strong>koncově-koncově šifrován</strong> pomocí <code>tweetnacl</code> klíčů generovaných na každém zařízení — vývojář aplikace Mote nemůže číst vaše záznamy.</p>
+<p>Záznamy, zprávy, štítky, záznamy nálady, fotografie, které přidáte, jsou uloženy <strong>lokálně na vašem zařízení</strong> v šifrované podobě (MMKV s klíčem odvozeným ze zařízení a uloženým v Apple Keychain / Android Keystore). Při synchronizaci se zařízením vašeho spárovaného partnera je obsah <strong>koncově-koncově šifrován</strong> pomocí <code>tweetnacl</code> klíčů generovaných na každém zařízení — vývojář aplikace Mote nemůže číst vaše záznamy.</p>
 <h3>3.2 Relé pro párování (Cloudflare)</h3>
 <p>Pro spárování dvou zařízení používá Mote 6znakový zvací kód nebo QR kód. Relé pro párování běží na Cloudflare Worker + Durable Object (podporováno SQLite) hostovaném společností Cloudflare. Relé:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>informace o zařízení (model, verze OS, národní prostředí),</li>
 <li>verzi aplikace a číslo sestavení.</li>
 </ul>
-<p>Sentry <strong>neshromažďuje</strong> váš obsah (záznamy, soubory, očkovací záznamy, fotografie, archivy), uživatelská jména ani jiné PII. Diagnostická data jsou společností Sentry uchovávána po dobu až <strong>90 dní</strong>. V některých produkčních sestaveních je Sentry záměrně deaktivováno (není nakonfigurováno žádné DSN) — v takovém případě žádná diagnostická data neopouštějí vaše zařízení.</p>
-<h3>3.4 Reklama (Unity Ads)</h3>
-<p>Mote zobrazuje neinvazivní reklamy na obrazovkách Nastavení, Prázdný stav a Export. Reklamy jsou dodávány společností <strong>Unity Ads</strong>, jejíž SDK shromažďuje:</p>
+<p>Je-li Sentry nakonfigurováno, přijímá diagnostiku chyb a pádů, například trasování zásobníku a údaje o zařízení a aplikaci. Aplikace se snaží citlivá pole odstranit, ale nemůže zaručit, že diagnostika neobsahuje osobní údaje. Doba uchování závisí na konfiguraci Sentry.</p>
+<h3 id="ads">3.4 Reklama (Unity Ads)</h3>
+<p>Personalizovaná reklama vyžaduje samostatnou volbu v aplikaci. V iOS je navíc nutné systémové oprávnění App Tracking Transparency (ATT); samotné ATT není souhlasem s personalizací. Volbu můžete v aplikaci změnit. Unity Ads může zpracovávat reklamní identifikátory a údaje o zařízení.</p>
 <ul>
 <li><strong>reklamní ID</strong> (Android Advertising ID / Apple IDFA), sdílené se společností Google pro zobrazování reklam;</li>
 <li>diagnostická data (model zařízení, poloha na úrovni země, jazyk).</li>
 </ul>
-<p>Výchozí režim jsou <strong>nepersonalizované reklamy</strong>. Na iOS se před použitím jakéhokoli sledovacího identifikátoru zobrazí výzva App Tracking Transparency (ATT), která žádá o váš souhlas; na Androidu ovládáte reklamní ID v systémovém Nastavení. Reklamy lze trvale deaktivovat prostřednictvím Lifetime / Premium IAP.</p>
 <h3>3.5 Nákupy v aplikaci (IAP)</h3>
 <p>Mote nabízí placené funkce prostřednictvím Apple In-App Purchase (iOS) a Google Play Billing (Android). Když provedete nákup:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Oprávnění zařízení</h3>
 <ul>
 <li><strong>Kamera</strong> (<code>CAMERA</code>): pořizování fotografií pro záznamy (volitelné).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): nahrávání hlasových zpráv (volitelné).</li>
 <li><strong>Fotografie / Média</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): přidávání nebo zpracování obrázků z galerie (volitelné, pokud není vyžadováno pro základní funkci aplikace).</li>
 <li><strong>Oznámení</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): připomenutí a stav operací (volitelné).</li>
 <li><strong>Vibrace</strong> (<code>VIBRATE</code>): haptická zpětná vazba uživatelského rozhraní (volitelné).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Oznámení a aktualizace</h3>
 <p>Připomínky se plánují v zařízení. Pro oznámení od spárované osoby odesílá Mote párovací službě token Expo, identifikátory páru a uživatele a jazyk. Oznámení doručuje Expo a Apple (APNs) nebo Google (FCM). Ve verzích s přepínačem aktualizací lze tato oznámení samostatně zapnout nebo vypnout v nastavení.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Je-li služba verzí nakonfigurována, může jí Mote zasílat trvalý náhodný identifikátor instalace, platformu, verzi aplikace, sestavení a distribuční kanál nezávisle na povolení oznámení. Uchování na serveru závisí na konfiguraci služby.</p>
 <h2>4. Proč tato data zpracováváme (účely)</h2>
 <ul>
 <li><strong>Spouštění aplikace na vašem zařízení</strong> — lokální úložiště a (kde je přítomno) šifrování umožňují vašim datům přetrvávat mezi relacemi.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Plnění smlouvy</strong> (čl. 6 odst. 1 písm. b) GDPR) — spouštění aplikace, synchronizace s partnerem, zpracování vašich nákupů.</li>
 <li><strong>Oprávněný zájem</strong> (čl. 6 odst. 1 písm. f) GDPR) — diagnostika Sentry, prevence podvodů / zneužití, nepersonalizovaná reklama. Naším zájmem je zlepšení stability a udržení bezplatné verze; to nepřevažuje nad vašimi základními právy.</li>
-<li><strong>Souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR) — personalizovaná reklama, kde udělujete souhlas prostřednictvím výzvy ATT (iOS) nebo předvolby v aplikaci. Souhlas můžete kdykoli odvolat, aniž by to ovlivnilo dříve provedené zpracování.</li>
+<li><strong>Souhlas</strong> (čl. 6 odst. 1 písm. a) GDPR) — <a href="#ads">Personalizovaná reklama vyžaduje samostatnou volbu v aplikaci.</a> Souhlas můžete kdykoli odvolat, aniž by to ovlivnilo dříve provedené zpracování.</li>
 <li><strong>Souhlas / smluvní volba pro volitelné funkce</strong> (čl. 6 odst. 1 písm. a) a b) GDPR) — přihlášení přes Apple nebo Google a používání šifrované zálohy v cloudu jsou volitelné akce, které podniknete z vlastního rozhodnutí. Související zpracování je založeno na smlouvě vyplývající z funkce, kterou jste zvolili, nebo na vašem souhlasu; kdykoli se můžete odhlásit odhlášením nebo smazáním účtu.</li>
 <li><strong>Právní povinnost</strong> (čl. 6 odst. 1 písm. c) GDPR) — pouze v případě, že musíme reagovat na zákonnou žádost úřadů.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>E2E zprávy v reálném čase</td><td>Relé Cloudflare (šifrované)</td><td>Uloženo pouze do doručení spárovanému zařízení, poté smazáno</td></tr>
 <tr><td>Náhodné ID páru</td><td>Obě zařízení + relé</td><td>Dokud neodpárujete nebo nesmažete data aplikace</td></tr>
 <tr><td>Reklamní ID</td><td>Systémy Unity Ads</td><td>Dle zásad uchování Unity</td></tr>
-<tr><td>Data o pádech Sentry</td><td>Systémy Sentry</td><td>Až 90 dní od události</td></tr>
+<tr><td>Data o pádech Sentry</td><td>Systémy Sentry</td><td>Doba uchování závisí na konfiguraci Sentry</td></tr>
 <tr><td>Token nákupu IAP / potvrzení</td><td>Vaše zařízení + Apple / Google</td><td>Dokud neodinstalujete; Apple / Google uchovávají záznamy transakcí dle svých zásad</td></tr>
 <tr><td>Token relace JWT</td><td>Vaše zařízení (bezpečné úložiště)</td><td>Až 30 dní, lze obnovit během posledních 7 dní; odstraněno při odhlášení</td></tr>
 <tr><td>Propojení s poskytovatelem, interní záznam účtu, záznam oprávnění</td><td>Backend Mote (Cloudflare)</td><td>Dokud nepoužijete možnost Smazat účet nebo nepožádáte podporu o smazání</td></tr>

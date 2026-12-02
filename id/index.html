@@ -77,10 +77,10 @@
 <p>Untuk versi aplikasi yang didistribusikan melalui Google Play, pengendali data adalah LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Kebijakan Privasi ini menjelaskan data pribadi apa yang Mote proses, bagaimana, mengapa, dan hak-hak apa yang Anda miliki.</p>
 <h2>2. Ringkasan bahasa sederhana</h2>
-<p>Kami tidak menyimpan konten entri Anda di server kami. Pesan, foto, catatan suara, check-in suasana hati, dan tag Anda dienkripsi di perangkat Anda dan, saat disinkronkan dengan pasangan Anda, dienkripsi ujung ke ujung saat transit. Mote dapat digunakan sepenuhnya tanpa membuat akun; masuk dengan Apple atau Google bersifat opsional dan memungkinkan sinkronisasi hak Premium serta pemulihan cadangan cloud terenkripsi di seluruh perangkat Anda — kami tidak pernah menerima konten cadangan cloud Anda dalam bentuk tidak terenkripsi. Kami menggunakan Unity Ads untuk iklan banner yang tidak mengganggu di layar tambahan dan penagihan Apple/Google untuk memproses pembelian dalam aplikasi. Sentry hanya digunakan ketika secara eksplisit diaktifkan dalam build untuk melaporkan kerusakan. Anda memiliki hak GDPR penuh termasuk akses, penghapusan, dan portabilitas — sebagian besar dapat dilaksanakan langsung di aplikasi.</p>
+<p>Kami tidak menyimpan konten entri Anda di server kami. Pesan, foto, check-in suasana hati, dan tag Anda dienkripsi di perangkat Anda dan, saat disinkronkan dengan pasangan Anda, dienkripsi ujung ke ujung saat transit. Mote dapat digunakan sepenuhnya tanpa membuat akun; masuk dengan Apple atau Google bersifat opsional dan memungkinkan sinkronisasi hak Premium serta pemulihan cadangan cloud terenkripsi di seluruh perangkat Anda — kami tidak pernah menerima konten cadangan cloud Anda dalam bentuk tidak terenkripsi. Kami menggunakan Unity Ads untuk iklan banner yang tidak mengganggu di layar tambahan dan penagihan Apple/Google untuk memproses pembelian dalam aplikasi. Sentry hanya digunakan ketika secara eksplisit diaktifkan dalam build untuk melaporkan kerusakan. Anda memiliki hak GDPR penuh termasuk akses, penghapusan, dan portabilitas — sebagian besar dapat dilaksanakan langsung di aplikasi.</p>
 <h2>3. Data yang kami proses</h2>
 <h3>3.1 Data khusus lokal</h3>
-<p>Entri, pesan, tag, check-in suasana hati, foto, dan catatan suara yang Anda tambahkan disimpan <strong>secara lokal di perangkat Anda</strong> dalam bentuk terenkripsi (MMKV dengan kunci turunan perangkat yang disimpan di Apple Keychain / Android Keystore). Saat disinkronkan dengan perangkat pasangan Anda yang terpasang, konten dienkripsi <strong>ujung ke ujung</strong> menggunakan kunci <code>tweetnacl</code> yang dibuat di setiap perangkat — pengembang Mote tidak dapat membaca entri Anda.</p>
+<p>Entri, pesan, tag, check-in suasana hati, foto, yang Anda tambahkan disimpan <strong>secara lokal di perangkat Anda</strong> dalam bentuk terenkripsi (MMKV dengan kunci turunan perangkat yang disimpan di Apple Keychain / Android Keystore). Saat disinkronkan dengan perangkat pasangan Anda yang terpasang, konten dienkripsi <strong>ujung ke ujung</strong> menggunakan kunci <code>tweetnacl</code> yang dibuat di setiap perangkat — pengembang Mote tidak dapat membaca entri Anda.</p>
 <h3>3.2 Relai pemasangan (Cloudflare)</h3>
 <p>Untuk memasangkan dua perangkat, Mote menggunakan kode undangan 6 karakter atau kode QR. Relai pemasangan berjalan pada Cloudflare Worker + Durable Object (didukung SQLite) yang di-host oleh Cloudflare. Relai ini:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>info perangkat (model, versi OS, lokal),</li>
 <li>versi aplikasi dan nomor build.</li>
 </ul>
-<p>Sentry <strong>tidak</strong> mengumpulkan konten Anda (entri, file, catatan vaksinasi, foto, arsip), nama pengguna, atau PII lainnya. Data diagnostik disimpan oleh Sentry hingga <strong>90 hari</strong>. Dalam beberapa build produksi, Sentry sengaja dinonaktifkan (tidak ada DSN yang dikonfigurasi) — dalam hal ini tidak ada data diagnostik yang meninggalkan perangkat Anda.</p>
-<h3>3.4 Periklanan (Unity Ads)</h3>
-<p>Mote menampilkan iklan yang tidak mengganggu di Pengaturan, status Kosong, dan Ekspor. Iklan dikirimkan oleh <strong>Unity Ads</strong>, yang SDK-nya mengumpulkan:</p>
+<p>Jika Sentry dikonfigurasi, layanan menerima diagnostik kerusakan dan kesalahan, seperti jejak tumpukan serta informasi perangkat dan aplikasi. Aplikasi berupaya menghapus bidang sensitif, tetapi tidak dapat menjamin bahwa diagnostik tidak mengandung data pribadi. Masa penyimpanan bergantung pada konfigurasi Sentry.</p>
+<h3 id="ads">3.4 Periklanan (Unity Ads)</h3>
+<p>Iklan yang dipersonalisasi memerlukan pilihan terpisah di aplikasi. Di iOS, izin sistem App Tracking Transparency (ATT) juga diperlukan; ATT saja bukan persetujuan untuk personalisasi. Anda dapat mengubah pilihan di aplikasi. Unity Ads dapat memproses pengenal iklan dan informasi perangkat.</p>
 <ul>
 <li><strong>ID Iklan</strong> (Android Advertising ID / Apple IDFA), dibagikan dengan Google untuk menayangkan iklan;</li>
 <li>data diagnostik (model perangkat, lokasi tingkat negara, bahasa).</li>
 </ul>
-<p>Mode default adalah <strong>iklan non-personalisasi</strong>. Di iOS, perintah App Tracking Transparency (ATT) meminta persetujuan Anda sebelum pengenal tingkat pelacakan digunakan; di Android Anda mengontrol ID Iklan di bawah Pengaturan sistem. Iklan dapat dinonaktifkan secara permanen melalui IAP Seumur Hidup / Premium.</p>
 <h3>3.5 Pembelian dalam aplikasi (IAP)</h3>
 <p>Mote menawarkan fitur berbayar melalui Apple In-App Purchase (iOS) dan Google Play Billing (Android). Ketika Anda melakukan pembelian:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Izin perangkat</h3>
 <ul>
 <li><strong>Kamera</strong> (<code>CAMERA</code>): mengambil foto untuk entri (opsional).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): merekam pesan suara (opsional).</li>
 <li><strong>Foto / Media</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): menambahkan atau memproses gambar dari galeri (opsional kecuali diperlukan untuk fungsi inti aplikasi).</li>
 <li><strong>Notifikasi</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): pengingat dan status operasi (opsional).</li>
 <li><strong>Getar</strong> (<code>VIBRATE</code>): umpan balik UI haptik (opsional).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Notifikasi dan pembaruan</h3>
 <p>Pengingat dijadwalkan pada perangkat. Untuk notifikasi dari pasangan yang terhubung, Mote mengirim token push Expo, pengenal pasangan dan pengguna, serta bahasa ke layanan pemasangan. Expo dan Apple (APNs) atau Google (FCM) mengirimkan notifikasi. Pada versi dengan sakelar pembaruan, notifikasi pembaruan dapat diaktifkan atau dinonaktifkan secara terpisah di Pengaturan.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Jika layanan versi dikonfigurasi, Mote dapat mengirim pengenal instalasi acak yang tetap, platform, versi aplikasi, build, dan kanal rilis ke layanan, terlepas dari izin notifikasi. Penyimpanan di server bergantung pada konfigurasi layanan.</p>
 <h2>4. Mengapa kami memproses data ini (tujuan)</h2>
 <ul>
 <li><strong>Menjalankan aplikasi di perangkat Anda</strong> — penyimpanan lokal dan (jika ada) enkripsi memungkinkan data Anda bertahan antar sesi.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Pelaksanaan kontrak</strong> (GDPR Art. 6(1)(b)) — menjalankan aplikasi, menyinkronkan dengan pasangan Anda, memproses pembelian Anda.</li>
 <li><strong>Kepentingan sah</strong> (GDPR Art. 6(1)(f)) — diagnostik Sentry, pencegahan penipuan / penyalahgunaan, periklanan non-personalisasi. Kepentingan kami adalah meningkatkan stabilitas dan mempertahankan tingkatan gratis; ini tidak mengesampingkan hak-hak dasar Anda.</li>
-<li><strong>Persetujuan</strong> (GDPR Art. 6(1)(a)) — periklanan personalisasi, di mana Anda memberikan persetujuan melalui perintah ATT (iOS) atau preferensi dalam aplikasi. Anda dapat menarik persetujuan kapan saja tanpa memengaruhi pemrosesan sebelumnya.</li>
+<li><strong>Persetujuan</strong> (GDPR Art. 6(1)(a)) — <a href="#ads">Iklan yang dipersonalisasi memerlukan pilihan terpisah di aplikasi.</a> Anda dapat menarik persetujuan kapan saja tanpa memengaruhi pemrosesan sebelumnya.</li>
 <li><strong>Persetujuan / pilihan kontraktual untuk fitur opsional</strong> (GDPR Art. 6(1)(a) and (b)) — masuk dengan Apple atau Google dan menggunakan cadangan cloud terenkripsi adalah tindakan opsional yang Anda pilih untuk dilakukan. Pemrosesan terkait didasarkan pada kontrak yang timbul untuk fitur yang Anda pilih, atau persetujuan Anda; Anda dapat menarik kembali kapan saja dengan keluar atau menghapus akun Anda.</li>
 <li><strong>Kewajiban hukum</strong> (GDPR Art. 6(1)(c)) — hanya ketika kami harus menanggapi permintaan yang sah dari pihak berwenang.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Pesan E2E real-time</td><td>Relai Cloudflare (terenkripsi)</td><td>Disimpan hanya sampai dikirim ke perangkat yang terpasang, lalu dihapus</td></tr>
 <tr><td>ID pasangan acak</td><td>Kedua perangkat + relai</td><td>Sampai Anda membatalkan pemasangan atau menghapus data aplikasi</td></tr>
 <tr><td>ID Iklan</td><td>Sistem Unity Ads</td><td>Sesuai kebijakan retensi Unity</td></tr>
-<tr><td>Data kerusakan Sentry</td><td>Sistem Sentry</td><td>Hingga 90 hari sejak kejadian</td></tr>
+<tr><td>Data kerusakan Sentry</td><td>Sistem Sentry</td><td>Masa penyimpanan bergantung pada konfigurasi Sentry</td></tr>
 <tr><td>Token pembelian IAP / tanda terima</td><td>Perangkat Anda + Apple / Google</td><td>Sampai Anda menghapus instalasi; Apple / Google menyimpan catatan transaksi sesuai kebijakan mereka sendiri</td></tr>
 <tr><td>JWT sesi</td><td>Perangkat Anda (penyimpanan aman)</td><td>Hingga 30 hari, dapat diperbarui selama 7 hari terakhir; dihapus saat Anda keluar</td></tr>
 <tr><td>Tautan penyedia, rekaman akun internal, rekaman hak</td><td>Backend Mote (Cloudflare)</td><td>Sampai Anda menggunakan Hapus akun atau meminta dukungan untuk menghapusnya</td></tr>

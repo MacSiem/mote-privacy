@@ -77,10 +77,10 @@
 <p>Google Play aracılığıyla dağıtılan uygulama sürümü için veri denetleyicisi LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska'dır.</p>
 <p>Bu Gizlilik Politikası, Mote'un hangi kişisel verileri, nasıl, neden işlediğini ve sizin hangi haklara sahip olduğunuzu açıklamaktadır.</p>
 <h2>2. Basit dille özet</h2>
-<p>Girdilerinizin içeriğini sunucularımızda saklamıyoruz. Mesajlarınız, fotoğraflarınız, sesli notlarınız, ruh hali kontrol girişleriniz ve etiketleriniz cihazınızda şifrelenir ve partnerinizle senkronize edildiğinde, aktarım sırasında uçtan uca şifrelenir. Mote, hesap oluşturmadan tamamen kullanılabilir; Apple veya Google ile oturum açmak isteğe bağlıdır ve Premium yetkilendirme senkronizasyonu ile cihazlarınız arasında şifreli bulut yedeği kurtarmayı etkinleştirir — bulut yedeğinizin içeriğini asla şifresi çözülmüş olarak almayız. Yardımcı ekranlarda rahatsız edici olmayan banner reklamlar için Unity Ads'u ve uygulama içi satın alımları işlemek için Apple/Google faturalandırmasını kullanırız. Sentry, yalnızca çökmeleri bildirmek üzere bir derlemede açıkça etkinleştirildiğinde kullanılır. Erişim, silme ve taşınabilirlik dahil tüm GDPR haklarına sahipsiniz — çoğu doğrudan uygulama içinde kullanılabilir.</p>
+<p>Girdilerinizin içeriğini sunucularımızda saklamıyoruz. Mesajlarınız, fotoğraflarınız, ruh hali kontrol girişleriniz ve etiketleriniz cihazınızda şifrelenir ve partnerinizle senkronize edildiğinde, aktarım sırasında uçtan uca şifrelenir. Mote, hesap oluşturmadan tamamen kullanılabilir; Apple veya Google ile oturum açmak isteğe bağlıdır ve Premium yetkilendirme senkronizasyonu ile cihazlarınız arasında şifreli bulut yedeği kurtarmayı etkinleştirir — bulut yedeğinizin içeriğini asla şifresi çözülmüş olarak almayız. Yardımcı ekranlarda rahatsız edici olmayan banner reklamlar için Unity Ads'u ve uygulama içi satın alımları işlemek için Apple/Google faturalandırmasını kullanırız. Sentry, yalnızca çökmeleri bildirmek üzere bir derlemede açıkça etkinleştirildiğinde kullanılır. Erişim, silme ve taşınabilirlik dahil tüm GDPR haklarına sahipsiniz — çoğu doğrudan uygulama içinde kullanılabilir.</p>
 <h2>3. İşlediğimiz veriler</h2>
 <h3>3.1 Yalnızca yerel veriler</h3>
-<p>Eklediğiniz girdiler, mesajlar, etiketler, ruh hali kontrol girişleri, fotoğraflar ve sesli notlar, <strong>yerel olarak cihazınızda</strong> şifreli biçimde (Apple Keychain / Android Keystore'da tutulan, cihazdan türetilmiş bir anahtarla MMKV) saklanır. Eşleşmiş partnerinizin cihazıyla senkronize edildiğinde, içerik her cihazda oluşturulan <code>tweetnacl</code> anahtarları kullanılarak <strong>uçtan uca şifrelenir</strong> — Mote'un geliştiricisi girdilerinizi okuyamaz.</p>
+<p>Eklediğiniz girdiler, mesajlar, etiketler, ruh hali kontrol girişleri, fotoğraflar, <strong>yerel olarak cihazınızda</strong> şifreli biçimde (Apple Keychain / Android Keystore'da tutulan, cihazdan türetilmiş bir anahtarla MMKV) saklanır. Eşleşmiş partnerinizin cihazıyla senkronize edildiğinde, içerik her cihazda oluşturulan <code>tweetnacl</code> anahtarları kullanılarak <strong>uçtan uca şifrelenir</strong> — Mote'un geliştiricisi girdilerinizi okuyamaz.</p>
 <h3>3.2 Eşleştirme rölesi (Cloudflare)</h3>
 <p>İki cihazı eşleştirmek için Mote, 6 karakterli bir davet kodu veya QR kodu kullanır. Eşleştirme rölesi, Cloudflare tarafından barındırılan bir Cloudflare Worker + Durable Object (SQLite destekli) üzerinde çalışır. Röle:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>cihaz bilgisi (model, işletim sistemi sürümü, yerel ayar),</li>
 <li>uygulama sürümü ve yapı numarası.</li>
 </ul>
-<p>Sentry, içeriğinizi (girdiler, dosyalar, vaccination records, fotoğraflar, archives), kullanıcı adlarınızı veya diğer PII'nizi <strong>toplamaz</strong>. Tanı verileri Sentry tarafından <strong>90 güne</strong> kadar saklanır. Bazı üretim derlemelerinde Sentry kasıtlı olarak devre dışı bırakılır (DSN yapılandırılmamış) — bu durumda hiçbir tanı verisi cihazınızdan ayrılmaz.</p>
-<h3>3.4 Reklamcılık (Unity Ads)</h3>
-<p>Mote, Ayarlar, Boş durum ve Dışa Aktar ekranlarında rahatsız edici olmayan reklamlar gösterir. Reklamlar, SDK'sı şunları toplayan <strong>Unity Ads</strong> tarafından sunulur:</p>
+<p>Sentry yapılandırıldığında çökme ve hata tanı bilgilerini, örneğin yığın izlerini ve cihaz ile uygulama bilgilerini alır. Uygulama hassas alanları kaldırmaya çalışır ancak tanı bilgilerinin kişisel veri içermediğini garanti edemez. Saklama süresi Sentry yapılandırmasına bağlıdır.</p>
+<h3 id="ads">3.4 Reklamcılık (Unity Ads)</h3>
+<p>Kişiselleştirilmiş reklamlar uygulamada ayrı bir seçim gerektirir. iOS’ta ayrıca App Tracking Transparency (ATT) sistem izni gerekir; tek başına ATT kişiselleştirmeye rıza değildir. Seçiminizi uygulamada değiştirebilirsiniz. Unity Ads reklam tanımlayıcılarını ve cihaz bilgilerini işleyebilir.</p>
 <ul>
-<li>reklam sunmak için Google ile paylaşılan <strong>Reklam Kimliği</strong> (Android Advertising ID / Apple IDFA);</li>
+<li>reklam sunmak için Unity Ads ile paylaşılan <strong>Reklam Kimliği</strong> (Android Advertising ID / Apple IDFA);</li>
 <li>tanı verileri (cihaz modeli, ülke düzeyinde konum, dil).</li>
 </ul>
-<p>Varsayılan mod <strong>kişiselleştirilmemiş reklamlardır</strong>. iOS'ta, herhangi bir izleme düzeyinde tanımlayıcı kullanılmadan önce Uygulama İzleme Şeffaflığı (ATT) istemi onayınızı ister; Android'de Reklam Kimliğini sistem Ayarları altında kontrol edersiniz. Reklamlar, Yaşam Boyu / Premium IAP aracılığıyla kalıcı olarak devre dışı bırakılabilir.</p>
 <h3>3.5 Uygulama içi satın almalar (IAP)</h3>
 <p>Mote, Apple Uygulama İçi Satın Alma (iOS) ve Google Play Faturalandırma (Android) aracılığıyla ücretli özellikler sunar. Bir satın alma yaptığınızda:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Cihaz izinleri</h3>
 <ul>
 <li><strong>Kamera</strong> (<code>CAMERA</code>): girdiler için fotoğraf çekme (isteğe bağlı).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): sesli mesaj kaydetme (isteğe bağlı).</li>
 <li><strong>Fotoğraflar / Medya</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): galeriden görüntü ekleme veya işleme (uygulamanın temel işlevi için gerekmedikçe isteğe bağlı).</li>
 <li><strong>Bildirimler</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): hatırlatıcılar ve işlem durumu (isteğe bağlı).</li>
 <li><strong>Titreşim</strong> (<code>VIBRATE</code>): dokunsal kullanıcı arayüzü geri bildirimi (isteğe bağlı).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Bildirimler ve güncellemeler</h3>
 <p>Hatırlatıcılar cihazda zamanlanır. Mote, eşleştirilen kişiden bildirim almak için eşleştirme hizmetine bir Expo bildirim belirteci, çift ve kullanıcı tanımlayıcıları ile dil bilgisini gönderir. Bildirimleri Expo ve Apple (APNs) veya Google (FCM) iletir. Güncelleme bildirimleri için ayrı bir seçenek sunan sürümlerde bu bildirimleri ayarlardan açabilir veya kapatabilirsiniz.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Sürüm hizmeti yapılandırıldığında Mote, bildirim izninden bağımsız olarak kalıcı rastgele kurulum tanımlayıcısını, platformu, uygulama sürümünü, derlemeyi ve yayın kanalını hizmete gönderebilir. Sunucudaki saklama süresi hizmet yapılandırmasına bağlıdır.</p>
 <h2>4. Bu verileri neden işliyoruz (amaçlar)</h2>
 <ul>
 <li><strong>Uygulamayı cihazınızda çalıştırmak</strong> — yerel depolama ve (varsa) şifreleme, verilerinizin oturumlar arasında kalıcı olmasını sağlar.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Sözleşmenin ifası</strong> (GDPR Art. 6(1)(b)) — uygulamayı çalıştırma, partnerinizle senkronize etme, satın almalarınızı işleme.</li>
 <li><strong>Meşru menfaat</strong> (GDPR Art. 6(1)(f)) — Sentry tanıları, dolandırıcılık/kötüye kullanımı önleme, kişiselleştirilmemiş reklamcılık. Amacımız stabiliteyi iyileştirmek ve ücretsiz katmanı sürdürmektir; bu, temel haklarınızı geçersiz kılmaz.</li>
-<li><strong>Rıza</strong> (GDPR Art. 6(1)(a)) — kişiselleştirilmiş reklamcılık, burada ATT istemi (iOS) veya uygulama içi tercih aracılığıyla rıza verirsiniz. Önceden yapılan işlemleri etkilemeksizin rızanızı istediğiniz zaman geri çekebilirsiniz.</li>
+<li><strong>Rıza</strong> (GDPR Art. 6(1)(a)) — <a href="#ads">Kişiselleştirilmiş reklamlar uygulamada ayrı bir seçim gerektirir.</a> Önceden yapılan işlemleri etkilemeksizin rızanızı istediğiniz zaman geri çekebilirsiniz.</li>
 <li><strong>İsteğe bağlı özellikler için rıza / sözleşmeye dayalı seçim</strong> (GDPR Art. 6(1)(a) ve (b)) — Apple veya Google ile oturum açmak ve şifreli bulut yedeği kullanmak, kendi seçiminizle gerçekleştirdiğiniz isteğe bağlı eylemlerdir. İlgili işleme, seçtiğiniz özellik için ortaya çıkan sözleşmeye veya rızanıza dayanır; oturumu kapatarak veya hesabınızı silerek istediğiniz zaman geri çekebilirsiniz.</li>
 <li><strong>Yasal yükümlülük</strong> (GDPR Art. 6(1)(c)) — yalnızca yetkililerden gelen yasal bir talebe yanıt vermemiz gerektiğinde.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Gerçek zamanlı E2E mesajlar</td><td>Cloudflare rölesi (şifreli)</td><td>Yalnızca eşleştirilmiş cihaza teslim edilene kadar saklanır, sonra silinir</td></tr>
 <tr><td>Rastgele eşleştirme kimliği</td><td>Her iki cihaz + röle</td><td>Eşleştirmeyi kaldırana veya uygulama verilerini silene kadar</td></tr>
 <tr><td>Reklam Kimliği</td><td>Unity Ads sistemleri</td><td>Unity'ın saklama politikasına göre</td></tr>
-<tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Olaydan itibaren 90 güne kadar</td></tr>
+<tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Saklama süresi Sentry yapılandırmasına bağlıdır</td></tr>
 <tr><td>Uygulama İçi Satın Alma jetonu / makbuzu</td><td>Cihazınız + Apple / Google</td><td>Siz kaldırana kadar; Apple / Google, işlem kayıtlarını kendi politikalarına göre tutar</td></tr>
 <tr><td>Oturum JWT'si</td><td>Cihazınız (güvenli depolama)</td><td>En fazla 30 gün, son 7 gün içinde yenilenebilir; oturumu kapattığınızda kaldırılır</td></tr>
 <tr><td>Sağlayıcı bağlantısı, dahili hesap kaydı, yetkilendirme kaydı</td><td>Mote arka ucu (Cloudflare)</td><td>Siz Hesabı sil'i kullanana veya destekten silmelerini isteyene kadar</td></tr>

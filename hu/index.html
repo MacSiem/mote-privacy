@@ -77,10 +77,10 @@
 <p>A Google Playen keresztül terjesztett alkalmazás verziójának adatkezelője a(z) LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Ez az Adatvédelmi szabályzat elmagyarázza, hogy a Mote milyen személyes adatokat kezel, hogyan, miért, és milyen jogai vannak.</p>
 <h2>2. Közérthető összefoglaló</h2>
-<p>Bejegyzései tartalmát nem tároljuk szervereinken. Üzenetei, fotói, hangjegyzetek, hangulatjelentések és címkék titkosítva vannak az eszközén, és amikor szinkronizálja őket partnerével, végpontok között titkosítva továbbítódnak. A Mote teljes mértékben használható fiók létrehozása nélkül; az Apple-lel vagy Google-lal történő bejelentkezés opcionális, és lehetővé teszi a Prémium jogosultság szinkronizálását, valamint a titkosított felhő-biztonsági mentés helyreállítását az Ön eszközein — a felhő-biztonsági mentés tartalmát soha nem kapjuk meg titkosítatlanul. Unity Ads-ot használunk nem invazív szalaghirdetések megjelenítésére a kiegészítő képernyőkön, és Apple/Google számlázást az alkalmazáson belüli vásárlások feldolgozására. A Sentry-t csak akkor használjuk, ha egy adott buildben kifejezetten engedélyezve van a hibajelentéshez. Teljes GDPR jogai vannak, beleértve a hozzáférést, törlést és adathordozhatóságot — ezek többsége közvetlenül az alkalmazásban gyakorolható.</p>
+<p>Bejegyzései tartalmát nem tároljuk szervereinken. Üzenetei, fotói, hangulatjelentések és címkék titkosítva vannak az eszközén, és amikor szinkronizálja őket partnerével, végpontok között titkosítva továbbítódnak. A Mote teljes mértékben használható fiók létrehozása nélkül; az Apple-lel vagy Google-lal történő bejelentkezés opcionális, és lehetővé teszi a Prémium jogosultság szinkronizálását, valamint a titkosított felhő-biztonsági mentés helyreállítását az Ön eszközein — a felhő-biztonsági mentés tartalmát soha nem kapjuk meg titkosítatlanul. Unity Ads-ot használunk nem invazív szalaghirdetések megjelenítésére a kiegészítő képernyőkön, és Apple/Google számlázást az alkalmazáson belüli vásárlások feldolgozására. A Sentry-t csak akkor használjuk, ha egy adott buildben kifejezetten engedélyezve van a hibajelentéshez. Teljes GDPR jogai vannak, beleértve a hozzáférést, törlést és adathordozhatóságot — ezek többsége közvetlenül az alkalmazásban gyakorolható.</p>
 <h2>3. Az általunk kezelt adatok</h2>
 <h3>3.1 Kizárólag helyi adatok</h3>
-<p>Az Ön által hozzáadott bejegyzések, üzenetek, címkék, hangulatjelentések, fotók és hangjegyzetek <strong>helyileg az eszközén</strong> titkosított formában tárolódnak (MMKV egy eszközről származtatott kulccsal, amelyet az Apple Keychain / Android Keystore tárol). Amikor szinkronizálja a párosított partnere eszközével, a tartalom <strong>végpontok között titkosított</strong> lesz az egyes eszközökön generált <code>tweetnacl</code> kulcsok használatával — a Mote fejlesztője nem olvashatja bejegyzéseit.</p>
+<p>Az Ön által hozzáadott bejegyzések, üzenetek, címkék, hangulatjelentések, fotók <strong>helyileg az eszközén</strong> titkosított formában tárolódnak (MMKV egy eszközről származtatott kulccsal, amelyet az Apple Keychain / Android Keystore tárol). Amikor szinkronizálja a párosított partnere eszközével, a tartalom <strong>végpontok között titkosított</strong> lesz az egyes eszközökön generált <code>tweetnacl</code> kulcsok használatával — a Mote fejlesztője nem olvashatja bejegyzéseit.</p>
 <h3>3.2 Párosítási továbbító (Cloudflare)</h3>
 <p>Két eszköz párosításához a Mote egy 6 karakteres meghívó kódot vagy QR kódot használ. A párosítási továbbító egy Cloudflare Worker + Durable Object (SQLite-alapú) szerveren fut, amelyet a Cloudflare üzemeltet. A továbbító:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>eszközadatok (modell, operációs rendszer verziója, területi beállítás),</li>
 <li>alkalmazás verziója és build száma.</li>
 </ul>
-<p>A Sentry <strong>nem</strong> gyűjti az Ön tartalmát (bejegyzések, fájlok, oltási nyilvántartások, fotók, archívumok), felhasználóneveket vagy egyéb PII-t. A diagnosztikai adatokat a Sentry legfeljebb <strong>90 napig</strong> őrzi meg. Egyes gyártási buildekben a Sentry szándékosan le van tiltva (nincs DSN konfigurálva) — ebben az esetben semmilyen diagnosztikai adat nem hagyja el az eszközét.</p>
-<h3>3.4 Hirdetések (Unity Ads)</h3>
-<p>A Mote nem invazív hirdetéseket jelenít meg a Beállítások, Üres állapot és Exportálás képernyőkön. A hirdetéseket a <strong>Unity Ads</strong> szolgáltatja, melynek SDK-ja a következőket gyűjti:</p>
+<p>Ha a Sentry konfigurálva van, összeomlási és hibadiagnosztikai adatokat kap, például veremnyomokat és eszköz- és alkalmazásadatokat. Az alkalmazás megpróbálja eltávolítani az érzékeny mezőket, de nem garantálható, hogy a diagnosztika nem tartalmaz személyes adatokat. A megőrzési idő a Sentry beállításaitól függ.</p>
+<h3 id="ads">3.4 Hirdetések (Unity Ads)</h3>
+<p>A személyre szabott hirdetéshez külön választás szükséges az alkalmazásban. iOS-en az App Tracking Transparency (ATT) rendszerengedély is szükséges; az ATT önmagában nem hozzájárulás a személyre szabáshoz. A választás az alkalmazásban módosítható. A Unity Ads hirdetési azonosítókat és eszközadatokat kezelhet.</p>
 <ul>
 <li>a <strong>Hirdetési azonosító</strong>t (Android Advertising ID / Apple IDFA), amelyet megosztanak a Google-lal a hirdetések megjelenítéséhez;</li>
 <li>diagnosztikai adatokat (eszközmodell, ország szintű helymeghatározás, nyelv).</li>
 </ul>
-<p>Az alapértelmezett mód a <strong>nem személyre szabott hirdetések</strong>. iOS-en az App Tracking Transparency (ATT) prompt kéri az Ön hozzájárulását, mielőtt bármilyen nyomon követési célú azonosító használatba kerülne; Androidon a Rendszerbeállítások alatt szabályozhatja a Hirdetési azonosítót. A hirdetések véglegesen letilthatók az Élettartamra szóló / Prémium IAP megvásárlásával.</p>
 <h3>3.5 Alkalmazáson belüli vásárlások (IAP)</h3>
 <p>A Mote fizetős funkciókat kínál az Apple In-App Purchase (iOS) és a Google Play Billing (Android) segítségével. Amikor vásárlást hajt végre:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Eszközengedélyek</h3>
 <ul>
 <li><strong>Kamera</strong> (<code>CAMERA</code>): fotók készítése bejegyzésekhez (opcionális).</li>
-<li><strong>Mikrofon</strong> (<code>RECORD_AUDIO</code>): hangüzenetek rögzítése (opcionális).</li>
 <li><strong>Fotók / Média</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): képek hozzáadása vagy feldolgozása a galériából (opcionális, kivéve, ha az alkalmazás alapvető funkciójához szükséges).</li>
 <li><strong>Értesítések</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): emlékeztetők és működési állapot (opcionális).</li>
 <li><strong>Rezgés</strong> (<code>VIBRATE</code>): haptikus felhasználói felület visszajelzés (opcionális).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Értesítések és frissítések</h3>
 <p>Az emlékeztetőket a készülék ütemezi. A párosított személytől érkező értesítésekhez a Mote elküldi az Expo push tokent, a pár és a felhasználó azonosítóját, valamint a nyelvet a párosítási szolgáltatásnak. Az értesítéseket az Expo és az Apple (APNs) vagy a Google (FCM) kézbesíti. A frissítési értesítéseket külön kapcsolóval ellátott verziókban a beállításokban lehet be- és kikapcsolni.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Ha a verziószolgáltatás konfigurálva van, a Mote állandó véletlenszerű telepítési azonosítót, platformot, alkalmazásverziót, buildet és kiadási csatornát küldhet neki, az értesítési engedélytől függetlenül. A szerveren való megőrzés a szolgáltatás beállításaitól függ.</p>
 <h2>4. Miért kezeljük ezeket az adatokat (célok)</h2>
 <ul>
 <li><strong>Az alkalmazás futtatása az eszközén</strong> — a helyi tárolás és (adott esetben) a titkosítás lehetővé teszi, hogy adatai a munkamenetek között is megmaradjanak.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Szerződés teljesítése</strong> (GDPR 6. cikk (1) bekezdés b) pontja) — az alkalmazás futtatása, szinkronizálás a partnerével, vásárlásainak feldolgozása.</li>
 <li><strong>Jogos érdek</strong> (GDPR 6. cikk (1) bekezdés f) pontja) — Sentry diagnosztika, csalás / visszaélés megelőzése, nem személyre szabott hirdetések. Érdekünk a stabilitás javítása és az ingyenes szint fenntartása; ez nem írja felül az Ön alapvető jogait.</li>
-<li><strong>Hozzájárulás</strong> (GDPR 6. cikk (1) bekezdés a) pontja) — személyre szabott hirdetések, ahol Ön hozzájárulását adja az ATT prompton (iOS) vagy az alkalmazáson belüli preferenciákon keresztül. Bármikor visszavonhatja hozzájárulását anélkül, hogy az befolyásolná a korábbi adatkezelést.</li>
+<li><strong>Hozzájárulás</strong> (GDPR 6. cikk (1) bekezdés a) pontja) — <a href="#ads">A személyre szabott hirdetéshez külön választás szükséges az alkalmazásban.</a> Bármikor visszavonhatja hozzájárulását anélkül, hogy az befolyásolná a korábbi adatkezelést.</li>
 <li><strong>Hozzájárulás / szerződéses választás opcionális funkciókhoz</strong> (GDPR 6. cikk (1) bekezdés a) és b) pontja) — az Apple-lel vagy Google-lal történő bejelentkezés és a titkosított felhő-biztonsági mentés használata olyan opcionális műveletek, amelyeket Ön saját döntése alapján végez. A kapcsolódó adatkezelés az Ön által választott funkció eredményeként létrejövő szerződésen, vagy az Ön hozzájárulásán alapul; ezt bármikor visszavonhatja a kijelentkezéssel vagy a fiókja törlésével.</li>
 <li><strong>Jogi kötelezettség</strong> (GDPR 6. cikk (1) bekezdés c) pontja) — csak akkor, ha hatóságok jogszerű kérésére válaszolnunk kell.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Valós idejű E2E üzenetek</td><td>Cloudflare továbbító (titkosítva)</td><td>Csak addig tárolódik, amíg a párosított eszközre nem kézbesítik, majd törlődik</td></tr>
 <tr><td>Véletlenszerű páros azonosító</td><td>Mindkét eszköz + továbbító</td><td>Amíg nem szünteti meg a párosítást vagy nem törli az alkalmazás adatait</td></tr>
 <tr><td>Hirdetési azonosító</td><td>Unity Ads rendszerek</td><td>A Unity adatmegőrzési szabályzata szerint</td></tr>
-<tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>Az eseménytől számított legfeljebb 90 napig</td></tr>
+<tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>A megőrzési idő a Sentry beállításaitól függ</td></tr>
 <tr><td>IAP vásárlási token / nyugta</td><td>Az Ön eszköze + Apple / Google</td><td>Amíg el nem távolítja; az Apple / Google a saját szabályzataik szerint őrzik meg a tranzakciós rekordokat</td></tr>
 <tr><td>Munkamenet-JWT</td><td>Az Ön eszköze (biztonságos tároló)</td><td>Legfeljebb 30 nap, az utolsó 7 napban megújítható; kijelentkezéskor törlődik</td></tr>
 <tr><td>Szolgáltatói kapcsolat, belső fiókrekord, jogosultsági rekord</td><td>Mote backend (Cloudflare)</td><td>Amíg Ön nem használja a Fiók törlése funkciót, vagy nem kéri a támogatástól a törlést</td></tr>

@@ -77,10 +77,10 @@
 <p>Per la versione dell'app distribuita tramite Google Play, il titolare del trattamento dei dati è LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Questa Informativa sulla Privacy spiega quali dati personali Mote tratta, come, perché e quali diritti hai.</p>
 <h2>2. Riepilogo in linguaggio semplice</h2>
-<p>Non memorizziamo il contenuto dei tuoi inserimenti sui nostri server. I tuoi messaggi, foto, note vocali, check-in dell'umore e tag sono crittografati sul tuo dispositivo e, quando sincronizzati con il tuo partner, crittografati end-to-end durante il transito. Mote può essere utilizzato completamente senza creare un account; l'accesso con Apple o Google è opzionale e abilita la sincronizzazione dell'abilitazione Premium e il ripristino del backup crittografato in cloud sui tuoi dispositivi — non riceviamo mai il contenuto del tuo backup in cloud in forma non crittografata. Utilizziamo Unity Ads per annunci banner non invasivi su schermate ausiliarie e la fatturazione Apple/Google per elaborare gli acquisti in-app. Sentry viene utilizzato solo quando esplicitamente abilitato in una build per segnalare crash. Hai pieni diritti GDPR, inclusi accesso, cancellazione e portabilità — la maggior parte esercitabili direttamente nell'app.</p>
+<p>Non memorizziamo il contenuto dei tuoi inserimenti sui nostri server. I tuoi messaggi, foto, check-in dell'umore e tag sono crittografati sul tuo dispositivo e, quando sincronizzati con il tuo partner, crittografati end-to-end durante il transito. Mote può essere utilizzato completamente senza creare un account; l'accesso con Apple o Google è opzionale e abilita la sincronizzazione dell'abilitazione Premium e il ripristino del backup crittografato in cloud sui tuoi dispositivi — non riceviamo mai il contenuto del tuo backup in cloud in forma non crittografata. Utilizziamo Unity Ads per annunci banner non invasivi su schermate ausiliarie e la fatturazione Apple/Google per elaborare gli acquisti in-app. Sentry viene utilizzato solo quando esplicitamente abilitato in una build per segnalare crash. Hai pieni diritti GDPR, inclusi accesso, cancellazione e portabilità — la maggior parte esercitabili direttamente nell'app.</p>
 <h2>3. Dati che trattiamo</h2>
 <h3>3.1 Dati solo locali</h3>
-<p>Inserimenti, messaggi, tag, registrazioni dell'umore, foto e note vocali che aggiungi sono archiviati <strong>localmente sul tuo dispositivo</strong> in forma crittografata (MMKV con una chiave derivata dal dispositivo e conservata in Apple Keychain / Android Keystore). Quando sincronizzati con il dispositivo del tuo partner abbinato, i contenuti sono <strong>crittografati end-to-end</strong> utilizzando le chiavi <code>tweetnacl</code> generate su ogni dispositivo — lo sviluppatore di Mote non può leggere i tuoi inserimenti.</p>
+<p>Inserimenti, messaggi, tag, registrazioni dell'umore, foto che aggiungi sono archiviati <strong>localmente sul tuo dispositivo</strong> in forma crittografata (MMKV con una chiave derivata dal dispositivo e conservata in Apple Keychain / Android Keystore). Quando sincronizzati con il dispositivo del tuo partner abbinato, i contenuti sono <strong>crittografati end-to-end</strong> utilizzando le chiavi <code>tweetnacl</code> generate su ogni dispositivo — lo sviluppatore di Mote non può leggere i tuoi inserimenti.</p>
 <h3>3.2 Relay di abbinamento (Cloudflare)</h3>
 <p>Per abbinare due dispositivi, Mote utilizza un codice di invito di 6 caratteri o un codice QR. Il relay di abbinamento è eseguito su un Cloudflare Worker + Durable Object (con supporto SQLite) ospitato da Cloudflare. Il relay:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>informazioni sul dispositivo (modello, versione del sistema operativo, lingua/località),</li>
 <li>versione dell'app e numero di build.</li>
 </ul>
-<p>Sentry <strong>non</strong> raccoglie i tuoi contenuti (inserimenti, file, registri di vaccinazione, foto, archivi), nomi utente o altri PII. I dati diagnostici sono conservati da Sentry per un massimo di <strong>90 giorni</strong>. In alcune build di produzione, Sentry è intenzionalmente disabilitato (nessun DSN configurato) — in tal caso nessun dato diagnostico lascia il tuo dispositivo.</p>
-<h3>3.4 Pubblicità (Unity Ads)</h3>
-<p>Mote mostra annunci non invasivi su Impostazioni, Stato vuoto ed Esporta. Gli annunci sono forniti da <strong>Unity Ads</strong>, il cui SDK raccoglie:</p>
+<p>Quando Sentry è configurato, riceve dati diagnostici su arresti ed errori, come tracce e informazioni sul dispositivo e sull’app. L’app tenta di rimuovere i campi sensibili, ma non può garantire che i dati diagnostici non contengano dati personali. La conservazione dipende dalla configurazione di Sentry.</p>
+<h3 id="ads">3.4 Pubblicità (Unity Ads)</h3>
+<p>La pubblicità personalizzata richiede una scelta separata nell’app. Su iOS è necessaria anche l’autorizzazione di sistema App Tracking Transparency (ATT); ATT da sola non è consenso alla personalizzazione. Puoi cambiare scelta nell’app. Unity Ads può trattare identificatori pubblicitari e informazioni sul dispositivo.</p>
 <ul>
 <li>l'<strong>ID Pubblicitario</strong> (ID Pubblicitario Android / IDFA Apple), condiviso con Google per la pubblicazione di annunci;</li>
 <li>dati diagnostici (modello del dispositivo, posizione a livello di paese, lingua).</li>
 </ul>
-<p>La modalità predefinita è <strong>annunci non personalizzati</strong>. Su iOS, il prompt App Tracking Transparency (ATT) richiede il tuo consenso prima che venga utilizzato qualsiasi identificatore di livello di tracciamento; su Android controlli l'ID Pubblicitario nelle Impostazioni di sistema. Gli annunci possono essere disabilitati permanentemente tramite l'IAP Lifetime / Premium.</p>
 <h3>3.5 Acquisti in-app (IAP)</h3>
 <p>Mote offre funzionalità a pagamento tramite Apple In-App Purchase (iOS) e Google Play Billing (Android). Quando effettui un acquisto:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Permessi del dispositivo</h3>
 <ul>
 <li><strong>Fotocamera</strong> (<code>CAMERA</code>): scattare foto per gli inserimenti (opzionale).</li>
-<li><strong>Microfono</strong> (<code>RECORD_AUDIO</code>): registrare messaggi vocali (opzionale).</li>
 <li><strong>Foto / Media</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): aggiungere o elaborare immagini dalla galleria (opzionale, a meno che non sia richiesto per la funzione principale dell'app).</li>
 <li><strong>Notifiche</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): promemoria e stato delle operazioni (opzionale).</li>
 <li><strong>Vibrazione</strong> (<code>VIBRATE</code>): feedback tattile dell'interfaccia utente (opzionale).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Notifiche e aggiornamenti</h3>
 <p>I promemoria vengono programmati sul dispositivo. Per le notifiche della persona abbinata, Mote invia al servizio di abbinamento un token Expo, gli identificativi della coppia e dell’utente e la lingua. Expo e Apple (APNs) o Google (FCM) recapitano le notifiche. Nelle versioni con l’opzione per gli aggiornamenti, puoi attivare o disattivare separatamente questi avvisi nelle impostazioni.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Quando il servizio versioni è configurato, Mote può inviare un identificatore di installazione casuale e persistente, piattaforma, versione, build e canale di rilascio, indipendentemente dal permesso per le notifiche. La conservazione sul server dipende dalla configurazione del servizio.</p>
 <h2>4. Perché trattiamo questi dati (finalità)</h2>
 <ul>
 <li><strong>Eseguire l'app sul tuo dispositivo</strong> — l'archiviazione locale e (ove presente) la crittografia consentono ai tuoi dati di persistere tra le sessioni.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Esecuzione di un contratto</strong> (Art. 6, paragrafo 1, lettera b) — esecuzione dell'app, sincronizzazione con il tuo partner, elaborazione dei tuoi acquisti.</li>
 <li><strong>Legittimo interesse</strong> (Art. 6, paragrafo 1, lettera f) — diagnostiche di Sentry, prevenzione frodi / abusi, pubblicità non personalizzata. Il nostro interesse è migliorare la stabilità e sostenere il livello gratuito; questo non prevale sui tuoi diritti fondamentali.</li>
-<li><strong>Consenso</strong> (Art. 6, paragrafo 1, lettera a) — pubblicità personalizzata, dove concedi il consenso tramite il prompt ATT (iOS) o la preferenza in-app. Puoi revocare il consenso in qualsiasi momento senza pregiudicare il trattamento precedente.</li>
+<li><strong>Consenso</strong> (Art. 6, paragrafo 1, lettera a) — <a href="#ads">La pubblicità personalizzata richiede una scelta separata nell’app.</a> Puoi revocare il consenso in qualsiasi momento senza pregiudicare il trattamento precedente.</li>
 <li><strong>Consenso / scelta contrattuale per le funzionalità opzionali</strong> (Art. 6, paragrafo 1, lettere a e b) — l'accesso con Apple o Google e l'utilizzo del backup crittografato in cloud sono azioni facoltative che scegli di intraprendere. Il trattamento correlato si basa sul contratto risultante per la funzionalità selezionata o sul tuo consenso; puoi revocarlo in qualsiasi momento disconnettendoti o eliminando il tuo account.</li>
 <li><strong>Obbligo legale</strong> (Art. 6, paragrafo 1, lettera c) — solo quando dobbiamo rispondere a una richiesta legittima da parte delle autorità.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Messaggi E2E in tempo reale</td><td>Relay Cloudflare (crittografato)</td><td>Conservati solo fino alla consegna al dispositivo abbinato, quindi cancellati</td></tr>
 <tr><td>ID di abbinamento casuale</td><td>Entrambi i dispositivi + relay</td><td>Fino a quando non annulli l'abbinamento o cancelli i dati dell'app</td></tr>
 <tr><td>ID Pubblicitario</td><td>Sistemi Unity Ads</td><td>Secondo la politica di conservazione di Unity</td></tr>
-<tr><td>Dati di crash Sentry</td><td>Sistemi Sentry</td><td>Fino a 90 giorni dall'evento</td></tr>
+<tr><td>Dati di crash Sentry</td><td>Sistemi Sentry</td><td>La conservazione dipende dalla configurazione di Sentry</td></tr>
 <tr><td>Token di acquisto / ricevuta IAP</td><td>Il tuo dispositivo + Apple / Google</td><td>Fino alla disinstallazione; Apple / Google conservano i registri delle transazioni secondo le proprie politiche</td></tr>
 <tr><td>JWT di sessione</td><td>Il tuo dispositivo (archiviazione sicura)</td><td>Fino a 30 giorni, rinnovabile durante gli ultimi 7 giorni; rimosso alla disconnessione</td></tr>
 <tr><td>Collegamento al provider, record dell'account interno, record di abilitazione</td><td>Backend di Mote (Cloudflare)</td><td>Fino a quando non utilizzi Elimina account o chiedi all'assistenza di eliminarlo</td></tr>

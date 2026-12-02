@@ -77,10 +77,10 @@
 <p>Voor de via Google Play gedistribueerde versie van de app is de verwerkingsverantwoordelijke LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Dit Privacybeleid legt uit welke persoonsgegevens Mote verwerkt, hoe, waarom, en welke rechten u heeft.</p>
 <h2>2. Eenvoudige samenvatting</h2>
-<p>We bewaren de inhoud van uw notities niet op onze servers. Uw berichten, foto's, spraaknotities, stemmingscontroles en tags worden op uw apparaat versleuteld en, wanneer gesynchroniseerd met uw partner, end-to-end versleuteld tijdens verzending. Mote kan volledig worden gebruikt zonder een account aan te maken; inloggen met Apple of Google is optioneel en maakt synchronisatie van uw Premium-recht en herstel van een versleutelde cloudback-up op al uw apparaten mogelijk — we ontvangen de inhoud van uw cloudback-up nooit onversleuteld. We gebruiken Unity Ads voor niet-invasieve banneradvertenties op hulpenschermen en Apple/Google-facturering om in-app aankopen te verwerken. Sentry wordt alleen gebruikt wanneer expliciet ingeschakeld in een build om crashes te rapporteren. U heeft volledige AVG-rechten, waaronder inzage, verwijdering en gegevensoverdraagbaarheid — de meeste direct in de app uit te oefenen.</p>
+<p>We bewaren de inhoud van uw notities niet op onze servers. Uw berichten, foto's, stemmingscontroles en tags worden op uw apparaat versleuteld en, wanneer gesynchroniseerd met uw partner, end-to-end versleuteld tijdens verzending. Mote kan volledig worden gebruikt zonder een account aan te maken; inloggen met Apple of Google is optioneel en maakt synchronisatie van uw Premium-recht en herstel van een versleutelde cloudback-up op al uw apparaten mogelijk — we ontvangen de inhoud van uw cloudback-up nooit onversleuteld. We gebruiken Unity Ads voor niet-invasieve banneradvertenties op hulpenschermen en Apple/Google-facturering om in-app aankopen te verwerken. Sentry wordt alleen gebruikt wanneer expliciet ingeschakeld in een build om crashes te rapporteren. U heeft volledige AVG-rechten, waaronder inzage, verwijdering en gegevensoverdraagbaarheid — de meeste direct in de app uit te oefenen.</p>
 <h2>3. Gegevens die we verwerken</h2>
 <h3>3.1 Alleen lokale gegevens</h3>
-<p>Notities, berichten, tags, stemmingscontroles, foto's en spraaknotities die u toevoegt, worden <strong>lokaal op uw apparaat</strong> opgeslagen in versleutelde vorm (MMKV met een van het apparaat afgeleide sleutel, bewaard in Apple Keychain / Android Keystore). Wanneer gesynchroniseerd met het apparaat van uw gekoppelde partner, is inhoud <strong>end-to-end versleuteld</strong> met behulp van <code>tweetnacl</code> sleutels die op elk apparaat worden gegenereerd — de ontwikkelaar van Mote kan uw notities niet lezen.</p>
+<p>Notities, berichten, tags, stemmingscontroles, foto's die u toevoegt, worden <strong>lokaal op uw apparaat</strong> opgeslagen in versleutelde vorm (MMKV met een van het apparaat afgeleide sleutel, bewaard in Apple Keychain / Android Keystore). Wanneer gesynchroniseerd met het apparaat van uw gekoppelde partner, is inhoud <strong>end-to-end versleuteld</strong> met behulp van <code>tweetnacl</code> sleutels die op elk apparaat worden gegenereerd — de ontwikkelaar van Mote kan uw notities niet lezen.</p>
 <h3>3.2 Koppeling-relay (Cloudflare)</h3>
 <p>Om twee apparaten te koppelen, gebruikt Mote een 6-karakterige uitnodigingscode of QR-code. De koppeling-relay draait op een Cloudflare Worker + Durable Object (ondersteund door SQLite) gehost door Cloudflare. De relay:</p>
 <ul>
@@ -96,14 +96,13 @@
 <li>apparaatinformatie (model, OS-versie, landinstelling),</li>
 <li>app-versie en buildnummer.</li>
 </ul>
-<p>Sentry <strong>verzamelt geen</strong> inhoud (notities, bestanden, vaccinatierecords, foto's, archieven), gebruikersnamen of andere PII. Diagnostische gegevens worden door Sentry maximaal <strong>90 dagen</strong> bewaard. In sommige productiebuilds is Sentry opzettelijk uitgeschakeld (geen DSN geconfigureerd) — in dat geval verlaten er geen diagnostische gegevens uw apparaat.</p>
-<h3>3.4 Advertenties (Unity Ads)</h3>
-<p>Mote toont niet-invasieve advertenties op Instellingen, Lege status en Export. Advertenties worden geleverd door <strong>Unity Ads</strong>, wiens SDK verzamelt:</p>
+<p>Als Sentry is geconfigureerd, ontvangt het crash- en foutdiagnostiek, zoals stacktraces en informatie over apparaat en app. De app probeert gevoelige velden te verwijderen, maar kan niet garanderen dat diagnostiek geen persoonsgegevens bevat. De bewaartermijn hangt af van de configuratie van Sentry.</p>
+<h3 id="ads">3.4 Advertenties (Unity Ads)</h3>
+<p>Gepersonaliseerde advertenties vereisen een afzonderlijke keuze in de app. Op iOS is ook de systeemtoestemming App Tracking Transparency (ATT) nodig; ATT alleen is geen toestemming voor personalisatie. U kunt uw keuze in de app wijzigen. Unity Ads kan advertentie-ID’s en apparaatgegevens verwerken.</p>
 <ul>
 <li>de <strong>Reclame-ID</strong> (Android Advertising ID / Apple IDFA), gedeeld met Google om advertenties te tonen;</li>
 <li>diagnostische gegevens (apparaatmodel, locatie op landniveau, taal).</li>
 </ul>
-<p>Standaardmodus zijn <strong>niet-gepersonaliseerde advertenties</strong>. Op iOS vraagt de App Tracking Transparency (ATT) prompt om uw toestemming voordat een tracking-identificator wordt gebruikt; op Android beheert u de Reclame-ID onder systeeminstellingen. Advertenties kunnen permanent worden uitgeschakeld via de Levenslange / Premium IAP.</p>
 <h3>3.5 In-app aankopen (IAP)</h3>
 <p>Mote biedt betaalde functies via Apple In-App Purchase (iOS) en Google Play Billing (Android). Wanneer u een aankoop doet:</p>
 <ul>
@@ -115,7 +114,6 @@
 <h3>3.6 Apparaatrechten</h3>
 <ul>
 <li><strong>Camera</strong> (<code>CAMERA</code>): foto's maken voor notities (optioneel).</li>
-<li><strong>Microfoon</strong> (<code>RECORD_AUDIO</code>): spraakberichten opnemen (optioneel).</li>
 <li><strong>Foto's / Media</strong> (<code>READ_MEDIA_IMAGES</code> / <code>PHPhotoLibrary</code>): afbeeldingen toevoegen of verwerken vanuit de galerij (optioneel, tenzij vereist voor de kernfunctie van de app).</li>
 <li><strong>Meldingen</strong> (<code>POST_NOTIFICATIONS</code> / <code>UNUserNotificationCenter</code>): herinneringen en operationele status (optioneel).</li>
 <li><strong>Trillen</strong> (<code>VIBRATE</code>): haptische UI-feedback (optioneel).</li>
@@ -153,6 +151,7 @@
 <h3 id="remote-notifications">3.11 Meldingen en updates</h3>
 <p>Herinneringen worden op je apparaat gepland. Voor meldingen van de gekoppelde persoon stuurt Mote een Expo-pushtoken, de identificatie van het paar en de gebruiker, en de taal naar de koppelservice. Expo en Apple (APNs) of Google (FCM) bezorgen de meldingen. In versies met een schakelaar voor updatemeldingen kun je deze afzonderlijk in- of uitschakelen in de instellingen.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
+<p>Als de versiedienst is geconfigureerd, kan Mote een blijvende willekeurige installatie-ID, platform, appversie, build en uitgavekanaal naar de dienst sturen, onafhankelijk van de toestemming voor meldingen. De bewaartermijn op de server hangt af van de dienstconfiguratie.</p>
 <h2>4. Waarom we deze gegevens verwerken (doeleinden)</h2>
 <ul>
 <li><strong>De app op uw apparaat uitvoeren</strong> — lokale opslag en (indien aanwezig) versleuteling zorgen ervoor dat uw gegevens blijven bestaan tussen sessies.</li>
@@ -167,7 +166,7 @@
 <ul>
 <li><strong>Uitvoering van een overeenkomst</strong> (Art. 6 lid 1 onder b AVG) — de app uitvoeren, synchroniseren met uw partner, uw aankopen verwerken.</li>
 <li><strong>Gerechtvaardigd belang</strong> (Art. 6 lid 1 onder f AVG) — Sentry-diagnostiek, fraudebestrijding / misbruikpreventie, niet-gepersonaliseerde advertenties. Ons belang is het verbeteren van de stabiliteit en het in stand houden van de gratis laag; dit weegt niet op tegen uw fundamentele rechten.</li>
-<li><strong>Toestemming</strong> (Art. 6 lid 1 onder a AVG) — gepersonaliseerde advertenties, waarbij u toestemming geeft via de ATT-prompt (iOS) of in-app voorkeur. U kunt uw toestemming op elk moment intrekken zonder dat dit van invloed is op eerdere verwerking.</li>
+<li><strong>Toestemming</strong> (Art. 6 lid 1 onder a AVG) — <a href="#ads">Gepersonaliseerde advertenties vereisen een afzonderlijke keuze in de app.</a> U kunt uw toestemming op elk moment intrekken zonder dat dit van invloed is op eerdere verwerking.</li>
 <li><strong>Toestemming / contractuele keuze voor optionele functies</strong> (Art. 6 lid 1 onder a en b AVG) — inloggen met Apple of Google en het gebruik van versleutelde cloudback-up zijn optionele handelingen die u zelf kiest te ondernemen. De bijbehorende verwerking is gebaseerd op de resulterende overeenkomst voor de door u gekozen functie, of op uw toestemming; u kunt deze te allen tijde intrekken door uit te loggen of uw account te verwijderen.</li>
 <li><strong>Wettelijke verplichting</strong> (Art. 6 lid 1 onder c AVG) — alleen wanneer we moeten reageren op een rechtmatig verzoek van autoriteiten.</li>
 </ul>
@@ -202,7 +201,7 @@
 <tr><td>Real-time E2E berichten</td><td>Cloudflare relay (versleuteld)</td><td>Alleen opgeslagen totdat geleverd aan het gekoppelde apparaat, daarna verwijderd</td></tr>
 <tr><td>Willekeurige koppelings-ID</td><td>Beide apparaten + relay</td><td>Totdat u de koppeling opheft of app-gegevens verwijdert</td></tr>
 <tr><td>Reclame-ID</td><td>Unity Ads systemen</td><td>Volgens het bewaarbeleid van Unity</td></tr>
-<tr><td>Sentry crashgegevens</td><td>Sentry systemen</td><td>Maximaal 90 dagen vanaf de gebeurtenis</td></tr>
+<tr><td>Sentry crashgegevens</td><td>Sentry systemen</td><td>De bewaartermijn hangt af van de configuratie van Sentry</td></tr>
 <tr><td>IAP aankooptoken / -bewijs</td><td>Uw apparaat + Apple / Google</td><td>Totdat u deïnstalleert; Apple / Google bewaren transactiegegevens volgens hun eigen beleid</td></tr>
 <tr><td>Sessie-JWT</td><td>Uw apparaat (beveiligde opslag)</td><td>Tot 30 dagen, vernieuwbaar tijdens de laatste 7 dagen; verwijderd bij uitloggen</td></tr>
 <tr><td>Koppeling met provider, intern accountrecord, rechtenrecord</td><td>Mote-backend (Cloudflare)</td><td>Totdat u Account verwijderen gebruikt of de klantenservice vraagt dit te verwijderen</td></tr>
