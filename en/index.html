@@ -151,7 +151,7 @@
 <h3 id="remote-notifications">3.11 Notifications and app updates</h3>
 <p>Reminders are scheduled on your device. For notifications from your partner, Mote sends an Expo push token, pair and user identifiers, and your language to its pairing service. Expo and Apple (APNs) or Google (FCM) deliver remote notifications. In versions with an app updates switch, you can separately turn update notifications on or off in Settings.</p>
 <p>When you turn on app update notifications, the app sends its notification service an Expo push token, a random installation identifier, language, platform, app version, build number, release channel, update category and Premium status. Turning this option off requests removal of the registration once connected. You can also revoke notification permission in your system settings.</p>
-<p>When the version service is configured, Mote may send a persistent random installation identifier, platform, app version, build and release channel to the service, independently of notification permission. Server retention depends on the service configuration.</p>
+<p>When the version service is configured, Mote may send a persistent random installation identifier, platform, app version, build and release channel to the service, independently of notification permission. This identifier is independent of the update notification registration identifier. The version statistics record is retained for 120 days after the last accepted report; each accepted report renews that period.</p>
 <h2>4. Why we process this data (purposes)</h2>
 <ul>
 <li><strong>Run the app on your device</strong> — local storage and (where present) encryption let your data persist between sessions.</li>

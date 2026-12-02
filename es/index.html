@@ -151,7 +151,7 @@
 <h3 id="remote-notifications">3.11 Notificaciones y actualizaciones</h3>
 <p>Los recordatorios se programan en el dispositivo. Para las notificaciones de la persona vinculada, Mote envía al servicio de vinculación un token de Expo, los identificadores de la pareja y del usuario, y el idioma. Expo y Apple (APNs) o Google (FCM) entregan las notificaciones. En las versiones con un interruptor de actualizaciones, puedes activar o desactivar esos avisos por separado en Ajustes.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
-<p>Cuando el servicio de versiones está configurado, Mote puede enviarle un identificador de instalación aleatorio y persistente, la plataforma, versión, compilación y canal de lanzamiento, independientemente del permiso de notificaciones. La conservación en el servidor depende de la configuración del servicio.</p>
+<p>Cuando el servicio de versiones está configurado, Mote puede enviarle un identificador de instalación aleatorio y persistente, la plataforma, versión, compilación y canal de lanzamiento, independientemente del permiso de notificaciones. Este identificador es independiente del identificador de registro de notificaciones de actualización. El registro de estadísticas de versiones se conserva durante 120 días desde el último envío aceptado; cada envío aceptado renueva ese plazo.</p>
 <h2>4. Por qué procesamos estos datos (fines)</h2>
 <ul>
 <li><strong>Ejecutar la aplicación en su dispositivo</strong> — el almacenamiento local y (donde esté presente) el cifrado permiten que sus datos persistan entre sesiones.</li>

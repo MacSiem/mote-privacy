@@ -151,7 +151,7 @@
 <h3 id="remote-notifications">3.11 Notifiche e aggiornamenti</h3>
 <p>I promemoria vengono programmati sul dispositivo. Per le notifiche della persona abbinata, Mote invia al servizio di abbinamento un token Expo, gli identificativi della coppia e dell’utente e la lingua. Expo e Apple (APNs) o Google (FCM) recapitano le notifiche. Nelle versioni con l’opzione per gli aggiornamenti, puoi attivare o disattivare separatamente questi avvisi nelle impostazioni.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
-<p>Quando il servizio versioni è configurato, Mote può inviare un identificatore di installazione casuale e persistente, piattaforma, versione, build e canale di rilascio, indipendentemente dal permesso per le notifiche. La conservazione sul server dipende dalla configurazione del servizio.</p>
+<p>Quando il servizio versioni è configurato, Mote può inviare un identificatore di installazione casuale e persistente, piattaforma, versione, build e canale di rilascio, indipendentemente dal permesso per le notifiche. Questo identificatore è indipendente da quello usato per la registrazione alle notifiche di aggiornamento. Il record delle statistiche di versione viene conservato per 120 giorni dall’ultima segnalazione accettata; ogni segnalazione accettata rinnova tale periodo.</p>
 <h2>4. Perché trattiamo questi dati (finalità)</h2>
 <ul>
 <li><strong>Eseguire l'app sul tuo dispositivo</strong> — l'archiviazione locale e (ove presente) la crittografia consentono ai tuoi dati di persistere tra le sessioni.</li>

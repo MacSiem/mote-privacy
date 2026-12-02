@@ -151,7 +151,7 @@
 <h3 id="remote-notifications">3.11 Mitteilungen und App-Updates</h3>
 <p>Erinnerungen werden auf dem Gerät geplant. Für Mitteilungen von der gekoppelten Person sendet Mote ein Expo-Push-Token, Paar- und Nutzerkennung sowie die Sprache an den Kopplungsdienst. Expo und Apple (APNs) oder Google (FCM) stellen die Mitteilungen zu. In Versionen mit einem Schalter für App-Updates lassen sich diese Mitteilungen in den Einstellungen separat aktivieren oder deaktivieren.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
-<p>Wenn der Versionsdienst konfiguriert ist, kann Mote unabhängig von der Benachrichtigungserlaubnis eine dauerhafte zufällige Installationskennung, Plattform, App-Version, Build und Veröffentlichungskanal an den Dienst senden. Die serverseitige Speicherdauer hängt von der Dienstkonfiguration ab.</p>
+<p>Wenn der Versionsdienst konfiguriert ist, kann Mote unabhängig von der Benachrichtigungserlaubnis eine dauerhafte zufällige Installationskennung, Plattform, App-Version, Build und Veröffentlichungskanal an den Dienst senden. Diese Kennung ist unabhängig von der Kennung für die Registrierung von Update-Benachrichtigungen. Der Versionsstatistik-Datensatz wird 120 Tage nach der letzten angenommenen Meldung aufbewahrt; jede angenommene Meldung erneuert diese Frist.</p>
 <h2>4. Warum wir diese Daten verarbeiten (Zwecke)</h2>
 <ul>
 <li><strong>Die App auf Ihrem Gerät ausführen</strong> — lokale Speicherung und (wo vorhanden) Verschlüsselung ermöglichen, dass Ihre Daten zwischen Sitzungen bestehen bleiben.</li>
