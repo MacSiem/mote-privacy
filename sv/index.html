@@ -101,6 +101,7 @@
 <li><strong>Annonserings-ID</strong> (Android Advertising ID / Apple IDFA), som delas med Google för att visa annonser;</li>
 <li>diagnostikdata (enhetsmodell, plats på landsnivå, språk).</li>
 </ul>
+<p>Unity och leverantören av annonskvalitet kan också behandla produktinteraktioner, andra användningsdata och diagnostik för annonser, analys och appfunktioner. Om du rapporterar en annons kan supportuppgifter behandlas. Unity anger köphistorik för annonser och analys; det betyder inte att Mote skickar köpkvitton till Unity.</p>
 <h3>3.5 Köp i appen (IAP)</h3>
 <p>Mote erbjuder betalda funktioner via Apple In-App Purchase (iOS) och Google Play Billing (Android). När du gör ett köp:</p>
 <ul>
@@ -137,6 +138,7 @@
 </ul>
 <p>Sessions-JWT:n är giltig i 30 dagar och kan förnyas under dess sista sju dagar. Att logga ut tar bort sessionen som lagras på enheten. Att logga ut raderar inte kontoposten på serversidan eller den krypterade molnsäkerhetskopian.</p>
 <p>Mote tar inte emot ditt Apple- eller Google-lösenord.</p>
+<p>Google Sign-In-SDK:n för iOS anger att den kan behandla telefonnummer och andra uppgifter för appfunktioner samt användar- och enhetsidentifierare, användningsdata och andra uppgifter för analys. Detta är en försiktig SDK-upplysning; Mote begär inte åtkomst till telefonnumret och vi har inga belägg för att Mote läser det.</p>
 <h3>3.9 Krypterad molnsäkerhetskopiering (Premium)</h3>
 <p>Molnsäkerhetskopiering är valfri och kräver en berättigad Premium-behörighet, inloggning, parkoppling och en bekräftad återställningsfras. Före uppladdning krypterar appen säkerhetskopian på enheten med en nyckel som härleds från återställningsfrasen. Tjänsten tar emot chiffertext kopplad till det interna Mote-användar-ID:t; den tar inte emot återställningsfrasen eller säkerhetskopian i klartext.</p>
 <p>Den krypterade säkerhetskopian kan innehålla återställningsdata för parkopplingen, visningsnamn, nyckelmaterial och appinnehåll. Den innehåller inte ditt Apple- eller Google-lösenord. En ny uppladdning ersätter Mote-kontots aktuella kopia.</p>

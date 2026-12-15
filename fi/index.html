@@ -100,6 +100,7 @@
 <li><strong>mainostunnuksen</strong> (Android Advertising ID / Apple IDFA), joka jaetaan Googlen kanssa mainosten näyttämiseksi;</li>
 <li>diagnostiset tiedot (laitteen malli, maakohtainen sijainti, kieli).</li>
 </ul>
+<p>Unity ja sen mainoslaadun tarjoaja voivat käsitellä myös tuotteen käyttövuorovaikutuksia, muita käyttötietoja ja diagnostiikkaa mainontaan, analytiikkaan ja sovelluksen toimintaan. Mainoksesta ilmoittaminen voi sisältää tukitietojen käsittelyä. Unity ilmoittaa ostohistorian mainontaa ja analytiikkaa varten; tämä ei tarkoita, että Mote lähettäisi ostokuitteja Unitylle.</p>
 <h3>3.5 Sovelluksen sisäiset ostokset (IAP)</h3>
 <p>Mote tarjoaa maksullisia ominaisuuksia Apple In-App Purchase (iOS) ja Google Play Billing (Android) -palveluiden kautta. Kun teet ostoksen:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Istunto-JWT on voimassa 30 päivää, ja se voidaan uusia sen viimeisten seitsemän päivän aikana. Uloskirjautuminen poistaa laitteelle tallennetun istunnon. Uloskirjautuminen ei poista palvelinpuolen tilitietuetta tai salattua pilvivarmuuskopiota.</p>
 <p>Mote ei saa Applen tai Googlen salasanaasi.</p>
+<p>Google Sign-Inin iOS-SDK ilmoittaa voivansa käsitellä puhelinnumeroa ja muita tietoja sovelluksen toimintaa varten sekä käyttäjä- ja laitetunnisteita, käyttötietoja ja muita tietoja analytiikkaan. Tämä on varovainen SDK-ilmoitus; Mote ei pyydä pääsyä puhelinnumeroon eikä sen lukemisesta ole näyttöä.</p>
 <h3>3.9 Salattu pilvivarmuuskopio (Premium)</h3>
 <p>Pilvivarmuuskopio on valinnainen, ja se edellyttää kelpoista Premium-oikeutta, kirjautumista, pariliitosta sekä vahvistettua palautuslausetta. Ennen lähetystä sovellus salaa varmuuskopion laitteella palautuslauseesta johdetulla avaimella. Palvelu vastaanottaa vain salatekstiä, joka on liitetty sisäiseen Mote-käyttäjätunnukseen; se ei saa palautuslausetta tai selkokielistä varmuuskopiota.</p>
 <p>Salattu pilvivarmuuskopio voi sisältää pariliitoksen palautustietoja, näyttönimen, avainmateriaalia ja sovelluksen sisältöä. Se ei sisällä Applen tai Googlen salasanaa. Uusi lähetys korvaa Mote-tilin nykyisen varmuuskopion.</p>

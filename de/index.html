@@ -100,6 +100,7 @@
 <li>die <strong>Werbe-ID</strong> (Android Advertising ID / Apple IDFA), die mit Google geteilt wird, um Werbung anzuzeigen;</li>
 <li>Diagnosedaten (Gerätemodell, länderbezogener Standort, Sprache).</li>
 </ul>
+<p>Unity und sein Anbieter für Anzeigenqualität können auch Produktinteraktionen, weitere Nutzungs- und Diagnosedaten für Werbung, Analyse und App-Funktionen verarbeiten. Bei einer Anzeigenmeldung können Supportdaten verarbeitet werden. Unity nennt den Kaufverlauf für Werbung und Analyse; dies bedeutet nicht, dass Mote Kaufbelege an Unity sendet.</p>
 <h3>3.5 In-App-Käufe (IAP)</h3>
 <p>Mote bietet kostenpflichtige Funktionen über Apple In-App-Purchase (iOS) und Google Play Billing (Android) an. Wenn Sie einen Kauf tätigen:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Das Sitzungs-JWT ist 30 Tage gültig und kann während der letzten sieben Tage erneuert werden. Das Abmelden entfernt die auf dem Gerät gespeicherte Sitzung. Das Abmelden löscht nicht den serverseitigen Kontodatensatz oder das verschlüsselte Cloud-Backup.</p>
 <p>Mote erhält Ihr Apple- oder Google-Passwort nicht.</p>
+<p>Das iOS-SDK von Google Sign-In erklärt, dass es Telefonnummern und weitere Daten für App-Funktionen sowie Nutzer- und Gerätekennungen, Nutzungs- und weitere Daten für Analysen verarbeiten kann. Dies ist eine vorsorgliche SDK-Angabe; Mote fordert keinen Telefonnummernzugriff an, und es gibt keinen Nachweis, dass Mote Ihre Nummer liest.</p>
 <h3>3.9 Verschlüsseltes Cloud-Backup (Premium)</h3>
 <p>Das Cloud-Backup ist optional und erfordert eine berechtigte Premium-Berechtigung, eine Anmeldung, eine Kopplung und eine bestätigte Wiederherstellungsphrase. Vor dem Hochladen verschlüsselt die App das Backup auf dem Gerät mit einem Schlüssel, der von der Wiederherstellungsphrase abgeleitet wird. Der Dienst erhält Chiffretext, der mit der internen Mote-Benutzer-ID verknüpft ist; er erhält nicht die Wiederherstellungsphrase oder das Backup im Klartext.</p>
 <p>Die verschlüsselte Cloud-Sicherung kann Daten zur Wiederherstellung der Kopplung, den Anzeigenamen, Schlüsselmaterial und App-Inhalte enthalten. Sie enthält kein Apple- oder Google-Passwort. Ein neuer Upload ersetzt die Sicherung des Mote-Kontos.</p>

@@ -100,6 +100,7 @@
 <li><strong>Annonserings-ID-en</strong> (Android Advertising ID / Apple IDFA), delt med Google for å vise annonser;</li>
 <li>diagnosedata (enhetsmodell, landbasert plassering, språk).</li>
 </ul>
+<p>Unity og leverandøren av annonsekvalitet kan også behandle produktinteraksjoner, andre bruksdata og diagnostikk for annonser, analyse og appfunksjoner. Ved rapportering av en annonse kan støtteopplysninger behandles. Unity oppgir kjøpshistorikk for annonser og analyse; det betyr ikke at Mote sender kjøpskvitteringer til Unity.</p>
 <h3>3.5 Kjøp i appen (IAP)</h3>
 <p>Mote tilbyr betalte funksjoner gjennom Apple In-App Purchase (iOS) og Google Play Billing (Android). Når du foretar et kjøp:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Økt-JWT-en er gyldig i 30 dager og kan fornyes i løpet av de siste sju dagene. Utlogging fjerner økten som er lagret på enheten. Utlogging sletter ikke kontoposten på serveren eller den krypterte sikkerhetskopien i skyen.</p>
 <p>Mote mottar ikke passordet ditt for Apple eller Google.</p>
+<p>Google Sign-In-SDK-en for iOS oppgir at den kan behandle telefonnummer og andre data for appfunksjoner samt bruker- og enhets-ID-er, bruksdata og andre data for analyse. Dette er en føre-var-opplysning om SDK-en; Mote ber ikke om tilgang til telefonnummeret, og vi har ingen bevis for at Mote leser det.</p>
 <h3>3.9 Kryptert sikkerhetskopi i skyen (Premium)</h3>
 <p>Sikkerhetskopi i skyen er valgfritt og krever en kvalifiserende Premium-rettighet, innlogging, paring og en bekreftet gjenopprettingsfrase. Før opplasting krypterer appen sikkerhetskopien på enheten ved hjelp av en nøkkel utledet fra gjenopprettingsfrasen. Tjenesten mottar chiffertekst knyttet til den interne Mote-bruker-ID-en; den mottar verken gjenopprettingsfrasen eller sikkerhetskopien i klartekst.</p>
 <p>Den krypterte sikkerhetskopien kan inneholde data for å gjenopprette paringen, visningsnavn, nøkkelmateriale og appinnhold. Den inneholder ikke Apple- eller Google-passordet ditt. Ny opplasting erstatter kontosikkerhetskopien.</p>

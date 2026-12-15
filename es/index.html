@@ -100,6 +100,7 @@
 <li>el <strong>ID de Publicidad</strong> (Android Advertising ID / Apple IDFA), compartido con Google para servir anuncios;</li>
 <li>datos de diagnóstico (modelo de dispositivo, ubicación a nivel de país, idioma).</li>
 </ul>
+<p>Unity y su proveedor de calidad publicitaria también pueden tratar interacciones con el producto, otros datos de uso y datos de diagnóstico para publicidad, análisis y funcionamiento de la aplicación. Al denunciar un anuncio pueden tratarse datos de asistencia. Unity declara el historial de compras para publicidad y análisis; esto no significa que Mote envíe recibos de compra a Unity.</p>
 <h3>3.5 Compras dentro de la aplicación (IAP)</h3>
 <p>Mote ofrece funciones de pago a través de Apple In-App Purchase (iOS) y Google Play Billing (Android). Cuando realiza una compra:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>El JWT de sesión es válido durante 30 días y puede renovarse durante los últimos siete días. Cerrar sesión elimina la sesión almacenada en el dispositivo. Cerrar sesión no elimina el registro de la cuenta en el servidor ni la copia de seguridad cifrada en la nube.</p>
 <p>Mote no recibe su contraseña de Apple o Google.</p>
+<p>El SDK de Google Sign-In para iOS declara que puede tratar el número de teléfono y otros datos para el funcionamiento, e identificadores de usuario y dispositivo, datos de uso y otros datos para análisis. Es una declaración preventiva del SDK; Mote no solicita acceso al número de teléfono y no hay pruebas de que lo lea.</p>
 <h3>3.9 Copia de seguridad cifrada en la nube (Premium)</h3>
 <p>La copia de seguridad en la nube es opcional y requiere una autorización Premium elegible, inicio de sesión, emparejamiento y una frase de recuperación confirmada. Antes de la subida, la aplicación cifra la copia de seguridad en el dispositivo utilizando una clave derivada de la frase de recuperación. El servicio recibe texto cifrado asociado con el ID de usuario interno de Mote; no recibe la frase de recuperación ni la copia de seguridad en texto plano.</p>
 <p>La copia cifrada puede contener datos para recuperar la pareja, el nombre mostrado, material de claves y contenido de la aplicación. No contiene su contraseña de Apple o Google. Una nueva copia sustituye la anterior de esa cuenta Mote.</p>

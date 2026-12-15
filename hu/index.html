@@ -100,6 +100,7 @@
 <li>a <strong>Hirdetési azonosító</strong>t (Android Advertising ID / Apple IDFA), amelyet megosztanak a Google-lal a hirdetések megjelenítéséhez;</li>
 <li>diagnosztikai adatokat (eszközmodell, ország szintű helymeghatározás, nyelv).</li>
 </ul>
+<p>A Unity és hirdetésminőségi szolgáltatója termékinterakciókat, egyéb használati és diagnosztikai adatokat is kezelhet hirdetés, elemzés és alkalmazásműködés céljából. Hirdetés bejelentésekor ügyfélszolgálati adatokat is kezelhetnek. A Unity vásárlási előzményeket is megad hirdetési és elemzési célra; ez nem jelenti azt, hogy a Mote vásárlási bizonylatokat küld a Unitynek.</p>
 <h3>3.5 Alkalmazáson belüli vásárlások (IAP)</h3>
 <p>A Mote fizetős funkciókat kínál az Apple In-App Purchase (iOS) és a Google Play Billing (Android) segítségével. Amikor vásárlást hajt végre:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>A munkamenet-JWT 30 napig érvényes, és az utolsó hét napban megújítható. A kijelentkezés eltávolítja az eszközön tárolt munkamenetet. A kijelentkezés nem törli a szerveroldali fiókrekordot vagy a titkosított felhő-biztonsági mentést.</p>
 <p>A Mote nem kapja meg az Ön Apple vagy Google jelszavát.</p>
+<p>A Google Sign-In iOS SDK szerint telefonszámot és más adatokat kezelhet az alkalmazás működéséhez, valamint felhasználói és eszközazonosítókat, használati és egyéb adatokat elemzéshez. Ez elővigyázatos SDK-közzététel; a Mote nem kér telefonszám-hozzáférést, és nincs bizonyíték arra, hogy kiolvassa azt.</p>
 <h3>3.9 Titkosított felhő-biztonsági mentés (Prémium)</h3>
 <p>A felhő-biztonsági mentés opcionális, és jogosult Prémium előfizetést, bejelentkezést, párosítást és megerősített helyreállítási kifejezést igényel. Feltöltés előtt az alkalmazás a helyreállítási kifejezésből származtatott kulccsal titkosítja a biztonsági mentést az eszközön. A szolgáltatás a belső Mote felhasználói azonosítóhoz kapcsolt titkosított szöveget kap; a helyreállítási kifejezést vagy a titkosítatlan biztonsági mentést nem kapja meg.</p>
 <p>A titkosított felhőmentés tartalmazhatja a párosítás helyreállításához szükséges adatokat, a megjelenített nevet, kulcsanyagot és alkalmazástartalmat. Apple- vagy Google-jelszót nem tartalmaz. Az új feltöltés felülírja a Mote-fiók aktuális mentését.</p>

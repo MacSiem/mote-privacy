@@ -100,6 +100,7 @@
 <li><strong>ID reklamy</strong> (Android Advertising ID / Apple IDFA), zdieľané so spoločnosťou Google na zobrazovanie reklám;</li>
 <li>diagnostické údaje (model zariadenia, lokalizácia na úrovni krajiny, jazyk).</li>
 </ul>
+<p>Unity a poskytovateľ kvality reklám môžu na reklamu, analytiku a fungovanie aplikácie spracúvať aj interakcie s produktom, ďalšie údaje o používaní a diagnostiku. Pri nahlásení reklamy môžu spracúvať údaje podpory. Unity uvádza históriu nákupov na reklamu a analytiku; neznamená to, že Mote posiela potvrdenia o nákupe Unity.</p>
 <h3>3.5 Nákupy v aplikácii (IAP)</h3>
 <p>Mote ponúka platené funkcie prostredníctvom Apple In-App Purchase (iOS) a Google Play Billing (Android). Keď uskutočníte nákup:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>JWT token relácie je platný 30 dní a môže byť obnovený počas posledných siedmich dní. Odhlásením sa odstráni relácia uložená na zariadení. Odhlásenie neodstráni záznam účtu na serveri ani šifrovanú zálohu v cloude.</p>
 <p>Mote nedostáva vaše heslo pre Apple ani Google.</p>
+<p>SDK Google Sign-In pre iOS uvádza možné spracúvanie telefónneho čísla a ďalších údajov na fungovanie aplikácie a identifikátorov používateľa a zariadenia, údajov o používaní a ďalších údajov na analytiku. Ide o preventívne uvedenie SDK; Mote nežiada prístup k telefónnemu číslu a nemáme dôkaz, že ho číta.</p>
 <h3>3.9 Šifrovaná záloha v cloude (Premium)</h3>
 <p>Záloha v cloude je voliteľná a vyžaduje oprávnený nárok Premium, prihlásenie, spárovanie a potvrdenú obnovovaciu frázu. Pred nahratím aplikácia zašifruje zálohu na zariadení pomocou kľúča odvodeného z obnovovacej frázy. Služba dostáva šifrovaný text spojený s interným ID používateľa Mote; nedostáva obnovovaciu frázu ani zálohu v nešifrovanej podobe.</p>
 <p>Šifrovaná záloha môže zahŕňať údaje potrebné na obnovu párovania, zobrazované meno, kľúčový materiál a obsah aplikácie. Neobsahuje heslo Apple ani Google. Nové nahratie nahradí aktuálnu zálohu účtu Mote.</p>

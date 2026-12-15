@@ -100,6 +100,7 @@
 <li><strong>ID-ul de publicitate</strong> (Android Advertising ID / Apple IDFA), partajat cu Google pentru a difuza reclame;</li>
 <li>date de diagnostic (modelul dispozitivului, locația la nivel de țară, limba).</li>
 </ul>
+<p>Unity și furnizorul său de calitate a reclamelor pot prelucra și interacțiuni cu produsul, alte date de utilizare și diagnostic pentru reclame, analiză și funcționarea aplicației. Raportarea unei reclame poate implica date de asistență. Unity declară istoricul achizițiilor pentru reclame și analiză; aceasta nu înseamnă că Mote trimite chitanțe către Unity.</p>
 <h3>3.5 Achiziții în aplicație (IAP)</h3>
 <p>Mote oferă funcționalități plătite prin Apple In-App Purchase (iOS) și Google Play Billing (Android). Când efectuați o achiziție:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>JWT-ul de sesiune este valabil timp de 30 de zile și poate fi reînnoit în ultimele șapte zile. Deconectarea elimină sesiunea stocată pe dispozitiv. Deconectarea nu șterge înregistrarea contului de pe server sau copia de rezervă criptată din cloud.</p>
 <p>Mote nu primește parola dvs. Apple sau Google.</p>
+<p>SDK-ul Google Sign-In pentru iOS declară că poate prelucra numărul de telefon și alte date pentru funcționare, precum și identificatori de utilizator și dispozitiv, date de utilizare și alte date pentru analiză. Este o declarație preventivă despre SDK; Mote nu solicită acces la numărul de telefon și nu avem dovezi că îl citește.</p>
 <h3>3.9 Copie de rezervă criptată în cloud (Premium)</h3>
 <p>Copia de rezervă în cloud este opțională și necesită un drept Premium eligibil, autentificare, asociere și o frază de recuperare confirmată. Înainte de încărcare, aplicația criptează copia de rezervă pe dispozitiv utilizând o cheie derivată din fraza de recuperare. Serviciul primește text cifrat asociat cu ID-ul intern de utilizator Mote; acesta nu primește fraza de recuperare sau copia de rezervă în text simplu.</p>
 <p>Copia criptată în cloud poate include date pentru refacerea asocierii, numele afișat, material criptografic și conținutul aplicației. Nu conține parola Apple sau Google. O nouă încărcare înlocuiește copia curentă a contului Mote.</p>

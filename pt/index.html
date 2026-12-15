@@ -100,6 +100,7 @@
 <li>o <strong>ID de Publicidade</strong> (Android Advertising ID / Apple IDFA), compartilhado com Google para veicular anúncios;</li>
 <li>dados de diagnóstico (modelo do dispositivo, localização a nível de país, idioma).</li>
 </ul>
+<p>A Unity e o seu fornecedor de qualidade de anúncios também podem tratar interações com o produto, outros dados de utilização e dados de diagnóstico para publicidade, análise e funcionamento da aplicação. Uma denúncia de anúncio pode envolver dados de apoio. A Unity declara histórico de compras para publicidade e análise; isso não significa que o Mote envie recibos de compra à Unity.</p>
 <h3>3.5 Compras no aplicativo (IAP)</h3>
 <p>Mote oferece recursos pagos através de Apple In-App Purchase (iOS) e Google Play Billing (Android). Ao fazer uma compra:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>O JWT de sessão é válido por 30 dias e pode ser renovado durante os últimos sete dias. Sair remove a sessão armazenada no dispositivo. Sair não exclui o registro da conta no servidor nem o backup criptografado na nuvem.</p>
 <p>O Mote não recebe sua senha da Apple ou do Google.</p>
+<p>O SDK Google Sign-In para iOS declara que pode tratar número de telefone e outros dados para o funcionamento e identificadores de utilizador e dispositivo, dados de utilização e outros dados para análise. Esta declaração preventiva diz respeito ao SDK; o Mote não solicita acesso ao número de telefone e não há prova de que o leia.</p>
 <h3>3.9 Backup criptografado na nuvem (Premium)</h3>
 <p>O backup na nuvem é opcional e requer um direito Premium elegível, login, emparelhamento e uma frase de recuperação confirmada. Antes do envio, o aplicativo criptografa o backup no dispositivo usando uma chave derivada da frase de recuperação. O serviço recebe o texto cifrado associado ao ID de usuário interno do Mote; ele não recebe a frase de recuperação nem o backup em texto simples.</p>
 <p>O backup criptografado na nuvem pode incluir dados para restaurar o pareamento, o nome de exibição, material criptográfico e conteúdo do app. Ele não inclui senhas da Apple ou do Google. Um novo envio substitui o backup atual da conta Mote.</p>

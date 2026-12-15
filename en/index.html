@@ -106,6 +106,7 @@
 <li>the <strong>Advertising ID</strong> (Android Advertising ID / Apple IDFA), shared with Unity Ads to serve ads;</li>
 <li>diagnostic data (device model, country-level location, language).</li>
 </ul>
+<p>Unity and its ad-quality provider may also process product interactions, other usage and diagnostic data for advertising, analytics and app functionality. If you report an ad, support information may be processed. Unity discloses purchase history for advertising and analytics; this does not mean Mote sends its purchase receipts to Unity.</p>
 <h3>3.5 In-app purchases (IAP)</h3>
 <p>Mote offers paid features through Apple In-App Purchase (iOS) and Google Play Billing (Android). When you make a purchase:</p>
 <ul>
@@ -142,6 +143,7 @@
 </ul>
 <p>The session JWT is valid for 30 days and may be refreshed during its final seven days. Signing out removes the session stored on the device. Signing out does not delete the server-side account record or encrypted cloud backup.</p>
 <p>Mote does not receive your Apple or Google password.</p>
+<p>The Google Sign-In iOS SDK declares that it may process a phone number and other data for app functionality, and user and device identifiers, usage and other data for analytics. This is a conservative SDK disclosure; Mote does not request a phone-number scope, and we have no evidence that Mote reads your phone number.</p>
 <h3>3.9 Encrypted cloud backup (Premium)</h3>
 <p>Cloud backup is optional and requires an eligible Premium entitlement, sign-in, pairing and an acknowledged recovery phrase. Before upload, the app encrypts the backup on the device using a key derived from the recovery phrase. The service receives ciphertext associated with the internal Mote user ID; it does not receive the recovery phrase or plaintext backup.</p>
 <p>The encrypted cloud backup can contain the pairing recovery material needed to restore the pair, the display name used inside Mote, key material and app content. It does not contain your Apple or Google password. A new upload replaces the current backup for that Mote account.</p>

@@ -100,6 +100,7 @@
 <li>l'<strong>ID Pubblicitario</strong> (ID Pubblicitario Android / IDFA Apple), condiviso con Google per la pubblicazione di annunci;</li>
 <li>dati diagnostici (modello del dispositivo, posizione a livello di paese, lingua).</li>
 </ul>
+<p>Unity e il suo fornitore di qualità pubblicitaria possono trattare anche interazioni con il prodotto, altri dati di utilizzo e dati diagnostici per pubblicità, analisi e funzionamento. La segnalazione di un annuncio può comportare il trattamento di dati di assistenza. Unity dichiara la cronologia degli acquisti per pubblicità e analisi; ciò non significa che Mote invii ricevute di acquisto a Unity.</p>
 <h3>3.5 Acquisti in-app (IAP)</h3>
 <p>Mote offre funzionalità a pagamento tramite Apple In-App Purchase (iOS) e Google Play Billing (Android). Quando effettui un acquisto:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Il JWT di sessione è valido per 30 giorni e può essere rinnovato durante gli ultimi sette giorni. La disconnessione rimuove la sessione memorizzata sul dispositivo. La disconnessione non elimina il record dell'account lato server né il backup crittografato in cloud.</p>
 <p>Mote non riceve la tua password Apple o Google.</p>
+<p>Il SDK Google Sign-In per iOS dichiara di poter trattare numero di telefono e altri dati per il funzionamento, e identificativi utente e dispositivo, dati di utilizzo e altri dati per analisi. È una dichiarazione prudenziale sul SDK; Mote non richiede accesso al numero di telefono e non abbiamo prove che lo legga.</p>
 <h3>3.9 Backup crittografato in cloud (Premium)</h3>
 <p>Il backup in cloud è opzionale e richiede un'abilitazione Premium idonea, l'accesso, l'abbinamento e una frase di ripristino confermata. Prima del caricamento, l'app crittografa il backup sul dispositivo utilizzando una chiave derivata dalla frase di ripristino. Il servizio riceve il testo cifrato associato all'ID utente interno di Mote; non riceve la frase di ripristino né il backup in chiaro.</p>
 <p>Il backup cloud cifrato può includere dati per ripristinare l'associazione, il nome visualizzato, materiale crittografico e contenuti dell'app. Non contiene la password Apple o Google. Un nuovo caricamento sostituisce il backup dell'account Mote.</p>

@@ -106,6 +106,7 @@
 <li><strong>identyfikator reklamowy</strong> (Android Advertising ID / Apple IDFA), udostępniany Unity Ads w celu serwowania reklam;</li>
 <li>dane diagnostyczne (model urządzenia, lokalizacja na poziomie kraju, język).</li>
 </ul>
+<p>Unity i dostawca jakości reklam mogą również przetwarzać interakcje z produktem, inne dane o użyciu i dane diagnostyczne na potrzeby reklam, analityki i działania aplikacji. Zgłoszenie reklamy może wiązać się z przetwarzaniem danych wsparcia. Unity deklaruje historię zakupów na potrzeby reklam i analityki; nie oznacza to, że Mote wysyła do Unity paragony zakupów.</p>
 <h3>3.5 Zakupy w aplikacji (IAP)</h3>
 <p>Mote oferuje funkcje płatne przez Apple In-App Purchase (iOS) i Google Play Billing (Android). Przy zakupie:</p>
 <ul>
@@ -143,6 +144,7 @@
 <p>Sesja JWT jest ważna przez 30 dni i może zostać odświeżona w ciągu ostatnich siedmiu dni ważności. Wylogowanie usuwa sesję zapisaną na urządzeniu. Wylogowanie nie usuwa rekordu konta ani szyfrowanej kopii z serwera.</p>
 <p>Token tożsamości Google może również zawierać informacje profilowe, takie jak nazwa.</p>
 <p>Mote nie otrzymuje hasła do konta Apple ani Google.</p>
+<p>SDK Google Sign-In na iOS deklaruje możliwość przetwarzania numeru telefonu i innych danych na potrzeby działania aplikacji oraz identyfikatorów użytkownika i urządzenia, danych o użyciu i innych danych na potrzeby analityki. To ostrożnościowe ujawnienie dotyczące SDK; Mote nie żąda uprawnienia do numeru telefonu i nie mamy dowodu, że go odczytuje.</p>
 <h3>3.9 Szyfrowana kopia w chmurze (Premium)</h3>
 <p>Kopia w chmurze jest dobrowolna i wymaga odpowiedniego uprawnienia Premium, zalogowania, sparowania oraz potwierdzenia zapisania frazy odzyskiwania. Przed wysłaniem aplikacja szyfruje kopię na urządzeniu kluczem wyprowadzonym z frazy odzyskiwania. Usługa otrzymuje szyfrogram powiązany z wewnętrznym identyfikatorem Mote; nie otrzymuje frazy odzyskiwania ani jawnej treści kopii.</p>
 <p>Szyfrowana kopia może zawierać materiał potrzebny do odtworzenia pary, nazwę wyświetlaną w Mote oraz materiał kluczy i treści aplikacji. Nie zawiera hasła Apple ani Google. Nowe wysłanie zastępuje bieżącą kopię tego konta Mote.</p>

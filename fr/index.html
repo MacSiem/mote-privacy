@@ -100,6 +100,7 @@
 <li>l'<strong>Identifiant publicitaire</strong> (Android Advertising ID / Apple IDFA), partagé avec Google pour diffuser des publicités ;</li>
 <li>des données de diagnostic (modèle d'appareil, localisation au niveau du pays, langue).</li>
 </ul>
+<p>Unity et son fournisseur de qualité publicitaire peuvent aussi traiter les interactions avec le produit, d’autres données d’utilisation et des données de diagnostic pour la publicité, l’analyse et le fonctionnement de l’application. Le signalement d’une publicité peut entraîner le traitement de données d’assistance. Unity déclare un historique d’achats pour la publicité et l’analyse ; cela ne signifie pas que Mote lui transmet des reçus d’achat.</p>
 <h3>3.5 Achats intégrés (IAP)</h3>
 <p>Mote propose des fonctionnalités payantes via Apple In-App Purchase (iOS) et Google Play Billing (Android). Lorsque vous effectuez un achat :</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Le JWT de session est valable 30 jours et peut être renouvelé pendant ses sept derniers jours de validité. La déconnexion supprime la session stockée sur l'appareil. La déconnexion ne supprime pas l'enregistrement du compte côté serveur ni la sauvegarde chiffrée dans le cloud.</p>
 <p>Mote ne reçoit pas votre mot de passe Apple ou Google.</p>
+<p>Le SDK Google Sign-In pour iOS déclare pouvoir traiter un numéro de téléphone et d’autres données pour le fonctionnement, ainsi que des identifiants utilisateur et appareil, des données d’utilisation et d’autres données pour l’analyse. Cette déclaration prudente concerne le SDK ; Mote ne demande pas l’accès au numéro de téléphone et rien ne prouve que Mote le lise.</p>
 <h3>3.9 Sauvegarde chiffrée dans le cloud (Premium)</h3>
 <p>La sauvegarde dans le cloud est facultative et nécessite un droit Premium éligible, une connexion, un appairage et une phrase de récupération confirmée. Avant l'envoi, l'application chiffre la sauvegarde sur l'appareil à l'aide d'une clé dérivée de la phrase de récupération. Le service reçoit un texte chiffré associé à l'identifiant utilisateur interne de Mote ; il ne reçoit ni la phrase de récupération, ni la sauvegarde en clair.</p>
 <p>La sauvegarde chiffrée peut contenir les éléments nécessaires à la restauration de la paire, le nom affiché, des éléments de clés et du contenu de l’application. Elle ne contient pas votre mot de passe Apple ou Google. Un nouvel envoi remplace la sauvegarde actuelle du compte Mote.</p>

@@ -100,6 +100,7 @@
 <li><strong>ID Iklan</strong> (Android Advertising ID / Apple IDFA), dibagikan dengan Google untuk menayangkan iklan;</li>
 <li>data diagnostik (model perangkat, lokasi tingkat negara, bahasa).</li>
 </ul>
+<p>Unity dan penyedia kualitas iklannya juga dapat memproses interaksi produk, penggunaan lain, dan data diagnostik untuk iklan, analitik, dan fungsi aplikasi. Jika Anda melaporkan iklan, informasi dukungan dapat diproses. Unity menyatakan riwayat pembelian untuk iklan dan analitik; ini tidak berarti Mote mengirimkan tanda terima pembelian ke Unity.</p>
 <h3>3.5 Pembelian dalam aplikasi (IAP)</h3>
 <p>Mote menawarkan fitur berbayar melalui Apple In-App Purchase (iOS) dan Google Play Billing (Android). Ketika Anda melakukan pembelian:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>JWT sesi berlaku selama 30 hari dan dapat diperbarui selama tujuh hari terakhirnya. Keluar (sign out) menghapus sesi yang tersimpan di perangkat. Keluar tidak menghapus rekaman akun sisi server atau cadangan cloud terenkripsi.</p>
 <p>Mote tidak menerima kata sandi Apple atau Google Anda.</p>
+<p>SDK Google Sign-In untuk iOS menyatakan bahwa SDK dapat memproses nomor telepon dan data lain untuk fungsi aplikasi, serta pengenal pengguna dan perangkat, data penggunaan, dan data lain untuk analitik. Ini adalah pengungkapan kehati-hatian SDK; Mote tidak meminta cakupan nomor telepon dan kami tidak memiliki bukti bahwa Mote membaca nomor Anda.</p>
 <h3>3.9 Cadangan cloud terenkripsi (Premium)</h3>
 <p>Cadangan cloud bersifat opsional dan memerlukan hak Premium yang memenuhi syarat, status masuk, pemasangan, dan frasa pemulihan yang telah dikonfirmasi. Sebelum diunggah, aplikasi mengenkripsi cadangan di perangkat menggunakan kunci yang diturunkan dari frasa pemulihan. Layanan menerima ciphertext yang terkait dengan ID pengguna internal Mote; layanan tidak menerima frasa pemulihan atau cadangan teks biasa.</p>
 <p>Cadangan cloud terenkripsi dapat memuat data untuk memulihkan pemasangan, nama tampilan, materi kunci, dan isi aplikasi. Cadangan tidak memuat kata sandi Apple atau Google. Unggahan baru menggantikan cadangan saat ini untuk akun Mote.</p>

@@ -100,6 +100,7 @@
 <li><strong>Annonce-ID'et</strong> (Android Advertising ID / Apple IDFA), der deles med Google for at vise annoncer;</li>
 <li>diagnostiske data (enhedsmodel, landespecifik placering, sprog).</li>
 </ul>
+<p>Unity og udbyderen af annoncekvalitet kan også behandle produktinteraktioner, andre brugsdata og diagnostik til annoncer, analyse og appfunktioner. Ved anmeldelse af en annonce kan supportoplysninger blive behandlet. Unity angiver købshistorik til annoncer og analyse; det betyder ikke, at Mote sender købskvitteringer til Unity.</p>
 <h3>3.5 Køb i appen (IAP)</h3>
 <p>Mote tilbyder betalte funktioner via Apple In-App Purchase (iOS) og Google Play Billing (Android). Når du foretager et køb:</p>
 <ul>
@@ -136,6 +137,7 @@
 </ul>
 <p>Sessions-JWT'et er gyldigt i 30 dage og kan fornyes i løbet af de sidste syv dage. Log ud fjerner sessionen, der er gemt på enheden. Log ud sletter ikke kontooptegnelsen på serveren eller den krypterede cloud-backup.</p>
 <p>Mote modtager ikke din adgangskode til Apple eller Google.</p>
+<p>Google Sign-In-SDK’et til iOS angiver, at det kan behandle telefonnummer og andre data til appfunktioner samt bruger- og enheds-id’er, brugsdata og andre data til analyse. Dette er en forsigtig SDK-oplysning; Mote anmoder ikke om adgang til telefonnummeret, og vi har intet bevis for, at Mote læser det.</p>
 <h3>3.9 Krypteret cloud-backup (Premium)</h3>
 <p>Cloud-backup er valgfri og kræver en gyldig Premium-rettighed, login, parring og en bekræftet gendannelsessætning. Før upload krypterer appen backuppen på enheden ved hjælp af en nøgle afledt af gendannelsessætningen. Tjenesten modtager ciffertekst tilknyttet det interne Mote-bruger-ID; den modtager ikke gendannelsessætningen eller backuppen i klartekst.</p>
 <p>Den krypterede cloudbackup kan rumme gendannelsesdata for parring, visningsnavn, nøglemateriale og appindhold. Den indeholder ikke din Apple- eller Google-adgangskode. En ny upload erstatter kontoens aktuelle backup.</p>
