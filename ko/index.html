@@ -147,7 +147,8 @@
 <p>앱을 제거하면 운영체제에 따라 앱 로컬 데이터가 삭제되지만, 그 자체만으로는 로그인된 서버 계정이나 암호화된 백업의 삭제가 보장되지 않습니다.</p>
 <h3 id="remote-notifications">3.11 알림 및 앱 업데이트</h3>
 <p>미리 알림은 기기에서 예약됩니다. 연결된 상대방의 알림을 전달하기 위해 Mote는 Expo 푸시 토큰, 페어 및 사용자 식별자와 언어를 연결 서비스에 전송합니다. 알림은 Expo와 Apple(APNs) 또는 Google(FCM)을 통해 전달됩니다. 업데이트 알림 스위치가 있는 버전에서는 설정에서 해당 알림을 별도로 켜거나 끌 수 있습니다.</p>
-<p>푸시 알림에는 표시 이름과 이벤트 유형이 포함될 수 있습니다. 단일 기분 업데이트의 전송 데이터에는 기분 범주가 포함될 수 있습니다. 감사 메시지나 답장의 텍스트가 추가 암호화 없이 페어링 서비스에 도착하면 개별 알림에 그 일부가 표시될 수 있습니다. 묶음 알림에는 이벤트 수가 포함될 수 있습니다.</p>
+<p>파트너 활동에 대한 새로운 원격 알림에는 정해진 문구, Expo에 전달되는 수신자의 푸시 토큰 등 전송 식별자, 묶음 알림 여부도 나타내는 이벤트 유형이 포함됩니다. Expo와 기기에 따라 Apple(APNs) 또는 Google(FCM)이 전송을 담당합니다. 문구와 알림 데이터에는 표시 이름, 구체적인 기분, 반응, 이벤트 수, 감사 메시지나 답장의 일부가 포함되지 않습니다.</p>
+<p>이전에 전송된 알림은 이러한 정보 중 일부와 함께 계속 표시될 수 있습니다. 추가 암호화 없이 서비스에 전달된 텍스트의 일부도 여기에 해당합니다. 앱이 기기에서 생성하는 알림에는 이름, 기분 또는 리마인더의 일부가 표시될 수 있습니다. 이전 앱 버전(Android 129 및 iOS 201 포함)은 감사 메시지와 답장 텍스트를 추가 암호화 없이 HTTPS로 전송할 수 있으며, 이 경우 페어링 서비스가 내용을 읽을 수 있습니다.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>버전 서비스가 설정된 경우 Mote는 알림 권한과 관계없이 지속적인 임의 설치 식별자, 플랫폼, 앱 버전, 빌드 및 배포 채널을 서비스에 보낼 수 있습니다. 버전 통계 기록은 마지막으로 수락된 보고 후 120일 동안 보관되며, 보고가 수락될 때마다 이 기간이 갱신됩니다.</p>
 <h2>4. 당사가 이 데이터를 처리하는 이유 (목적)</h2>
@@ -174,8 +175,8 @@
 <thead><tr><th>수신자</th><th>목적</th><th>데이터 범주</th><th>개인정보처리방침</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>페어링 릴레이; 선택적 계정/세션 서비스; 자격 동기화; 암호화된 클라우드 백업 저장</td><td>표시 이름, 기분, 식별자, 메타데이터 및 전송된 콘텐츠(일부 암호화), 사용 시 세션 식별자 및 암호화된 백업</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>푸시 알림 전달</td><td>푸시 토큰 및 표시 이름을 포함할 수 있는 알림 내용 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>푸시 알림 전달</td><td>전달 식별자 및 표시 이름을 포함할 수 있는 알림 내용 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>푸시 알림 전달</td><td>알림 전송 데이터 및 내용 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>푸시 알림 전달</td><td>알림 전송 데이터 및 내용 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>선택적 계정 인증</td><td>신원 토큰, 이메일 주소 (Apple private-relay 주소일 수 있음)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>선택적 계정 인증</td><td>ID 토큰, 이메일 주소, 토큰에 포함될 수 있는 프로필 이름.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>광고 제공</td><td>Advertising ID, 장치 및 광고 지표</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

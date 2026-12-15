@@ -147,7 +147,8 @@
 <p>アプリをアンインストールすると、オペレーティングシステムに応じてアプリ内のローカルデータが削除されますが、それだけではサインイン済みのサーバーアカウントや暗号化されたバックアップの削除が保証されるわけではありません。</p>
 <h3 id="remote-notifications">3.11 通知とアプリのアップデート</h3>
 <p>リマインダーは端末上で設定されます。ペアの相手からの通知を届けるため、Mote は Expo のプッシュトークン、ペアとユーザーの識別子、言語をペアリングサービスに送信します。通知の配信には Expo と Apple（APNs）または Google（FCM）を使用します。アップデート通知の設定があるバージョンでは、設定画面でこの通知だけを個別にオンまたはオフにできます。</p>
-<p>プッシュ通知には表示名とイベントの種類が含まれることがあります。単独の気分更新では、配信データに気分のカテゴリが含まれることがあります。感謝メッセージや返信が追加の暗号化なしでペアリングサービスに届いた場合、単独の通知にその一部が表示されることがあります。まとめ通知には件数が含まれることがあります。</p>
+<p>パートナーのアクティビティに関する新しいリモート通知には、定型メッセージ、Expo に送信する受信者のプッシュトークンなどの配信識別子、まとめ通知かどうかも示すイベント種別が含まれます。配信は Expo と、端末に応じて Apple（APNs）または Google（FCM）が行います。メッセージと通知データには、表示名、具体的な気分、リアクション、イベント件数、感謝メッセージや返信の一部は含まれません。</p>
+<p>すでに送信された通知には、これらの情報の一部が引き続き表示されることがあります。追加の暗号化なしでサービスに届いた文章の一部も該当します。アプリが端末上で生成する通知には、名前、気分、リマインダーの一部が表示される場合があります。旧バージョンのアプリ（Android 129 と iOS 201 を含む）は、感謝メッセージや返信の文章を追加の暗号化なしで HTTPS 経由で送信することがあり、その場合はペアリングサービスが文章を読み取れます。</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>バージョンサービスが設定されている場合、Mote は通知許可とは無関係に、永続的なランダムのインストール識別子、プラットフォーム、アプリのバージョン、ビルド、配信チャネルを送信することがあります。 バージョン統計の記録は最後に受理された報告から120日間保存され、報告が受理されるたびにこの期間が更新されます。</p>
 <h2>4. このデータを処理する理由（目的）</h2>
@@ -174,8 +175,8 @@
 <thead><tr><th>受領者</th><th>目的</th><th>データカテゴリ</th><th>プライバシーポリシー</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>ペアリングリレー、オプションのアカウント/セッションサービス、利用権の同期、暗号化されたクラウドバックアップの保存</td><td>表示名、気分、識別子、メタデータ、転送内容（一部は暗号化）、使用時はセッション識別子と暗号化されたバックアップ</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>プッシュ通知の配信</td><td>プッシュトークンと通知内容（表示名を含む場合あり） <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>プッシュ通知の配信</td><td>配信識別子と通知内容（表示名を含む場合あり） <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>プッシュ通知の配信</td><td>通知の配信データと内容 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>プッシュ通知の配信</td><td>通知の配信データと内容 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>オプションのアカウント認証</td><td>アイデンティティトークン、メールアドレス（Appleのプライベートリレーアドレスの場合があります）</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>オプションのアカウント認証</td><td>IDトークン、メールアドレス、トークンに含まれる場合はプロフィール名。</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>広告配信</td><td>広告ID、デバイスおよび広告メトリック</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
