@@ -83,7 +83,7 @@
 <h3>3.2 Relais d'appairage (Cloudflare)</h3>
 <p>Pour appairer deux appareils, Mote utilise un code à six caractères ou un code QR et un service Cloudflare Worker et Durable Object. Ce service traite l’invitation, le nom affiché, des identifiants aléatoires et d’autres métadonnées pour établir et maintenir la connexion.</p>
 <p>La synchronisation peut transmettre par HTTPS des noms, identifiants, humeurs, heures, types, réactions et autres métadonnées lisibles par le service. Le texte de gratitude ou de réponse est chiffré avant l’envoi lorsque la clé appropriée est disponible ; sinon, ou si le chiffrement échoue, le code peut l’envoyer sans ce chiffrement supplémentaire. Les fournisseurs d’infrastructure peuvent traiter des informations de connexion ; leurs journaux et leur durée de conservation dépendent de leur configuration et de leurs politiques.</p>
-<p>Le nom affiché peut être un pseudonyme. Les identifiants sont aléatoires, mais les métadonnées associées peuvent concerner une personne.</p>
+<p>L’autre personne peut voir le nom affiché, qui peut être un pseudonyme. Les identifiants sont aléatoires, mais les métadonnées associées peuvent concerner une personne.</p>
 <h3>3.3 Données de diagnostic (Sentry)</h3>
 <p>Mote intègre Sentry (sentry.io) pour le signalement des plantages et des erreurs. Sentry collecte :</p>
 <ul>
@@ -126,7 +126,7 @@
 <li>Données de carte bancaire. Les humeurs peuvent révéler des informations sensibles.</li>
 </ul>
 <h3>3.8 Compte et connexion facultatifs (Apple / Google)</h3>
-<p>Mote peut être utilisé sans créer de compte ni se connecter. L'appairage et le flux principal d'appréciation restent disponibles de manière anonyme. La connexion est facultative et sert à la synchronisation du droit Premium et à la récupération de la sauvegarde chiffrée dans le cloud sur plusieurs appareils.</p>
+<p>L’appairage et les fonctions principales de gratitude sont accessibles sans compte Mote. La connexion est facultative et sert à la synchronisation du droit Premium et à la récupération de la sauvegarde chiffrée dans le cloud sur plusieurs appareils.</p>
 <p>Lorsque vous choisissez de vous connecter avec Apple ou avec Google :</p>
 <ul>
 <li>Apple ou Google vous authentifie et envoie à Mote un jeton d'identité ;</li>
@@ -168,7 +168,7 @@
 <li><strong>Obligation légale</strong> (Art. 6, paragraphe 1, point c) — uniquement lorsque nous devons répondre à une demande légale des autorités.</li>
 </ul>
 <h2>6. Destinataires (avec qui nous partageons des données)</h2>
-<p>Nous ne <strong>vendons pas</strong> de données personnelles. Les catégories de destinataires sont limitées aux fournisseurs strictement nécessaires pour faire fonctionner l'application :</p>
+<p>Nous ne <strong>vendons pas</strong> de données personnelles.</p>
 <table>
 <thead><tr><th>Destinataire</th><th>Finalité</th><th>Catégorie de données</th><th>Politique de confidentialité</th></tr></thead>
 <tbody>
@@ -230,7 +230,6 @@
 <li><strong>Stockage local</strong> — la base MMKV utilise une clé aléatoire conservée dans le stockage sécurisé du système. Les exports et autres fichiers sont stockés séparément.</li>
 <li><strong>Protection du contenu transmis</strong> — certains contenus sont chiffrés avec des clés des appareils. Le chiffrement ne couvre pas toutes les données et n’est pas garanti pour les textes de gratitude lorsque la clé manque ou que l’opération échoue. Voir section 3.2.</li>
 <li><strong>Sécurité du transport</strong> — tous les appels réseau utilisent HTTPS / TLS 1.2+.</li>
-<li><strong>Minimisation</strong> — nous collectons uniquement ce qui est nécessaire aux finalités énumérées.</li>
 <li><strong>Sauvegardes</strong> — la sauvegarde cloud facultative est chiffrée sur l’appareil avec une clé dérivée de la phrase de récupération. Elle peut contenir du contenu et des éléments de clés ; le service reçoit du texte chiffré. Les copies système et exportées dépendent des politiques du système ou du destinataire.</li>
 </ul>
 <p>Aucun système n'est sécurisé à 100 % ; veuillez maintenir votre appareil à jour et utiliser des verrous d'appareil robustes.</p>

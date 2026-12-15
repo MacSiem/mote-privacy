@@ -132,7 +132,7 @@
 <li>Health or payment card data.</li>
 </ul>
 <h3>3.8 Optional account and sign-in (Apple / Google)</h3>
-<p>Mote can be used without creating or signing in to an account. Pairing and the core appreciation flow remain available anonymously. Signing in is optional and is used for Premium entitlement sync and encrypted cloud-backup recovery across devices.</p>
+<p>Pairing and the core appreciation features are available without a Mote account. Signing in is optional and is used for Premium entitlement sync and encrypted cloud-backup recovery across devices.</p>
 <p>When you choose Sign in with Apple or Sign in with Google:</p>
 <ul>
 <li>Apple or Google authenticates you and sends Mote an identity token;</li>
@@ -174,7 +174,7 @@
 <li><strong>Legal obligation</strong> (Art. 6(1)(c)) — only when we must respond to a lawful request from authorities.</li>
 </ul>
 <h2>6. Recipients (with whom we share data)</h2>
-<p>We do <strong>not sell</strong> personal data. The categories of recipients are limited to providers strictly required to run the app:</p>
+<p>We do <strong>not sell</strong> personal data.</p>
 <table>
 <thead><tr><th>Recipient</th><th>Purpose</th><th>Data category</th><th>Privacy policy</th></tr></thead>
 <tbody>
@@ -202,7 +202,7 @@
 <thead><tr><th>Data</th><th>Where it lives</th><th>How long</th></tr></thead>
 <tbody>
 <tr><td>App data and exports</td><td>Your device; exports also in the selected destination or receiving app</td><td>Until deleted according to the system and recipient; separately created copies may remain</td></tr>
-<tr><td>Pair handshake blob</td><td>Cloudflare relay (encrypted)</td><td>A pending pairing record expires after approximately 10 minutes</td></tr>
+<tr><td>Pending pairing</td><td>Cloudflare pairing service</td><td>A pending pairing record expires after approximately 10 minutes</td></tr>
 <tr><td>Synced data and metadata</td><td>Pairing service and recipient device</td><td>The pair record expires after 365 days of inactivity; this does not automatically delete recipient copies, backups or provider logs</td></tr>
 <tr><td>Pair ID, participant identifiers and display names</td><td>Both devices + relay</td><td>An active pair record expires after 365 days without activity; activity renews that period. Deleting local app data alone does not guarantee deletion of server or partner copies.</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads systems</td><td>Per Unity's retention policy</td></tr>
@@ -236,7 +236,6 @@
 <li><strong>Local storage</strong> — the MMKV database uses a random key kept in the system secure store. Exports and other files are stored separately.</li>
 <li><strong>Protection of transmitted content</strong> — some content is encrypted using device keys. This does not cover all data, and appreciation text encryption is not guaranteed when the appropriate key or encryption operation is unavailable. Section 3.2 describes data available to the service.</li>
 <li><strong>Transport security</strong> — all network calls use HTTPS / TLS 1.2+.</li>
-<li><strong>Minimization</strong> — we collect only what is required for the listed purposes.</li>
 <li><strong>Backups</strong> — the optional cloud backup is encrypted on the device using a key derived from the recovery phrase. It may contain content and key material; the service receives ciphertext. System backups and exported copies are subject to the relevant system or recipient policies.</li>
 </ul>
 <p>No system is 100% secure; please keep your device updated and use strong device locks.</p>

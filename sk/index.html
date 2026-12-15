@@ -72,23 +72,18 @@
 <h1>Zásady ochrany osobných údajov — Mote</h1>
 <p>Posledná aktualizácia: 2026-12-02 · Dátum účinnosti: 2026-05-06</p>
 <h2>1. Kto sme</h2>
-<p><strong>Mote</strong> je mobilná aplikácia pre páry, ktorá pomáha zdieľať každodenné okamihy vďaky medzi partnermi. Ochrana súkromia je základom produktu: údaje sú <strong>šifrované end-to-end</strong>, aplikácia je <strong>offline-first</strong> a väčšina obsahu nikdy neopustí vaše zariadenie vo forme čitateľnej nikým iným okrem vás a vášho partnera.</p>
+<p><strong>Mote</strong> je aplikácia pre páry, ktoré si chcú prejavovať uznanie. Niektoré funkcie pracujú lokálne. Párovanie, prenos a voliteľné zálohovanie používajú online služby.</p>
 <p><strong>Prevádzkovateľ:</strong> Maciej Siemiński — vývojár aplikácie Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Pre verziu aplikácie distribuovanú cez Google Play je prevádzkovateľom údajov LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Tieto Zásady ochrany osobných údajov vysvetľujú, aké osobné údaje Mote spracúva, ako, prečo a aké práva máte.</p>
 <h2>2. Zhrnutie v jednoduchom jazyku</h2>
-<p>Obsah vašich záznamov neuchovávame na našich serveroch. Vaše správy, fotografie, záznamy nálady a tagy sú šifrované na vašom zariadení a pri synchronizácii s vaším partnerom sú end-to-end šifrované počas prenosu. Mote je možné plne používať bez vytvorenia účtu; prihlásenie cez Apple alebo Google je voliteľné a umožňuje synchronizáciu nároku Premium a obnovenie šifrovanej zálohy v cloude naprieč vašimi zariadeniami — obsah vašej cloudovej zálohy nikdy nedostávame v nešifrovanej podobe. Unity Ads používame na neinvazívne bannerové reklamy na pomocných obrazovkách a fakturáciu Apple/Google na spracovanie nákupov v aplikácii. Sentry sa používa iba vtedy, ak je explicitne povolené v zostave na hlásenie pádov. Máte plné práva podľa nariadenia GDPR vrátane prístupu, vymazania a prenositeľnosti — väčšinu z nich je možné uplatniť priamo v aplikácii.</p>
+<p>Mote ukladá údaje na zariadení a časť odosiela párovacej službe a druhej osobe. Dodatočné šifrovanie nepokrýva všetky metadáta ani texty. Prihlásenie a cloudová záloha sú voliteľné. Používame Unity Ads, platby Apple alebo Google a Sentry, ak je zapnuté. Vaše práva sú opísané v časti 9.</p>
 <h2>3. Údaje, ktoré spracúvame</h2>
-<h3>3.1 Iba lokálne údaje</h3>
-<p>Záznamy, správy, tagy, záznamy nálady, fotografie, ktoré pridáte, sú uložené <strong>lokálne na vašom zariadení</strong> v šifrovanej forme (MMKV s kľúčom odvodeným od zariadenia, uloženým v Apple Keychain / Android Keystore). Pri synchronizácii so zariadením vášho spárovaného partnera je obsah <strong>end-to-end šifrovaný</strong> pomocou <code>tweetnacl</code> kľúčov vygenerovaných na každom zariadení — vývojár aplikácie Mote nemôže čítať vaše záznamy.</p>
+<h3>3.1 Údaje na zariadení</h3>
+<p>Časť údajov sa ukladá v šifrovanej databáze MMKV s náhodným kľúčom v bezpečnom úložisku systému. Export vytvorí čitateľný súbor. Systém a prijímajúca aplikácia si môžu ponechať kópiu.</p>
 <h3>3.2 Relé pre párovanie (Cloudflare)</h3>
-<p>Na spárovanie dvoch zariadení používa Mote 6-znakový pozývací kód alebo QR kód. Relé pre párovanie beží na Cloudflare Worker + Durable Object (podporené SQLite) hostovanom spoločnosťou Cloudflare. Relé:</p>
-<ul>
-<li>uchováva efemérnu, šifrovanú správu na handshake maximálne 24 hodín,</li>
-<li>spracováva doručovanie E2E šifrovaných správ v reálnom čase medzi spárovanými zariadeniami (relé nikdy nevidí nešifrovaný text),</li>
-<li>neuchováva žiadnu identitu používateľa, žiadny e-mail, žiadne telefónne číslo, žiadne analýzy.</li>
-</ul>
-<p>Keď sú dve zariadenia spárované, sú prepojené náhodným, nepriehľadným identifikátorom, ktorý neidentifikuje osobu.</p>
+<p>Mote páruje zariadenia šesťznakovým kódom pozvánky alebo QR kódom. Služba Cloudflare Worker a Durable Object spracúva pozvánku, zobrazované meno, náhodné identifikátory a ďalšie metadáta. Meno môže byť prezývka. Súvisiace metadáta sa môžu týkať osoby. Druhá osoba môže vidieť zobrazované meno.</p>
+<p>Synchronizácia prebieha cez HTTPS. Služba môže čítať zobrazované mená, identifikátory, nálady, časy, typy, reakcie a ďalšie metadáta. Mote šifruje text prejavov uznania a odpovedí pred odoslaním, ak má vhodný kľúč. Ak kľúč chýba alebo šifrovanie zlyhá, text sa môže odoslať bez tejto dodatočnej ochrany. Poskytovatelia infraštruktúry môžu spracúvať údaje o pripojení. Protokoly a ich uchovávanie závisia od ich nastavení a zásad.</p>
 <h3>3.3 Diagnostické údaje (Sentry)</h3>
 <p>Mote integruje Sentry (sentry.io) na hlásenie pádov a chýb. Sentry zbiera:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Každé povolenie je vyžiadané kontextovo. Akékoľvek povolenie môžete zamietnuť a stále používať základné funkcie (ak je to možné).</p>
 <h3>3.7 Čo NEZHROMAŽĎUJEME</h3>
 <ul>
-<li>Vaše meno, telefónne číslo alebo adresu — na základné používanie sa nevyžaduje žiadny účet. Ak sa rozhodnete prihlásiť cez Apple alebo Google, poskytovateľ nám môže poskytnúť e-mailovú adresu; pozrite si časť 3.8.</li>
+<li>Telefónne číslo a poštová adresa pri základnom používaní. Párovanie používa zobrazované meno. Voliteľné prihlásenie opisuje časť 3.8.</li>
 <li>Zoznam kontaktov, kalendár, SMS, záznamy hovorov.</li>
 <li>Presná poloha.</li>
 <li>História prehliadania mimo aplikácie.</li>
 <li>Biometrické údaje (Face ID / Touch ID sa používa iba ako systémový zámok a nikdy neopustí vaše zariadenie).</li>
-<li>Údaje o zdraví alebo údaje o platobnej karte.</li>
+<li>Údaje o platobnej karte. Záznamy nálad môžu odhaliť citlivé údaje.</li>
 </ul>
 <h3>3.8 Voliteľný účet a prihlásenie (Apple / Google)</h3>
-<p>Mote je možné používať bez vytvorenia účtu alebo prihlásenia sa doň. Párovanie a základný tok vyjadrovania vďaky zostávajú dostupné anonymne. Prihlásenie je voliteľné a slúži na synchronizáciu nároku Premium a obnovenie šifrovanej zálohy v cloude naprieč zariadeniami.</p>
+<p>Mote vrátane párovania a základných funkcií možno používať bez účtu. Voliteľné prihlásenie umožňuje synchronizovať prístup Premium a obnoviť šifrovanú cloudovú zálohu na iných zariadeniach.</p>
 <p>Keď si zvolíte Prihlásenie cez Apple alebo Prihlásenie cez Google:</p>
 <ul>
 <li>Apple alebo Google vás overí a odošle aplikácii Mote token identity;</li>
 <li>služba Mote overí tento token a vytvorí interné ID používateľa;</li>
-<li>poskytovateľ môže poskytnúť vašu e-mailovú adresu. V prípade Apple to môže byť adresa Apple private relay, ak ste zvolili funkciu Skryť môj e-mail;</li>
+<li>Poskytovateľ môže odovzdať e-mailovú adresu. Token Google môže obsahovať profilové údaje ako meno. Apple môže poskytnúť súkromnú adresu na preposielanie.</li>
 <li>Mote vráti podpísaný JWT token relácie. Aplikácia uloží token do bezpečného úložiska operačného systému a používa ho iba pre overené požiadavky Mote.</li>
 </ul>
 <p>JWT token relácie je platný 30 dní a môže byť obnovený počas posledných siedmich dní. Odhlásením sa odstráni relácia uložená na zariadení. Odhlásenie neodstráni záznam účtu na serveri ani šifrovanú zálohu v cloude.</p>
 <p>Mote nedostáva vaše heslo pre Apple ani Google.</p>
 <h3>3.9 Šifrovaná záloha v cloude (Premium)</h3>
 <p>Záloha v cloude je voliteľná a vyžaduje oprávnený nárok Premium, prihlásenie, spárovanie a potvrdenú obnovovaciu frázu. Pred nahratím aplikácia zašifruje zálohu na zariadení pomocou kľúča odvodeného z obnovovacej frázy. Služba dostáva šifrovaný text spojený s interným ID používateľa Mote; nedostáva obnovovaciu frázu ani zálohu v nešifrovanej podobe.</p>
-<p>Šifrovaná záloha v cloude môže obsahovať materiál na obnovenie párovania potrebný na obnovenie páru, zobrazované meno používané v aplikácii Mote a šifrovaný kľúčový materiál. Neobsahuje vaše heslo pre Apple ani Google. Nové nahratie nahradí aktuálnu zálohu pre daný účet Mote.</p>
+<p>Šifrovaná záloha môže zahŕňať údaje potrebné na obnovu párovania, zobrazované meno, kľúčový materiál a obsah aplikácie. Neobsahuje heslo Apple ani Google. Nové nahratie nahradí aktuálnu zálohu účtu Mote.</p>
 <p>Obnovovaciu frázu uchovávajte v bezpečí. Bez nej nie je možné šifrovanú zálohu v cloude obnoviť.</p>
 <h3>3.10 Odhlásenie oproti vymazaniu účtu</h3>
 <p>Lokálny JWT token relácie vyprší po 30 dňoch, pokiaľ nie je obnovený, a odstráni sa zo zariadenia pri odhlásení. Prepojenie s poskytovateľom, interný záznam používateľa, záznam nároku a aktuálna šifrovaná záloha v cloude sú uchovávané, kým nepoužijete možnosť <strong>Vymazať účet</strong> alebo nepožiadate podporu o ich vymazanie.</p>
@@ -151,13 +146,14 @@
 <p><strong>Vymazanie účtu</strong>, použité počas pripojenia na internet, odošle overenú žiadosť o vymazanie do služby Mote a následne vymaže lokálny účet, šifrovací materiál a údaje aplikácie. Ak bolo zariadenie offline alebo žiadosť nebolo možné potvrdiť, kontaktujte <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> na potvrdenie vymazania na strane servera.</p>
 <p>Odinštalovanie aplikácie odstráni lokálne údaje aplikácie v závislosti od operačného systému, ale samo osebe nezaručuje vymazanie prihláseného účtu na serveri ani šifrovanej zálohy.</p>
 <h3 id="remote-notifications">3.11 Upozornenia a aktualizácie</h3>
+<p>Push oznámenie môže obsahovať zobrazované meno a zobraziť sa na zariadení príjemcu.</p>
 <p>Pripomienky sa plánujú v zariadení. Pre upozornenia od spárovanej osoby odosiela Mote párovacej službe token Expo, identifikátory páru a používateľa a jazyk. Upozornenia doručujú Expo a Apple (APNs) alebo Google (FCM). Vo verziách s prepínačom upozornení na aktualizácie ich možno v nastaveniach samostatne zapnúť alebo vypnúť.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Ak je služba verzií nakonfigurovaná, Mote jej môže posielať trvalý náhodný identifikátor inštalácie, platformu, verziu aplikácie, zostavu a distribučný kanál nezávisle od povolenia upozornení. Záznam štatistiky verzií sa uchováva 120 dní od posledného prijatého hlásenia; každé prijaté hlásenie túto lehotu obnoví.</p>
 <h2>4. Prečo spracúvame tieto údaje (účely)</h2>
 <ul>
 <li><strong>Spustenie aplikácie na vašom zariadení</strong> — lokálne úložisko a (ak je prítomné) šifrovanie umožňujú, aby vaše údaje pretrvali medzi reláciami.</li>
-<li><strong>Synchronizácia s vaším partnerom</strong> — relé pre párovanie umožňuje doručovanie vášho šifrovaného obsahu end-to-end v reálnom čase.</li>
+<li><strong>Synchronizácia s vaším partnerom</strong> — Párovacia služba prenáša údaje a metadáta pre zvolenú funkciu. Hranice šifrovania sú v častiach 3.2 a 12.</li>
 <li><strong>Zlepšenie stability</strong> — diagnostika Sentry pomáha opravovať pády, ktoré ovplyvňujú vaše používanie.</li>
 <li><strong>Udržanie bezplatnej verzie</strong> — Unity Ads doručuje neinvazívne reklamy na financovanie používateľov, ktorí si nekupujú prémiové funkcie.</li>
 <li><strong>Spracovanie nákupov</strong> — fakturácia Apple / Google plní prémiové nároky, ktoré sa rozhodnete kúpiť.</li>
@@ -173,13 +169,15 @@
 <li><strong>Právna povinnosť</strong> (čl. 6 ods. 1 písm. c)) — iba vtedy, ak musíme reagovať na zákonnú žiadosť orgánov.</li>
 </ul>
 <h2>6. Príjemcovia (s kým zdieľame údaje)</h2>
-<p>Osobné údaje <strong>nepredávame</strong>. Kategórie príjemcov sú obmedzené na poskytovateľov, ktorí sú nevyhnutní na fungovanie aplikácie:</p>
+<p>Osobné údaje <strong>nepredávame</strong>.</p>
 <table>
 <thead><tr><th>Príjemca</th><th>Účel</th><th>Kategória údajov</th><th>Zásady ochrany osobných údajov</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Relé pre párovanie; voliteľná služba účtu/relácie; synchronizácia nároku; uchovávanie šifrovanej zálohy v cloude</td><td>Náhodné ID páru, šifrovaný blob, identifikátor relácie, šifrovaný text zálohy (iba ak sa prihlásite a používate zálohu v cloude)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Relé pre párovanie; voliteľná služba účtu/relácie; synchronizácia nároku; uchovávanie šifrovanej zálohy v cloude</td><td>Zobrazované meno, nálady, identifikátory, metadáta a prenášaný obsah (čiastočne šifrovaný), prípadne identifikátor relácie a šifrovaná záloha</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Doručenie push oznámení</td><td>Token push oznámenia a obsah, ktorý môže zahŕňať zobrazované meno</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Doručenie push oznámení</td><td>Identifikátory doručenia a obsah, ktorý môže zahŕňať zobrazované meno</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Voliteľná autentifikácia účtu</td><td>Token identity, e-mailová adresa (môže ísť o adresu Apple private relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Voliteľná autentifikácia účtu</td><td>Token identity, e-mailová adresa</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Voliteľná autentifikácia účtu</td><td>Identifikačný token, e-mailová adresa a prípadne meno z profilu uvedené v tokene.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Zobrazovanie reklám</td><td>ID reklamy, metriky zariadenia a reklamy</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Hlásenie pádov</td><td>Zásobníky volaní chýb, metadáta zariadenia</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Spracovanie nákupov v aplikácii na iOS</td><td>Nákupný token, nárok na úrovni účtu</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Údaje</th><th>Kde sa uchovávajú</th><th>Ako dlho</th></tr></thead>
 <tbody>
-<tr><td>Vaše údaje v aplikácii</td><td>Iba vaše zariadenie (šifrované)</td><td>Kým ich nevymažete, neodinstalujete aplikáciu alebo nevymažete údaje aplikácie</td></tr>
-<tr><td>Blob pre párovanie handshake</td><td>Relé Cloudflare (šifrované)</td><td>Až 24 hodín, potom automaticky vyprší</td></tr>
-<tr><td>E2E správy v reálnom čase</td><td>Relé Cloudflare (šifrované)</td><td>Uložené len do doručenia spárovanému zariadeniu, potom vymazané</td></tr>
-<tr><td>Náhodné ID páru</td><td>Obe zariadenia + relé</td><td>Kým nezrušíte párovanie alebo nevymažete údaje aplikácie</td></tr>
+<tr><td>Údaje aplikácie a exporty</td><td>Zariadenie a vybraný cieľ exportu</td><td>Do vymazania podľa pravidiel systému a príjemcu. Samostatné kópie môžu zostať.</td></tr>
+<tr><td>Čakajúce párovanie</td><td>Párovacia služba Cloudflare</td><td>Platnosť vyprší približne po 10 minútach.</td></tr>
+<tr><td>Synchronizované údaje a metadáta vrátane identifikátorov a mien</td><td>Párovacia služba a zariadenie príjemcu</td><td>Záznam páru vyprší po 365 dňoch nečinnosti. Aktivita obnoví lehotu. Kópie príjemcu, zálohy a protokoly poskytovateľov sa automaticky nevymažú.</td></tr>
 <tr><td>ID reklamy</td><td>Systémy Unity Ads</td><td>Podľa politiky uchovávania spoločnosti Unity</td></tr>
 <tr><td>Údaje o páde Sentry</td><td>Systémy Sentry</td><td>V súčasnom pláne Sentry pre Mote sa udalosti chýb uchovávajú 30 dní; uchovávanie ostatných údajov závisí od nastavení</td></tr>
 <tr><td>Nákupný token / potvrdenie IAP</td><td>Vaše zariadenie + Apple / Google</td><td>Kým neodinstalujete; Apple / Google uchovávajú záznamy transakcií podľa ich vlastných zásad</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Právo na prístup (čl. 15)</strong> — potvrdenie, či spracúvame vaše údaje, a ich kópia. Väčšina vašich údajov je už na vašom zariadení; exportujte ich z aplikácie alebo nám napíšte pre zvyšok.</li>
 <li><strong>Právo na opravu (čl. 16)</strong> — oprava nepresných údajov. Údaje upravte priamo v aplikácii.</li>
-<li><strong>Právo na vymazanie / „právo byť zabudnutý“ (čl. 17)</strong> — vymazanie miestnych údajov prostredníctvom Nastavenia → „Vymazať všetky údaje“ alebo odinštalovaním aplikácie. Údaje relé párovania automaticky vypršia. Ak máte voliteľný účet (prihlásený cez Apple alebo Google), použite Nastavenia → „Vymazať účet“ na odstránenie prepojenia s poskytovateľom, interného záznamu účtu, záznamu nároku a šifrovanej zálohy v cloude z našich serverov, ako aj lokálnych údajov — ide o inú akciu než „Odhlásenie“, ktoré vymaže iba lokálnu reláciu. Ak žiadosť o vymazanie nie je možné potvrdiť v režime offline, kontaktujte <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> na potvrdenie vymazania na strane servera.</li>
+<li><strong>Právo na vymazanie / „právo byť zabudnutý“ (čl. 17)</strong> — Lokálne údaje vymažte v nastaveniach alebo odinštalovaním aplikácie. Kópie na serveri alebo u príjemcu môžu zostať. Lehoty uvádza časť 8. Voliteľný účet a jeho zálohu odstráňte online cez „Odstrániť účet“. Bez potvrdenia napíšte na <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Právo na obmedzenie spracúvania (čl. 18)</strong> — požiadajte o dočasné zastavenie; napíšte nám.</li>
 <li><strong>Právo na prenosnosť údajov (čl. 20)</strong> — Nastavenia → „Exportovať údaje“ vytvorí balík JSON / Markdown.</li>
 <li><strong>Právo namietať (čl. 21)</strong> — namietať proti spracúvaniu založenému na oprávnenom záujme, najmä proti reklamám založeným na profilovaní. Zakážte personalizované reklamy v nastaveniach aplikácie alebo prostredníctvom systémových ovládacích prvkov.</li>
@@ -230,11 +227,10 @@
 <p>Značky „Designed for Families“ / „Ages 5+“ od spoločností Apple / Google <strong>nie sú</strong> nastavené pre aplikáciu Mote — aplikácia je hodnotená pre všeobecné publikum 13+.</p>
 <h2>12. Bezpečnosť</h2>
 <ul>
-<li><strong>Lokálne šifrovanie v pokoji</strong> — záznamy uložené v MMKV s kľúčom odvodeným od zariadenia, uchovávaným v Apple Keychain (iOS) / Android Keystore (Android). Kľúč nikdy neopustí vaše zariadenie.</li>
-<li><strong>End-to-end šifrovanie pri prenose</strong> — správy medzi pármi používajú <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305). Každé zariadenie generuje vlastný pár kľúčov; súkromné kľúče nikdy neopustia zariadenie.</li>
+<li>Časť údajov sa ukladá v šifrovanej databáze MMKV s náhodným kľúčom v bezpečnom úložisku systému. Export vytvorí čitateľný súbor. Systém a prijímajúca aplikácia si môžu ponechať kópiu.</li>
+<li>HTTPS chráni pripojenie. Dodatočné šifrovanie kľúčmi zariadení sa týka len časti údajov. Texty prejavov uznania alebo odpovedí sa môžu odoslať bez tejto ochrany, ak vhodný kľúč chýba alebo šifrovanie zlyhá. Pozrite časť 3.2.</li>
 <li><strong>Bezpečnosť prenosu</strong> — všetky sieťové volania používajú HTTPS / TLS 1.2+.</li>
-<li><strong>Minimalizácia</strong> — zhromažďujeme len to, čo je potrebné pre uvedené účely.</li>
-<li><strong>Zálohy</strong> — vaše záznamy nie sú štandardne zálohované na infraštruktúru Mote. Ak sa prihlásite a máte oprávnený nárok Premium, môžete voliteľne zapnúť šifrovanú zálohu v cloude (pozrite časť 3.9); aplikácia zašifruje zálohu na vašom zariadení pred nahratím a Mote nedokáže prečítať jej obsah. Voliteľné zálohy na systémovej úrovni (iCloud Backup na iOS, Auto Backup na Android) zostávajú bez ohľadu na to úplne pod vašou kontrolou.</li>
+<li><strong>Zálohy</strong> — Šifrovaná záloha môže zahŕňať údaje potrebné na obnovu párovania, zobrazované meno, kľúčový materiál a obsah aplikácie. Neobsahuje heslo Apple ani Google. Nové nahratie nahradí aktuálnu zálohu účtu Mote.</li>
 </ul>
 <p>Žiadny systém nie je 100% bezpečný; udržiavajte svoje zariadenie aktualizované a používajte silné zámky zariadenia.</p>
 <h2>13. Transparentnosť sledovania aplikácií (iOS) a ID reklamy</h2>

@@ -72,23 +72,18 @@
 <h1>Política de Privacidade — Mote</h1>
 <p>Última atualização: 2026-12-02 · Data de entrada em vigor: 2026-05-06</p>
 <h2>1. Quem somos</h2>
-<p><strong>Mote</strong> é um aplicativo móvel para casais que ajuda a compartilhar momentos cotidianos de apreço entre parceiros. A privacidade é a base do produto: os dados são <strong>criptografados de ponta a ponta</strong>, o aplicativo é <strong>offline-first</strong>, e a maioria do conteúdo nunca sai do seu dispositivo de uma forma legível por qualquer pessoa que não seja você e seu parceiro.</p>
+<p><strong>Mote</strong> é um app para casais compartilharem gestos de reconhecimento. Alguns recursos funcionam localmente. O pareamento, a transferência e o backup opcional usam serviços online.</p>
 <p><strong>Controlador de dados:</strong> Maciej Siemiński — o desenvolvedor de Mote. <strong>Contato:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Para a versão do aplicativo distribuída via Google Play, o controlador de dados é LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Esta Política de Privacidade explica quais dados pessoais Mote processa, como, por que e quais direitos você tem.</p>
 <h2>2. Resumo em linguagem simples</h2>
-<p>Não armazenamos o conteúdo de suas entradas em nossos servidores. Suas mensagens, fotos, registros de humor e tags são criptografados em seu dispositivo e, quando sincronizados com seu parceiro, criptografados de ponta a ponta em trânsito. O Mote pode ser usado integralmente sem criar uma conta; entrar com a Apple ou o Google é opcional e permite a sincronização do direito Premium e a recuperação de backup criptografado na nuvem entre seus dispositivos — nunca recebemos o conteúdo do seu backup na nuvem de forma não criptografada. Usamos Unity Ads para anúncios de banner não invasivos em telas auxiliares e faturamento da Apple/Google para processar compras no aplicativo. Sentry é usado apenas quando explicitamente habilitado em uma compilação para relatar falhas. Você tem todos os direitos do RGPD, incluindo acesso, exclusão e portabilidade — a maioria exercível diretamente no aplicativo.</p>
+<p>O Mote armazena dados no dispositivo e envia alguns deles ao serviço de pareamento e à outra pessoa. Nem todos os metadados ou textos recebem criptografia adicional. Login e backup na nuvem são opcionais. Usamos Unity Ads, pagamentos da Apple ou do Google e, quando ativado, Sentry. Seus direitos estão na seção 9.</p>
 <h2>3. Dados que processamos</h2>
-<h3>3.1 Dados apenas locais</h3>
-<p>Entradas, mensagens, tags, registros de humor, fotos que você adiciona são armazenados <strong>localmente em seu dispositivo</strong> de forma criptografada (MMKV com uma chave derivada do dispositivo mantida em Apple Keychain / Android Keystore). Quando sincronizado com o dispositivo do seu parceiro emparelhado, o conteúdo é <strong>criptografado de ponta a ponta</strong> usando chaves <code>tweetnacl</code> geradas em cada dispositivo — o desenvolvedor de Mote não pode ler suas entradas.</p>
+<h3>3.1 Dados no seu dispositivo</h3>
+<p>Parte dos dados fica em um banco MMKV criptografado cuja chave aleatória é guardada no armazenamento seguro do sistema. A exportação cria um arquivo legível. O sistema e o app que recebe o arquivo podem guardar cópias.</p>
 <h3>3.2 Retransmissão de emparelhamento (Cloudflare)</h3>
-<p>Para emparelhar dois dispositivos, Mote usa um código de convite de 6 caracteres ou código QR. A retransmissão de emparelhamento é executada em um Cloudflare Worker + Durable Object (com suporte SQLite) hospedado por Cloudflare. A retransmissão:</p>
-<ul>
-<li>mantém uma mensagem de handshake efêmera e criptografada por no máximo 24 horas,</li>
-<li>lida com a entrega de mensagens criptografadas E2E em tempo real entre dispositivos emparelhados (a retransmissão nunca vê o texto simples),</li>
-<li>não armazena identidade de usuário, e-mail, número de telefone, ou dados analíticos.</li>
-</ul>
-<p>Quando dois dispositivos são emparelhados, eles são vinculados por um identificador opaco aleatório que não identifica uma pessoa.</p>
+<p>Para parear dois dispositivos, o Mote usa um convite de seis caracteres ou um código QR. O serviço Cloudflare Worker e Durable Object processa o convite, o nome de exibição, identificadores aleatórios e outros metadados. O nome pode ser um apelido. Os metadados associados aos identificadores podem se referir a uma pessoa. A pessoa pareada pode ver o nome de exibição.</p>
+<p>A sincronização usa HTTPS. Nomes de exibição, identificadores, registros de humor, horários, tipos, reações e outros metadados podem ser lidos pelo serviço. O Mote criptografa o texto de agradecimentos e respostas antes de enviar quando há uma chave adequada. Se faltar uma chave ou a criptografia falhar, o texto pode ser enviado sem essa proteção adicional. Provedores de infraestrutura podem processar dados de conexão. Os registros e seus prazos de retenção dependem das configurações e políticas dos provedores.</p>
 <h3>3.3 Dados de diagnóstico (Sentry)</h3>
 <p>Mote integra Sentry (sentry.io) para relatórios de falhas e erros. Sentry coleta:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Cada permissão é solicitada contextualmente. Você pode negar qualquer permissão e ainda usar os recursos principais (onde aplicável).</p>
 <h3>3.7 O que NÃO coletamos</h3>
 <ul>
-<li>Seu nome, número de telefone ou endereço — nenhuma conta é necessária para o uso principal. Se você optar por entrar com a Apple ou o Google, o provedor pode compartilhar um endereço de e-mail conosco; veja a seção 3.8.</li>
+<li>Número de telefone e endereço postal para uso básico. O pareamento usa um nome de exibição. O login opcional está descrito na seção 3.8.</li>
 <li>Lista de contatos, calendário, SMS, registros de chamadas.</li>
 <li>Localização precisa.</li>
 <li>Histórico de navegação fora do aplicativo.</li>
 <li>Dados biométricos (Face ID / Touch ID é usado apenas como um bloqueio em nível de sistema e nunca sai do seu dispositivo).</li>
-<li>Dados de saúde ou de cartão de pagamento.</li>
+<li>Dados do cartão de pagamento. Os registros de humor podem revelar informações sensíveis.</li>
 </ul>
 <h3>3.8 Conta e login opcionais (Apple / Google)</h3>
-<p>O Mote pode ser usado sem criar ou entrar em uma conta. O emparelhamento e o fluxo principal de apreço continuam disponíveis de forma anônima. Entrar é opcional e é usado para a sincronização do direito Premium e a recuperação de backup criptografado na nuvem entre dispositivos.</p>
+<p>Você pode usar o Mote, inclusive o pareamento e os recursos principais, sem criar uma conta. O login opcional permite sincronizar o acesso Premium e restaurar um backup criptografado na nuvem em outros dispositivos.</p>
 <p>Quando você opta por Entrar com a Apple ou Entrar com o Google:</p>
 <ul>
 <li>a Apple ou o Google autenticam você e enviam ao Mote um token de identidade;</li>
 <li>o serviço Mote verifica esse token e cria um ID de usuário interno;</li>
-<li>o provedor pode fornecer seu endereço de e-mail. Com a Apple, isso pode ser um endereço de retransmissão privada (private relay) se você selecionou Ocultar Meu E-mail;</li>
+<li>O provedor pode informar seu e-mail. O token do Google pode conter dados de perfil, como o nome. A Apple pode fornecer um endereço de retransmissão privada.</li>
 <li>o Mote retorna um JWT de sessão assinado. O aplicativo armazena o token no armazenamento seguro do sistema operacional e o usa apenas para solicitações autenticadas do Mote.</li>
 </ul>
 <p>O JWT de sessão é válido por 30 dias e pode ser renovado durante os últimos sete dias. Sair remove a sessão armazenada no dispositivo. Sair não exclui o registro da conta no servidor nem o backup criptografado na nuvem.</p>
 <p>O Mote não recebe sua senha da Apple ou do Google.</p>
 <h3>3.9 Backup criptografado na nuvem (Premium)</h3>
 <p>O backup na nuvem é opcional e requer um direito Premium elegível, login, emparelhamento e uma frase de recuperação confirmada. Antes do envio, o aplicativo criptografa o backup no dispositivo usando uma chave derivada da frase de recuperação. O serviço recebe o texto cifrado associado ao ID de usuário interno do Mote; ele não recebe a frase de recuperação nem o backup em texto simples.</p>
-<p>O backup criptografado na nuvem pode conter o material de recuperação de emparelhamento necessário para restaurar o par, o nome de exibição usado no Mote e material de chave criptografado. Ele não contém sua senha da Apple ou do Google. Um novo envio substitui o backup atual dessa conta Mote.</p>
+<p>O backup criptografado na nuvem pode incluir dados para restaurar o pareamento, o nome de exibição, material criptográfico e conteúdo do app. Ele não inclui senhas da Apple ou do Google. Um novo envio substitui o backup atual da conta Mote.</p>
 <p>Mantenha a frase de recuperação em segurança. O backup criptografado na nuvem não pode ser restaurado sem ela.</p>
 <h3>3.10 Sair versus exclusão de conta</h3>
 <p>O JWT de sessão local expira após 30 dias, a menos que seja renovado, e é removido do dispositivo quando você sai. O vínculo com o provedor, o registro de usuário interno, o registro de direito e o backup criptografado atual na nuvem são retidos até que você use <strong>Excluir conta</strong> ou peça ao suporte para excluí-los.</p>
@@ -151,13 +146,14 @@
 <p><strong>Excluir conta</strong>, usado enquanto online, envia uma solicitação de exclusão autenticada ao serviço Mote e, em seguida, limpa a conta local, o material de criptografia e os dados do aplicativo. Se o dispositivo estava offline ou a solicitação não pôde ser confirmada, entre em contato com <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> para confirmar a exclusão no lado do servidor.</p>
 <p>Desinstalar o aplicativo remove os dados locais do aplicativo de acordo com o sistema operacional, mas não garante por si só a exclusão de uma conta de servidor conectada ou de um backup criptografado.</p>
 <h3 id="remote-notifications">3.11 Notificações e atualizações</h3>
+<p>Uma notificação push pode conter o nome de exibição e aparecer no dispositivo de quem a recebe.</p>
 <p>Os lembretes são agendados no dispositivo. Para notificações da pessoa emparelhada, o Mote envia ao serviço de emparelhamento um token Expo, os identificadores do par e do utilizador e o idioma. A entrega é feita pela Expo e pela Apple (APNs) ou Google (FCM). Nas versões com a opção de atualizações, é possível ativar ou desativar esses avisos separadamente nas definições.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Quando o serviço de versões está configurado, o Mote pode enviar um identificador de instalação aleatório e persistente, plataforma, versão, build e canal de lançamento, independentemente da permissão para notificações. O registro de estatísticas de versão é mantido por 120 dias após o último envio aceito; cada envio aceito renova esse prazo.</p>
 <h2>4. Por que processamos esses dados (finalidades)</h2>
 <ul>
 <li><strong>Executar o aplicativo em seu dispositivo</strong> — armazenamento local e (quando presente) criptografia permitem que seus dados persistam entre as sessões.</li>
-<li><strong>Sincronizar com seu parceiro</strong> — a retransmissão de emparelhamento permite a entrega E2E em tempo real de seu conteúdo criptografado.</li>
+<li><strong>Sincronizar com seu parceiro</strong> — O serviço de pareamento transmite dados e metadados para o recurso escolhido. As seções 3.2 e 12 descrevem os limites da criptografia.</li>
 <li><strong>Melhorar a estabilidade</strong> — os diagnósticos de Sentry ajudam a corrigir falhas que afetam seu uso.</li>
 <li><strong>Manter a versão gratuita</strong> — Unity Ads entrega anúncios não invasivos para financiar usuários que não compram premium.</li>
 <li><strong>Processar compras</strong> — o faturamento de Apple / Google cumpre os direitos premium que você escolhe comprar.</li>
@@ -173,13 +169,15 @@
 <li><strong>Obrigação legal</strong> (Art. 6(1)(c)) — apenas quando devemos responder a uma solicitação legal das autoridades.</li>
 </ul>
 <h2>6. Destinatários (com quem compartilhamos dados)</h2>
-<p>Nós <strong>não vendemos</strong> dados pessoais. As categorias de destinatários são limitadas a provedores estritamente necessários para executar o aplicativo:</p>
+<p>Nós <strong>não vendemos</strong> dados pessoais.</p>
 <table>
 <thead><tr><th>Destinatário</th><th>Finalidade</th><th>Categoria de dados</th><th>Política de privacidade</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Retransmissão de emparelhamento; serviço opcional de conta/sessão; sincronização de direito; armazenamento de backup criptografado na nuvem</td><td>ID de par aleatório, blob criptografado, identificador de sessão, texto cifrado do backup criptografado (somente se você entrar e usar o backup na nuvem)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Retransmissão de emparelhamento; serviço opcional de conta/sessão; sincronização de direito; armazenamento de backup criptografado na nuvem</td><td>Nome de exibição, registros de humor, identificadores, metadados e conteúdo transmitido (parte criptografada), além do identificador de sessão e do backup criptografado, se usados</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Entrega de notificações push</td><td>Token push e conteúdo da notificação, que pode incluir o nome de exibição</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Entrega de notificações push</td><td>Identificadores de entrega e conteúdo da notificação, que pode incluir o nome de exibição</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autenticação de conta opcional</td><td>Token de identidade, endereço de e-mail (pode ser um endereço de retransmissão privada da Apple)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Autenticação de conta opcional</td><td>Token de identidade, endereço de e-mail</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Autenticação de conta opcional</td><td>Token de identidade, endereço de e-mail e nome do perfil, se estiver no token.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Veicular anúncios</td><td>ID de Publicidade, métricas de dispositivo e anúncio</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Relatório de falhas</td><td>Rastros de pilha, metadados do dispositivo</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Processamento de compras no aplicativo no iOS</td><td>Token de compra, direito em nível de conta</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Dados</th><th>Onde residem</th><th>Por quanto tempo</th></tr></thead>
 <tbody>
-<tr><td>Seus dados no aplicativo</td><td>Apenas seu dispositivo (criptografado)</td><td>Até você excluí-lo, desinstalar o aplicativo ou limpar os dados do aplicativo</td></tr>
-<tr><td>Blob de handshake de emparelhamento</td><td>Retransmissão Cloudflare (criptografada)</td><td>Até 24 horas, então expira automaticamente</td></tr>
-<tr><td>Mensagens E2E em tempo real</td><td>Retransmissão Cloudflare (criptografada)</td><td>Armazenadas apenas até serem entregues ao dispositivo emparelhado, então excluídas</td></tr>
-<tr><td>ID de par aleatório</td><td>Ambos os dispositivos + retransmissão</td><td>Até você desemparelhar ou excluir dados do aplicativo</td></tr>
+<tr><td>Dados e exportações do app</td><td>Dispositivo e destino escolhido para a exportação</td><td>Até a exclusão, de acordo com o sistema e o destinatário. Cópias separadas podem permanecer.</td></tr>
+<tr><td>Pareamento pendente</td><td>Serviço de pareamento Cloudflare</td><td>Expira após cerca de 10 minutos.</td></tr>
+<tr><td>Dados sincronizados e metadados, incluindo identificadores e nomes</td><td>Serviço de pareamento e dispositivo de destino</td><td>O registro do par expira após 365 dias sem atividade. A atividade renova esse prazo. Cópias do destinatário, backups e registros dos provedores não são excluídos automaticamente.</td></tr>
 <tr><td>ID de Publicidade</td><td>Sistemas Unity Ads</td><td>De acordo com a política de retenção de Unity</td></tr>
 <tr><td>Dados de falha Sentry</td><td>Sistemas Sentry</td><td>No plano atual do Sentry da Mote, os eventos de erro são mantidos por 30 dias; a retenção de outros dados depende da configuração</td></tr>
 <tr><td>Token de compra / recibo IAP</td><td>Seu dispositivo + Apple / Google</td><td>Até você desinstalar; Apple / Google mantêm registros de transação de acordo com suas próprias políticas</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Direito de acesso (Art. 15 RGPD)</strong> — confirmação se processamos seus dados e uma cópia deles. A maioria dos seus dados já está em seu dispositivo; exporte do aplicativo ou escreva para nós para o restante.</li>
 <li><strong>Direito de retificação (Art. 16 RGPD)</strong> — corrigir dados imprecisos. Edite os dados diretamente no aplicativo.</li>
-<li><strong>Direito de apagamento / "direito de ser esquecido" (Art. 17 RGPD)</strong> — exclua os dados locais via Configurações → "Apagar todos os dados", ou desinstalando o aplicativo. Os dados da retransmissão de emparelhamento expiram automaticamente. Se você tiver uma conta opcional (conectado com a Apple ou o Google), use Configurações → "Excluir conta" para remover de nossos servidores o vínculo com o provedor, o registro de conta interno, o registro de direito e o backup criptografado na nuvem, além dos dados locais — isso é diferente de "Sair", que apenas limpa a sessão local. Se a solicitação de exclusão não puder ser confirmada offline, entre em contato com <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> para confirmar a exclusão no lado do servidor.</li>
+<li><strong>Direito de apagamento / "direito de ser esquecido" (Art. 17 RGPD)</strong> — Apague os dados locais nos ajustes ou desinstalando o app. Isso não garante a exclusão de cópias no servidor ou com o destinatário. Consulte os prazos na seção 8. Use «Excluir conta» com internet para excluir uma conta opcional e seu backup. Se não houver confirmação, escreva para <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Direito de restrição ao processamento (Art. 18 RGPD)</strong> — solicitar uma suspensão temporária; escreva para nós.</li>
 <li><strong>Direito à portabilidade dos dados (Art. 20 RGPD)</strong> — Configurações → "Exportar dados" produz um pacote JSON / Markdown.</li>
 <li><strong>Direito de oposição (Art. 21 RGPD)</strong> — opor-se ao processamento baseado em interesse legítimo, especialmente anúncios no estilo de perfil. Desative anúncios personalizados nas configurações do aplicativo ou via controles do sistema.</li>
@@ -230,11 +227,10 @@
 <p>As sinalizações de "Designed for Families" / "Ages 5+" de Apple / Google <strong>não</strong> estão definidas em Mote — o aplicativo é classificado para públicos gerais maiores de 13 anos.</p>
 <h2>12. Segurança</h2>
 <ul>
-<li><strong>Criptografia local em repouso</strong> — entradas armazenadas em MMKV com uma chave derivada do dispositivo mantida em Apple Keychain (iOS) / Android Keystore (Android). A chave nunca sai do seu dispositivo.</li>
-<li><strong>Criptografia de ponta a ponta em trânsito</strong> — mensagens par a par usam <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305). Cada dispositivo gera seu próprio par de chaves; chaves privadas nunca saem do dispositivo.</li>
+<li>Parte dos dados fica em um banco MMKV criptografado cuja chave aleatória é guardada no armazenamento seguro do sistema. A exportação cria um arquivo legível. O sistema e o app que recebe o arquivo podem guardar cópias.</li>
+<li>HTTPS protege a conexão. A criptografia adicional com chaves dos dispositivos cobre apenas parte dos dados. Textos de agradecimentos ou respostas podem ser enviados sem essa proteção se a chave adequada não estiver disponível ou a criptografia falhar. Veja a seção 3.2.</li>
 <li><strong>Segurança de transporte</strong> — todas as chamadas de rede usam HTTPS / TLS 1.2+.</li>
-<li><strong>Minimização</strong> — coletamos apenas o que é exigido para as finalidades listadas.</li>
-<li><strong>Backups</strong> — suas entradas não são copiadas para a infraestrutura do Mote por padrão. Se você entrar e tiver um direito Premium elegível, poderá ativar opcionalmente o backup criptografado na nuvem (veja a seção 3.9); o aplicativo criptografa o backup no seu dispositivo antes do envio, e o Mote não consegue ler seu conteúdo. Os backups opcionais em nível de sistema (iCloud Backup no iOS, Auto Backup no Android) permanecem inteiramente sob seu controle, independentemente disso.</li>
+<li><strong>Backups</strong> — O backup criptografado na nuvem pode incluir dados para restaurar o pareamento, o nome de exibição, material criptográfico e conteúdo do app. Ele não inclui senhas da Apple ou do Google. Um novo envio substitui o backup atual da conta Mote.</li>
 </ul>
 <p>Nenhum sistema é 100% seguro; mantenha seu dispositivo atualizado e use bloqueios de dispositivo fortes.</p>
 <h2>13. Transparência de Rastreamento de Aplicativos (iOS) e ID de Publicidade</h2>

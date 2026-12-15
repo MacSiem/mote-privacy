@@ -72,23 +72,18 @@
 <h1>Personvernerklæring — Mote</h1>
 <p>Sist oppdatert: 2026-12-02 · Ikrafttredelsesdato: 2026-05-06</p>
 <h2>1. Hvem vi er</h2>
-<p><strong>Mote</strong> er en mobilapp for par som hjelper til med å dele hverdagsøyeblikk av takknemlighet mellom partnere. Personvern er produktets grunnlag: data er <strong>ende-til-ende-kryptert</strong>, appen er <strong>offline-først</strong>, og det meste av innholdet forlater aldri enheten din i en form som kan leses av andre enn deg og partneren din.</p>
+<p><strong>Mote</strong> er en app der par kan dele anerkjennelse. Noen funksjoner virker lokalt. Paring, overføring og valgfri sikkerhetskopiering bruker nettjenester.</p>
 <p><strong>Behandlingsansvarlig:</strong> Maciej Siemiński — utvikleren av Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>For versjonen av appen distribuert via Google Play, er datakontrolleren LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Denne personvernerklæringen forklarer hvilke personopplysninger Mote behandler, hvordan, hvorfor, og hvilke rettigheter du har.</p>
 <h2>2. Oppsummering på enkelt språk</h2>
-<p>Vi lagrer ikke innholdet i dine oppføringer på våre servere. Dine meldinger, bilder, stemningssjekker og tagger er kryptert på enheten din og, når de synkroniseres med partneren din, ende-til-ende-kryptert under overføring. Mote kan brukes fullt ut uten å opprette en konto; innlogging med Apple eller Google er valgfritt og muliggjør synkronisering av Premium-rettigheter og gjenoppretting av kryptert sikkerhetskopi i skyen på tvers av enhetene dine — vi mottar aldri innholdet i sikkerhetskopien din i skyen ukryptert. Vi bruker Unity Ads for ikke-påtrengende bannerannonser på hjelpeskjermer og Apple/Google-fakturering for å behandle kjøp i appen. Sentry brukes kun når det er eksplisitt aktivert i en byggversjon for å rapportere krasj. Du har fulle GDPR-rettigheter, inkludert innsyn, sletting og dataportabilitet — de fleste kan utøves direkte i appen.</p>
+<p>Mote lagrer data på enheten og sender noen av dem til paringstjenesten og den andre personen. Ikke alle metadata eller tekster har ekstra kryptering. Innlogging og sikkerhetskopi i skyen er valgfrie. Vi bruker Unity Ads, betaling via Apple eller Google og Sentry når det er aktivert. Rettighetene dine står i avsnitt 9.</p>
 <h2>3. Data vi behandler</h2>
-<h3>3.1 Kun lokale data</h3>
-<p>Oppføringer, meldinger, tagger, stemningssjekker, bilder du legger til, lagres <strong>lokalt på enheten din</strong> i kryptert form (MMKV med en enhetsgenerert nøkkel lagret i Apple Keychain / Android Keystore). Når det synkroniseres med den sammenkoblede partnerens enhet, er innholdet <strong>ende-til-ende-kryptert</strong> ved hjelp av <code>tweetnacl</code>-nøkler generert på hver enhet — Mote's utvikler kan ikke lese dine oppføringer.</p>
+<h3>3.1 Data på enheten</h3>
+<p>Noen data ligger i en kryptert MMKV-database med en tilfeldig nøkkel i systemets sikre lager. Eksport lager en lesbar fil. Systemet og mottakerappen kan beholde en kopi.</p>
 <h3>3.2 Paringsrelé (Cloudflare)</h3>
-<p>For å pare to enheter bruker Mote en 6-tegns invitasjonskode eller QR-kode. Paringsreléet kjører på en Cloudflare Worker + Durable Object (SQLite-støttet) som er vert for Cloudflare. Reléet:</p>
-<ul>
-<li>holder en flyktig, kryptert håndtrykksmelding i maksimalt 24 timer,</li>
-<li>håndterer sanntids E2E-kryptert meldingslevering mellom sammenkoblede enheter (reléet ser aldri klartekst),</li>
-<li>lagrer ingen brukeridentitet, ingen e-post, ingen telefonnummer, ingen analyser.</li>
-</ul>
-<p>Når to enheter er paret, er de koblet sammen med en tilfeldig ugjennomsiktig identifikator som ikke identifiserer en person.</p>
+<p>Mote parer enheter med en invitasjonskode på seks tegn eller en QR-kode. En Cloudflare Worker og Durable Object behandler invitasjonen, visningsnavnet, tilfeldige identifikatorer og andre metadata. Navnet kan være et kallenavn. Tilknyttede metadata kan gjelde en person. Den andre personen kan se visningsnavnet.</p>
+<p>Synkronisering bruker HTTPS. Tjenesten kan lese visningsnavn, identifikatorer, humør, tid, typer, reaksjoner og andre metadata. Mote krypterer teksten i anerkjennelser og svar før sending når riktig nøkkel er tilgjengelig. Hvis nøkkelen mangler eller krypteringen mislykkes, kan teksten sendes uten denne ekstra beskyttelsen. Infrastrukturleverandører kan behandle tilkoblingsdata. Logger og lagringstid avhenger av leverandørenes innstillinger og retningslinjer.</p>
 <h3>3.3 Diagnosedata (Sentry)</h3>
 <p>Mote integrerer Sentry (sentry.io) for krasj- og feilrapportering. Sentry samler inn:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Hver tillatelse blir forespurt kontekstuelt. Du kan nekte enhver tillatelse og fortsatt bruke kjernefunksjonene (der det er relevant).</p>
 <h3>3.7 Hva vi IKKE samler inn</h3>
 <ul>
-<li>Ditt navn, telefonnummer eller adresse — ingen konto er påkrevd for kjernebruk. Hvis du velger å logge inn med Apple eller Google, kan leverandøren dele en e-postadresse med oss; se avsnitt 3.8.</li>
+<li>Telefonnummer og postadresse ved grunnleggende bruk. Paring bruker et visningsnavn. Valgfri innlogging omtales i avsnitt 3.8.</li>
 <li>Kontaktliste, kalender, SMS, anropslogger.</li>
 <li>Nøyaktig posisjon.</li>
 <li>Nettleserhistorikk utenfor appen.</li>
 <li>Biometriske data (Face ID / Touch ID brukes kun som en systemnivå-lås og forlater aldri enheten din).</li>
-<li>Helse- eller betalingskortdata.</li>
+<li>Betalingskortopplysninger. Humørregistreringer kan avsløre sensitive opplysninger.</li>
 </ul>
 <h3>3.8 Valgfri konto og innlogging (Apple / Google)</h3>
-<p>Mote kan brukes uten å opprette eller logge inn på en konto. Paring og kjerneflyten for verdsettelse forblir tilgjengelig anonymt. Innlogging er valgfritt og brukes til synkronisering av Premium-rettigheter og gjenoppretting av kryptert sikkerhetskopi i skyen på tvers av enheter.</p>
+<p>Du kan bruke Mote, også paring og kjernefunksjonene, uten konto. Valgfri innlogging lar deg synkronisere Premium-tilgang og gjenopprette kryptert sikkerhetskopi i skyen på andre enheter.</p>
 <p>Når du velger Logg inn med Apple eller Logg inn med Google:</p>
 <ul>
 <li>autentiserer Apple eller Google deg og sender Mote et identitetstoken;</li>
 <li>verifiserer Mote-tjenesten dette tokenet og oppretter en intern bruker-ID;</li>
-<li>kan leverandøren oppgi e-postadressen din. Med Apple kan dette være en Apple private-relay-adresse hvis du valgte Skjul min e-post;</li>
+<li>Leverandøren kan gi oss e-postadressen din. Google-tokenet kan inneholde profilopplysninger som navn. Apple kan gi en Private Relay-adresse.</li>
 <li>returnerer Mote et signert økt-JWT-token. Appen lagrer tokenet i operativsystemets sikre lagring og bruker det kun til autentiserte Mote-forespørsler.</li>
 </ul>
 <p>Økt-JWT-en er gyldig i 30 dager og kan fornyes i løpet av de siste sju dagene. Utlogging fjerner økten som er lagret på enheten. Utlogging sletter ikke kontoposten på serveren eller den krypterte sikkerhetskopien i skyen.</p>
 <p>Mote mottar ikke passordet ditt for Apple eller Google.</p>
 <h3>3.9 Kryptert sikkerhetskopi i skyen (Premium)</h3>
 <p>Sikkerhetskopi i skyen er valgfritt og krever en kvalifiserende Premium-rettighet, innlogging, paring og en bekreftet gjenopprettingsfrase. Før opplasting krypterer appen sikkerhetskopien på enheten ved hjelp av en nøkkel utledet fra gjenopprettingsfrasen. Tjenesten mottar chiffertekst knyttet til den interne Mote-bruker-ID-en; den mottar verken gjenopprettingsfrasen eller sikkerhetskopien i klartekst.</p>
-<p>Den krypterte sikkerhetskopien i skyen kan inneholde paringens gjenopprettingsmateriale som trengs for å gjenopprette paret, visningsnavnet som brukes i Mote, og kryptert nøkkelmateriale. Den inneholder ikke passordet ditt for Apple eller Google. En ny opplasting erstatter den gjeldende sikkerhetskopien for den Mote-kontoen.</p>
+<p>Den krypterte sikkerhetskopien kan inneholde data for å gjenopprette paringen, visningsnavn, nøkkelmateriale og appinnhold. Den inneholder ikke Apple- eller Google-passordet ditt. Ny opplasting erstatter kontosikkerhetskopien.</p>
 <p>Oppbevar gjenopprettingsfrasen trygt. Den krypterte sikkerhetskopien i skyen kan ikke gjenopprettes uten den.</p>
 <h3>3.10 Utlogging vs. sletting av konto</h3>
 <p>Den lokale økt-JWT-en utløper etter 30 dager med mindre den fornyes, og fjernes fra enheten når du logger ut. Leverandørkoblingen, den interne brukerposten, rettighetsposten og den gjeldende krypterte sikkerhetskopien i skyen beholdes til du bruker <strong>Slett konto</strong> eller ber support om å slette dem.</p>
@@ -151,13 +146,14 @@
 <p><strong>Slett konto</strong>, brukt mens du er tilkoblet internett, sender en autentisert slettingsforespørsel til Mote-tjenesten og fjerner deretter den lokale kontoen, krypteringsmaterialet og appdataene. Hvis enheten var offline eller forespørselen ikke kunne bekreftes, kontakt <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> for å bekrefte sletting på serversiden.</p>
 <p>Avinstallering av appen fjerner appens lokale data i henhold til operativsystemet, men garanterer ikke i seg selv sletting av en pålogget serverkonto eller kryptert sikkerhetskopi.</p>
 <h3 id="remote-notifications">3.11 Varsler og oppdateringer</h3>
+<p>Et pushvarsel kan inneholde visningsnavnet og vises på mottakerens enhet.</p>
 <p>Påminnelser planlegges på enheten. For varsler fra personen du er koblet til, sender Mote et Expo-token, identifikatorer for paret og brukeren samt språk til sammenkoblingstjenesten. Expo og Apple (APNs) eller Google (FCM) leverer varslene. I versjoner med bryter for oppdateringsvarsler kan du slå dem av eller på separat i innstillingene.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Når versjonstjenesten er konfigurert, kan Mote sende en varig tilfeldig installasjonsidentifikator, plattform, appversjon, build og utgivelseskanal til tjenesten, uavhengig av varslingstillatelsen. Versjonsstatistikkposten lagres i 120 dager etter siste godtatte rapport; hver godtatte rapport fornyer perioden.</p>
 <h2>4. Hvorfor vi behandler disse dataene (formål)</h2>
 <ul>
 <li><strong>Kjøre appen på enheten din</strong> — lokal lagring og (der det er til stede) kryptering lar dataene dine vedvare mellom økter.</li>
-<li><strong>Synkronisere med partneren din</strong> — paringsreléet muliggjør sanntids E2E-levering av ditt krypterte innhold.</li>
+<li><strong>Synkronisere med partneren din</strong> — Paringstjenesten overfører data og metadata for funksjonen du velger. Grensene for krypteringen er beskrevet i avsnitt 3.2.</li>
 <li><strong>Forbedre stabilitet</strong> — Sentry-diagnostikk hjelper med å fikse krasj som påvirker din bruk.</li>
 <li><strong>Opprettholde gratisversjonen</strong> — Unity Ads leverer ikke-påtrengende annonser for å finansiere brukere som ikke kjøper premium.</li>
 <li><strong>Behandle kjøp</strong> — Apple / Google-fakturering oppfyller premiumrettigheter du velger å kjøpe.</li>
@@ -173,13 +169,15 @@
 <li><strong>Rettslig forpliktelse</strong> (GDPR artikkel 6(1)(c)) — kun når vi må svare på en lovlig forespørsel fra myndigheter.</li>
 </ul>
 <h2>6. Mottakere (med hvem vi deler data)</h2>
-<p>Vi <strong>selger ikke</strong> personopplysninger. Kategoriene av mottakere er begrenset til leverandører som er strengt nødvendige for å drive appen:</p>
+<p>Vi <strong>selger ikke</strong> personopplysninger.</p>
 <table>
 <thead><tr><th>Mottaker</th><th>Formål</th><th>Datakategori</th><th>Personvernerklæring</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Paringsrelé; valgfri konto-/økttjeneste; synkronisering av rettigheter; lagring av kryptert sikkerhetskopi i skyen</td><td>Tilfeldig par-ID, kryptert blob, økt-ID, kryptert chiffertekst for sikkerhetskopi (kun hvis du logger inn og bruker sikkerhetskopi i skyen)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Paringsrelé; valgfri konto-/økttjeneste; synkronisering av rettigheter; lagring av kryptert sikkerhetskopi i skyen</td><td>Visningsnavn, humør, identifikatorer, metadata og overført innhold (delvis kryptert), samt eventuell økt-ID og kryptert sikkerhetskopi</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Levering av pushvarsler</td><td>Push-token og varselinnhold som kan inneholde visningsnavn</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Levering av pushvarsler</td><td>Leveringsidentifikatorer og varselinnhold som kan inneholde visningsnavn</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Valgfri kontoautentisering</td><td>Identitetstoken, e-postadresse (kan være en Apple private-relay-adresse)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Valgfri kontoautentisering</td><td>Identitetstoken, e-postadresse</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Valgfri kontoautentisering</td><td>Identitetstoken, e-postadresse og eventuelt profilnavn i tokenet.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Vise annonser</td><td>Annonserings-ID, enhets- og annonsemålinger</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Krasjrapportering</td><td>Stakkspor, enhetsmetadata</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Behandling av kjøp i appen på iOS</td><td>Kjøpstoken, rettighet på kontonivå</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Data</th><th>Hvor det lagres</th><th>Hvor lenge</th></tr></thead>
 <tbody>
-<tr><td>Dine data i appen</td><td>Kun din enhet (kryptert)</td><td>Til du sletter det, avinstallerer appen, eller sletter appdata</td></tr>
-<tr><td>Paringshåndtrykk blob</td><td>Cloudflare-relé (kryptert)</td><td>Opptil 24 timer, deretter automatisk utløpt</td></tr>
-<tr><td>Sanntids E2E-meldinger</td><td>Cloudflare-relé (kryptert)</td><td>Lagres kun til levert til den parede enheten, deretter slettet</td></tr>
-<tr><td>Tilfeldig par-ID</td><td>Begge enheter + relé</td><td>Til du opphever paring eller sletter appdata</td></tr>
+<tr><td>Appdata og eksportfiler</td><td>Enheten og valgt eksportmål</td><td>Til sletting etter systemets og mottakerens regler. Separate kopier kan bli liggende.</td></tr>
+<tr><td>Ventende paring</td><td>Cloudflares paringstjeneste</td><td>Utløper etter omtrent 10 minutter.</td></tr>
+<tr><td>Synkroniserte data og metadata, inkludert identifikatorer og navn</td><td>Paringstjenesten og mottakerens enhet</td><td>Paringsposten utløper etter 365 dager uten aktivitet. Aktivitet fornyer fristen. Kopier hos mottakeren, sikkerhetskopier og leverandørlogger slettes ikke automatisk.</td></tr>
 <tr><td>Annonserings-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys retningslinjer for oppbevaring</td></tr>
 <tr><td>Sentry krasjdata</td><td>Sentry-systemer</td><td>I Motes gjeldende Sentry-plan lagres feilhendelser i 30 dager; lagring av andre data avhenger av innstillingene</td></tr>
 <tr><td>IAP kjøpstoken / kvittering</td><td>Din enhet + Apple / Google</td><td>Til du avinstallerer; Apple / Google beholder transaksjonsposter i henhold til deres egne retningslinjer</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Rett til innsyn (GDPR artikkel 15)</strong> — bekreftelse på om vi behandler dataene dine og en kopi av dem. Det meste av dataene dine er allerede på enheten din; eksporter fra appen eller skriv til oss for resten.</li>
 <li><strong>Rett til retting (GDPR artikkel 16)</strong> — rette unøyaktige data. Rediger data direkte i appen.</li>
-<li><strong>Rett til sletting / "rett til å bli glemt" (GDPR artikkel 17)</strong> — slett lokale data via Innstillinger → "Slett alle data", eller ved å avinstallere appen. Paringsrelédata utløper automatisk. Hvis du har en valgfri konto (logget inn med Apple eller Google), bruk Innstillinger → "Slett konto" for å fjerne leverandørkoblingen, den interne kontoposten, rettighetsposten og den krypterte sikkerhetskopien i skyen fra serverne våre, i tillegg til lokale data — dette er en annen handling enn "Logg ut", som kun tømmer den lokale økten. Hvis slettingsforespørselen ikke kan bekreftes mens du er offline, kontakt <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> for å bekrefte sletting på serversiden.</li>
+<li><strong>Rett til sletting / "rett til å bli glemt" (GDPR artikkel 17)</strong> — Slett lokale data i innstillingene eller ved å avinstallere appen. Det garanterer ikke at kopier på serveren eller hos mottakeren slettes. Se fristene i avsnitt 8. Bruk «Slett konto» på nett for å fjerne en valgfri konto og sikkerhetskopien. Ved manglende bekreftelse, skriv til <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Rett til begrensning av behandling (GDPR artikkel 18)</strong> — be om midlertidig stans; skriv til oss.</li>
 <li><strong>Rett til dataportabilitet (GDPR artikkel 20)</strong> — Innstillinger → "Eksporter data" produserer en JSON / Markdown-pakke.</li>
 <li><strong>Rett til å protestere (GDPR artikkel 21)</strong> — protestere mot behandling basert på berettiget interesse, spesielt annonser basert på profilering. Deaktiver personlig tilpassede annonser i appinnstillinger eller via systemkontroller.</li>

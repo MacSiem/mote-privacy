@@ -132,7 +132,7 @@
 <li>Danych zdrowotnych ani danych kart płatniczych.</li>
 </ul>
 <h3>3.8 Opcjonalne konto i logowanie (Apple / Google)</h3>
-<p>Z Mote można korzystać bez tworzenia konta i bez logowania. Parowanie oraz podstawowy przepływ doceniania pozostają dostępne anonimowo. Logowanie jest dobrowolne i służy do synchronizacji uprawnień Premium oraz odzyskiwania szyfrowanej kopii w chmurze na innym urządzeniu.</p>
+<p>Parowanie i podstawowe funkcje doceniania są dostępne bez konta Mote. Logowanie jest dobrowolne i służy do synchronizacji uprawnień Premium oraz odzyskiwania szyfrowanej kopii w chmurze na innym urządzeniu.</p>
 <p>Gdy wybierzesz logowanie przez Apple albo Google:</p>
 <ul>
 <li>Apple lub Google uwierzytelnia Cię i przekazuje Mote token tożsamości;</li>
@@ -175,7 +175,7 @@
 <li><strong>Obowiązek prawny</strong> (art. 6 ust. 1 lit. c RODO) — wyłącznie gdy musimy odpowiedzieć na wiążące żądanie organu.</li>
 </ul>
 <h2>6. Odbiorcy danych</h2>
-<p><strong>Nie sprzedajemy</strong> danych osobowych. Kategorie odbiorców są ograniczone do dostawców niezbędnych do działania aplikacji:</p>
+<p><strong>Nie sprzedajemy</strong> danych osobowych.</p>
 <table>
 <thead><tr><th>Odbiorca</th><th>Cel</th><th>Kategoria danych</th><th>Polityka prywatności</th></tr></thead>
 <tbody>
@@ -203,7 +203,7 @@
 <thead><tr><th>Dane</th><th>Gdzie są przechowywane</th><th>Jak długo</th></tr></thead>
 <tbody>
 <tr><td>Dane aplikacji i eksport</td><td>Urządzenie; eksport także w wybranym miejscu lub aplikacji odbierającej</td><td>Do usunięcia zgodnie z działaniem systemu i odbiorcy; osobno utworzone kopie mogą pozostać</td></tr>
-<tr><td>Pair handshake blob</td><td>Przekaźnik Cloudflare (zaszyfrowany)</td><td>Rekord oczekującego parowania wygasa po około 10 minutach</td></tr>
+<tr><td>Oczekujące parowanie</td><td>Usługa parowania Cloudflare</td><td>Rekord oczekującego parowania wygasa po około 10 minutach</td></tr>
 <tr><td>Synchronizowane dane i metadane</td><td>Usługa parowania i urządzenie odbiorcy</td><td>Rekord pary wygasa po 365 dniach bez aktywności; nie oznacza to automatycznego usunięcia kopii u odbiorcy, kopii zapasowych ani logów dostawców</td></tr>
 <tr><td>ID pary, identyfikatory uczestników i nazwy wyświetlane</td><td>Oba urządzenia + przekaźnik</td><td>Rekord aktywnej pary wygasa po 365 dniach bez aktywności; aktywność odnawia termin. Samo usunięcie danych lokalnych nie gwarantuje usunięcia kopii na serwerze ani u partnera.</td></tr>
 <tr><td>Identyfikator reklamowy</td><td>Systemy Unity Ads</td><td>Zgodnie z polityką retencji Unity</td></tr>
@@ -237,7 +237,6 @@
 <li><strong>Pamięć lokalna</strong> — baza MMKV używa losowego klucza przechowywanego w systemowym bezpiecznym magazynie. Eksport i inne pliki mają odrębny sposób przechowywania.</li>
 <li><strong>Ochrona przesyłanych treści</strong> — część treści jest szyfrowana kluczami urządzeń. Szyfrowanie to nie obejmuje wszystkich danych i nie jest gwarantowane dla tekstu docenień, gdy odpowiedni klucz lub operacja szyfrowania są niedostępne. Dane dostępne usłudze opisano w sekcji 3.2.</li>
 <li><strong>Bezpieczeństwo transportu</strong> — wszystkie połączenia sieciowe używają HTTPS / TLS 1.2+.</li>
-<li><strong>Minimalizacja</strong> — zbieramy wyłącznie dane niezbędne do wymienionych celów.</li>
 <li><strong>Kopie zapasowe</strong> — opcjonalna kopia w chmurze jest szyfrowana na urządzeniu kluczem wyprowadzonym z frazy odzyskiwania. Może zawierać treści i materiał kluczy; usługa otrzymuje szyfrogram. Kopie systemowe oraz kopie utworzone przez eksport podlegają zasadom odpowiedniego systemu lub odbiorcy.</li>
 </ul>
 <p>Żaden system nie jest w 100% bezpieczny; pamiętaj, aby aktualizować urządzenie i używać silnych blokad ekranu.</p>

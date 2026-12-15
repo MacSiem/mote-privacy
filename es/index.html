@@ -83,7 +83,7 @@
 <h3>3.2 Retransmisor de emparejamiento (Cloudflare)</h3>
 <p>Para emparejar dispositivos, Mote utiliza un código de seis caracteres o un código QR y un servicio de Cloudflare Worker y Durable Object. El servicio procesa la invitación, el nombre mostrado, identificadores aleatorios y otros metadatos para establecer y mantener la conexión.</p>
 <p>La sincronización puede enviar por HTTPS nombres, identificadores, estados de ánimo, horarios, tipos, reacciones y otros metadatos legibles por el servicio. El texto de aprecio o respuesta se cifra antes del envío cuando existe la clave adecuada; si falta la clave o falla el cifrado, el código puede enviarlo sin ese cifrado adicional. Los proveedores de infraestructura pueden procesar información de conexión; la conservación de sus registros depende de su configuración y políticas.</p>
-<p>El nombre mostrado puede ser un seudónimo. Los identificadores son aleatorios, pero los metadatos asociados pueden referirse a una persona.</p>
+<p>La otra persona puede ver el nombre mostrado, que puede ser un seudónimo. Los identificadores son aleatorios, pero los metadatos asociados pueden referirse a una persona.</p>
 <h3>3.3 Datos de diagnóstico (Sentry)</h3>
 <p>Mote integra Sentry (sentry.io) para informes de fallos y errores. Sentry recopila:</p>
 <ul>
@@ -126,7 +126,7 @@
 <li>Datos de tarjetas de pago. Los estados de ánimo pueden revelar información sensible.</li>
 </ul>
 <h3>3.8 Cuenta e inicio de sesión opcionales (Apple / Google)</h3>
-<p>Mote se puede usar sin crear una cuenta ni iniciar sesión. El emparejamiento y el flujo básico de aprecio permanecen disponibles de forma anónima. Iniciar sesión es opcional y se utiliza para la sincronización de la autorización Premium y la recuperación de la copia de seguridad cifrada en la nube entre dispositivos.</p>
+<p>El emparejamiento y las funciones básicas de aprecio están disponibles sin una cuenta de Mote. Iniciar sesión es opcional y se utiliza para la sincronización de la autorización Premium y la recuperación de la copia de seguridad cifrada en la nube entre dispositivos.</p>
 <p>Cuando elige Iniciar sesión con Apple o Iniciar sesión con Google:</p>
 <ul>
 <li>Apple o Google lo autentican y envían a Mote un token de identidad;</li>
@@ -168,7 +168,7 @@
 <li><strong>Obligación legal</strong> (Art. 6(1)(c) RGPD) — solo cuando debemos responder a una solicitud legal de las autoridades.</li>
 </ul>
 <h2>6. Destinatarios (con quién compartimos datos)</h2>
-<p>NO <strong>vendemos</strong> datos personales. Las categorías de destinatarios se limitan a los proveedores estrictamente necesarios para ejecutar la aplicación:</p>
+<p><strong>No vendemos</strong> datos personales.</p>
 <table>
 <thead><tr><th>Destinatario</th><th>Propósito</th><th>Categoría de datos</th><th>Política de privacidad</th></tr></thead>
 <tbody>
@@ -230,7 +230,6 @@
 <li><strong>Almacenamiento local</strong> — la base MMKV usa una clave aleatoria conservada mediante el almacén seguro del sistema. Las exportaciones y otros archivos se guardan por separado.</li>
 <li><strong>Protección del contenido transmitido</strong> — algunos contenidos se cifran con claves de los dispositivos. El cifrado no cubre todos los datos y no está garantizado para el texto de aprecio cuando falta la clave o falla la operación. Consulte la sección 3.2.</li>
 <li><strong>Seguridad de transporte</strong> — todas las llamadas de red utilizan HTTPS / TLS 1.2+.</li>
-<li><strong>Minimización</strong> — recopilamos solo lo necesario para los fines enumerados.</li>
 <li><strong>Copias de seguridad</strong> — la copia opcional en la nube se cifra en el dispositivo con una clave derivada de la frase de recuperación. Puede contener contenido y material de claves; el servicio recibe texto cifrado. Las copias del sistema y exportadas dependen de las políticas del sistema o destinatario.</li>
 </ul>
 <p>Ningún sistema es 100% seguro; por favor, mantenga su dispositivo actualizado y utilice bloqueos de dispositivo fuertes.</p>

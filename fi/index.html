@@ -72,23 +72,18 @@
 <h1>Tietosuojakäytäntö — Mote</h1>
 <p>Viimeksi päivitetty: 2026-12-02 · Voimaantulopäivä: 2026-05-06</p>
 <h2>1. Keitä olemme</h2>
-<p><strong>Mote</strong> on pariskunnille suunnattu mobiilisovellus, joka auttaa jakamaan arjen arvostuksen hetkiä kumppaneiden kesken. Tietosuoja on tuotteen perusta: tiedot ovat <strong>päästä päähän -salattuja</strong>, sovellus toimii <strong>ensi sijaisesti offline-tilassa</strong>, ja suurin osa sisällöstä ei koskaan poistu laitteeltasi muodossa, jonka joku muu kuin sinä ja kumppanisi voisivat lukea.</p>
+<p><strong>Mote</strong> on sovellus, jolla parit voivat osoittaa arvostusta toisilleen. Osa toiminnoista toimii paikallisesti. Pariliitos, tiedonsiirto ja valinnainen varmuuskopiointi käyttävät verkkopalveluja.</p>
 <p><strong>Rekisterinpitäjä:</strong> Maciej Siemiński — Mote-sovelluksen kehittäjä. <strong>Yhteyshenkilö:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Google Playn kautta jaettavan sovellusversion osalta tietojen rekisterinpitäjä on LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Tämä tietosuojakäytäntö selittää, mitä henkilötietoja Mote käsittelee, miten, miksi ja mitä oikeuksia sinulla on.</p>
 <h2>2. Yksinkertainen yhteenveto</h2>
-<p>Emme tallenna merkintöjesi sisältöä palvelimillemme. Viestisi, valokuvasi, mielialakirjauksesi ja tagisi salataan laitteellasi, ja kun ne synkronoidaan kumppanisi kanssa, ne ovat päästä päähän -salattuja siirron aikana. Motea voi käyttää täysin ilman tilin luomista; kirjautuminen Applella tai Googlella on valinnaista, ja se mahdollistaa Premium-oikeuden synkronoinnin sekä salatun pilvivarmuuskopion palauttamisen eri laitteilla — emme koskaan saa pilvivarmuuskopiosi sisältöä salaamattomana. Käytämme Unity Ads -palvelua ei-invasiivisiin bannerimainoksiin apunäytöillä sekä Apple/Google-laskutusta sovelluksen sisäisten ostosten käsittelyyn. Sentryä käytetään vain, kun se on erikseen otettu käyttöön tietyssä koontiversiossa kaatumisten raportointiin. Sinulla on kaikki GDPR-oikeudet, mukaan lukien pääsy, poisto ja siirrettävyys – useimmat niistä ovat käytettävissä suoraan sovelluksessa.</p>
+<p>Mote tallentaa tietoja laitteelle ja välittää osan niistä pariliitospalvelulle ja toiselle henkilölle. Lisäsalaus ei kata kaikkia metatietoja eikä kaikkia tekstejä. Kirjautuminen ja pilvivarmuuskopiointi ovat valinnaisia. Käytämme Unity Adsia, Applen tai Googlen maksupalvelua ja Sentryä, kun se on käytössä. Oikeutesi on kuvattu kohdassa 9.</p>
 <h2>3. Käsittelemämme tiedot</h2>
-<h3>3.1 Vain paikallisesti tallennetut tiedot</h3>
-<p>Lisäämäsi merkinnät, viestit, tagit, mielialakirjaukset, valokuvat tallennetaan <strong>paikallisesti laitteellesi</strong> salatussa muodossa (MMKV laitekohtaisella avaimella, joka on tallennettu Apple Keychainiin / Android Keystoreen). Kun sisältö synkronoidaan pariksi liitetyn kumppanisi laitteen kanssa, se on <strong>päästä päähän -salattu</strong> käyttäen kummassakin laitteessa generoituja <code>tweetnacl</code>-avaimia — Mote-sovelluksen kehittäjä ei voi lukea merkintöjäsi.</p>
+<h3>3.1 Laitteellasi olevat tiedot</h3>
+<p>Osa tiedoista tallennetaan salattuun MMKV-tietokantaan. Satunnainen avain säilytetään järjestelmän suojatussa tallennustilassa. Vienti luo luettavan tiedoston. Järjestelmä ja vastaanottava sovellus voivat säilyttää kopion.</p>
 <h3>3.2 Pariliitosrele (Cloudflare)</h3>
-<p>Kahden laitteen yhdistämiseksi Mote käyttää 6-merkkistä kutsukoodia tai QR-koodia. Pariliitosrele toimii Cloudflare Worker + Durable Object (SQLite-pohjainen) -alustalla, jota ylläpitää Cloudflare. Rele:</p>
-<ul>
-<li>säilyttää lyhytkestoisen, salatun kättelyviestin enintään 24 tuntia,</li>
-<li>hoitaa reaaliaikaisen päästä päähän -salattujen viestien toimituksen pariksi liitettyjen laitteiden välillä (rele ei koskaan näe selkokielistä tekstiä),</li>
-<li>ei tallenna käyttäjän tunnistetietoja, sähköpostiosoitetta, puhelinnumeroa eikä analytiikkaa.</li>
-</ul>
-<p>Kun kaksi laitetta on yhdistetty, ne linkitetään satunnaisella, läpinäkymättömällä tunnisteella, joka ei tunnista henkilöä.</p>
+<p>Mote yhdistää laitteet kuusimerkkisellä kutsukoodilla tai QR-koodilla. Cloudflare Worker ja Durable Object käsittelevät kutsun, näyttönimen, satunnaisia tunnisteita ja muita metatietoja. Näyttönimi voi olla nimimerkki. Tunnisteisiin liitetyt metatiedot voivat koskea henkilöä. Toinen henkilö voi nähdä näyttönimen.</p>
+<p>Synkronointi käyttää HTTPS-yhteyttä. Palvelu voi lukea näyttönimiä, tunnisteita, mielialoja, aikoja, tyyppejä, reaktioita ja muita metatietoja. Mote salaa arvostusviestien ja vastausten tekstin ennen lähetystä, jos sopiva avain on käytettävissä. Muuten tai salauksen epäonnistuessa teksti voidaan lähettää ilman tätä lisäsuojausta. Infrastruktuuripalvelut voivat käsitellä yhteystietoja, jotka kuvaavat verkkoyhteyttä. Lokit ja säilytysajat riippuvat palveluntarjoajien asetuksista ja käytännöistä.</p>
 <h3>3.3 Diagnostiset tiedot (Sentry)</h3>
 <p>Mote integroi Sentryn (sentry.io) kaatumis- ja virheraportointia varten. Sentry kerää:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Jokainen lupa pyydetään kontekstikohtaisesti. Voit kieltää minkä tahansa luvan ja silti käyttää ydintoimintoja (soveltuvin osin).</p>
 <h3>3.7 Mitä emme kerää</h3>
 <ul>
-<li>Nimeäsi, puhelinnumeroasi tai osoitettasi — tiliä ei vaadita ydintoimintojen käyttöön. Jos päätät kirjautua Applella tai Googlella, palveluntarjoaja saattaa jakaa kanssamme sähköpostiosoitteen; katso kohta 3.8.</li>
+<li>Puhelinnumero ja postiosoite peruskäyttöä varten. Pariliitos käyttää näyttönimeä. Valinnainen kirjautuminen on kuvattu kohdassa 3.8.</li>
 <li>Yhteystietoluetteloa, kalenteria, tekstiviestejä, puhelulokeja.</li>
 <li>Tarkkaa sijaintia.</li>
 <li>Selaushistoriaa sovelluksen ulkopuolelta.</li>
 <li>Biometrisiä tietoja (Face ID / Touch ID käytetään vain järjestelmätason lukituksena, eivätkä ne koskaan poistu laitteeltasi).</li>
-<li>Terveystietoja tai maksukorttitietoja.</li>
+<li>Maksukorttitiedot. Mielialatiedot voivat paljastaa arkaluonteisia tietoja.</li>
 </ul>
 <h3>3.8 Valinnainen tili ja kirjautuminen (Apple / Google)</h3>
-<p>Motea voi käyttää luomatta tiliä tai kirjautumatta sisään. Pariliitos ja ydinarvostustoiminto ovat edelleen käytettävissä anonyymisti. Kirjautuminen on valinnaista, ja sitä käytetään Premium-oikeuden synkronointiin sekä salatun pilvivarmuuskopion palauttamiseen eri laitteilla.</p>
+<p>Motea voi käyttää ilman tiliä, myös pariliitokseen ja perustoimintoihin. Valinnaisella kirjautumisella voi synkronoida Premium-oikeuden ja palauttaa salatun pilvivarmuuskopion muille laitteille.</p>
 <p>Kun valitset kirjautumisen Applella tai Googlella:</p>
 <ul>
 <li>Apple tai Google tunnistaa sinut ja lähettää Motelle identiteettitunnisteen;</li>
 <li>Mote-palvelu vahvistaa tunnisteen ja luo sisäisen käyttäjätunnuksen;</li>
-<li>palveluntarjoaja voi toimittaa sähköpostiosoitteesi. Applen tapauksessa tämä voi olla Applen yksityisen välityksen (private relay) osoite, jos valitsit "Piilota sähköpostini" -toiminnon;</li>
+<li>Palveluntarjoaja voi välittää sähköpostiosoitteen. Googlen tunniste voi sisältää profiilitietoja, esimerkiksi nimen. Apple voi antaa Private Relay -osoitteen.</li>
 <li>Mote palauttaa allekirjoitetun istunto-JWT:n. Sovellus tallentaa tunnisteen käyttöjärjestelmän suojattuun tallennustilaan ja käyttää sitä vain todennettuihin Mote-pyyntöihin.</li>
 </ul>
 <p>Istunto-JWT on voimassa 30 päivää, ja se voidaan uusia sen viimeisten seitsemän päivän aikana. Uloskirjautuminen poistaa laitteelle tallennetun istunnon. Uloskirjautuminen ei poista palvelinpuolen tilitietuetta tai salattua pilvivarmuuskopiota.</p>
 <p>Mote ei saa Applen tai Googlen salasanaasi.</p>
 <h3>3.9 Salattu pilvivarmuuskopio (Premium)</h3>
 <p>Pilvivarmuuskopio on valinnainen, ja se edellyttää kelpoista Premium-oikeutta, kirjautumista, pariliitosta sekä vahvistettua palautuslausetta. Ennen lähetystä sovellus salaa varmuuskopion laitteella palautuslauseesta johdetulla avaimella. Palvelu vastaanottaa vain salatekstiä, joka on liitetty sisäiseen Mote-käyttäjätunnukseen; se ei saa palautuslausetta tai selkokielistä varmuuskopiota.</p>
-<p>Salattu pilvivarmuuskopio voi sisältää parin palauttamiseen tarvittavan pariliitoksen palautusmateriaalin, Motessa käytetyn näyttönimen sekä salatun avainmateriaalin. Se ei sisällä Applen tai Googlen salasanaasi. Uusi lähetys korvaa kyseisen Mote-tilin nykyisen varmuuskopion.</p>
+<p>Salattu pilvivarmuuskopio voi sisältää pariliitoksen palautustietoja, näyttönimen, avainmateriaalia ja sovelluksen sisältöä. Se ei sisällä Applen tai Googlen salasanaa. Uusi lähetys korvaa Mote-tilin nykyisen varmuuskopion.</p>
 <p>Säilytä palautuslause turvassa. Salattua pilvivarmuuskopiota ei voi palauttaa ilman sitä.</p>
 <h3>3.10 Uloskirjautuminen vs. tilin poistaminen</h3>
 <p>Paikallinen istunto-JWT vanhenee 30 päivän kuluttua, ellei sitä uusita, ja se poistetaan laitteelta, kun kirjaudut ulos. Palveluntarjoajan linkitys, sisäinen käyttäjätietue, oikeustietue ja nykyinen salattu pilvivarmuuskopio säilyvät, kunnes käytät <strong>Poista tili</strong> -toimintoa tai pyydät tukea poistamaan ne.</p>
@@ -151,13 +146,14 @@
 <p><strong>Tilin poistaminen</strong>, kun käytät sitä verkossa, lähettää todennetun poistopyynnön Mote-palvelulle ja tyhjentää sen jälkeen paikallisen tilin, salausmateriaalin ja sovelluksen tiedot. Jos laite oli offline-tilassa tai pyyntöä ei voitu vahvistaa, ota yhteyttä osoitteeseen <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> vahvistaaksesi poiston palvelinpuolella.</p>
 <p>Sovelluksen asennuksen poistaminen poistaa sovelluskohtaiset paikalliset tiedot käyttöjärjestelmän toimintatavan mukaisesti, mutta ei sellaisenaan takaa kirjautuneen palvelintilin tai salatun varmuuskopion poistamista.</p>
 <h3 id="remote-notifications">3.11 Ilmoitukset ja päivitykset</h3>
+<p>Push-ilmoitus voi sisältää näyttönimen ja näkyä vastaanottajan laitteella.</p>
 <p>Muistutukset ajastetaan laitteessa. Pariksi liitetyn henkilön ilmoituksia varten Mote lähettää pariliitospalvelulle Expo-tunnisteen, parin ja käyttäjän tunnisteet sekä kielen. Ilmoitukset välittävät Expo ja Apple (APNs) tai Google (FCM). Jos versiossa on päivitysilmoitusten asetus, voit ottaa ne erikseen käyttöön tai poistaa ne käytöstä asetuksissa.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Kun versiopalvelu on määritetty, Mote voi lähettää sille pysyvän satunnaisen asennustunnisteen, alustan, sovellusversion, koontinumeron ja julkaisukanavan ilmoitusluvasta riippumatta. Versiotilastotietuetta säilytetään 120 päivää viimeisestä hyväksytystä ilmoituksesta; jokainen hyväksytty ilmoitus uusii määräajan.</p>
 <h2>4. Miksi käsittelemme näitä tietoja (tarkoitukset)</h2>
 <ul>
 <li><strong>Sovelluksen suorittaminen laitteellasi</strong> — paikallinen tallennus ja (tarvittaessa) salaus mahdollistavat tietojesi säilymisen istuntojen välillä.</li>
-<li><strong>Synkronointi kumppanisi kanssa</strong> — pariliitosrele mahdollistaa salatun sisältösi reaaliaikaisen päästä päähän -toimituksen.</li>
+<li><strong>Synkronointi kumppanisi kanssa</strong> — Pariliitospalvelu välittää valitun toiminnon tiedot ja metatiedot. Salauksen rajat kuvataan kohdissa 3.2 ja 12.</li>
 <li><strong>Vakauden parantaminen</strong> — Sentryn diagnostiikka auttaa korjaamaan kaatumisia, jotka vaikuttavat käyttöösi.</li>
 <li><strong>Ilmaisen tason ylläpitäminen</strong> — Unity Ads näyttää ei-invasiivisia mainoksia rahoittaakseen käyttäjiä, jotka eivät osta premium-versiota.</li>
 <li><strong>Ostosten käsittely</strong> — Apple / Google -laskutus täyttää ostamasi premium-oikeudet.</li>
@@ -173,13 +169,15 @@
 <li><strong>Lakisääteinen velvoite</strong> (GDPR-asetuksen 6 artiklan 1 kohdan c alakohta) — vain silloin, kun meidän on vastattava viranomaisten lailliseen pyyntöön.</li>
 </ul>
 <h2>6. Vastaanottajat (kenen kanssa jaamme tietoja)</h2>
-<p>Emme <strong>myy</strong> henkilötietoja. Vastaanottajaryhmät rajoittuvat palveluntarjoajiin, jotka ovat ehdottoman välttämättömiä sovelluksen toiminnan kannalta:</p>
+<p>Emme <strong>myy</strong> henkilötietoja.</p>
 <table>
 <thead><tr><th>Vastaanottaja</th><th>Tarkoitus</th><th>Tietoluokka</th><th>Tietosuojakäytäntö</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Pariliitosrele; valinnainen tili-/istuntopalvelu; oikeuden synkronointi; salatun pilvivarmuuskopion tallennus</td><td>Satunnainen paritunnus, salattu tiiviste, istuntotunniste, salattu varmuuskopion salateksti (vain jos kirjaudut sisään ja käytät pilvivarmuuskopiota)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Pariliitosrele; valinnainen tili-/istuntopalvelu; oikeuden synkronointi; salatun pilvivarmuuskopion tallennus</td><td>Näyttönimi, mielialat, tunnisteet, metatiedot ja siirrettävä sisältö (osittain salattu) sekä tarvittaessa istuntotunniste ja salattu varmuuskopio</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Push-ilmoitusten lähettäminen</td><td>Push-tunniste ja ilmoituksen sisältö, jossa voi olla näyttönimi</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Push-ilmoitusten lähettäminen</td><td>Toimitustunnisteet ja ilmoituksen sisältö, jossa voi olla näyttönimi</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Valinnainen tilin todennus</td><td>Identiteettitunniste, sähköpostiosoite (voi olla Applen private relay -osoite)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Valinnainen tilin todennus</td><td>Identiteettitunniste, sähköpostiosoite</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Valinnainen tilin todennus</td><td>Tunnistetunnus, sähköpostiosoite ja mahdollinen tunnuksen sisältämä profiilinimi.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Mainosten näyttäminen</td><td>Mainostunnus, laite- ja mainostilastot</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Kaatumisraportointi</td><td>Pinomuistikuvat, laitteen metatiedot</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Sovelluksen sisäisten ostosten käsittely iOS:ssä</td><td>Ostotunnus, tilin tason oikeutus</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Tieto</th><th>Missä se sijaitsee</th><th>Kuinka kauan</th></tr></thead>
 <tbody>
-<tr><td>Sovelluksen sisäiset tietosi</td><td>Vain laitteellasi (salattu)</td><td>Kunnes poistat sen, poistat sovelluksen asennuksen tai pyyhit sovelluksen tiedot</td></tr>
-<tr><td>Pariliitoksen kättelytiiviste</td><td>Cloudflare-rele (salattu)</td><td>Enintään 24 tuntia, sitten vanhenee automaattisesti</td></tr>
-<tr><td>Reaaliaikaiset E2E-viestit</td><td>Cloudflare-rele (salattu)</td><td>Tallennetaan vain, kunnes ne toimitetaan pariksi liitetylle laitteelle, sitten poistetaan</td></tr>
-<tr><td>Satunnainen paritunnus</td><td>Molemmat laitteet + rele</td><td>Kunnes purat pariliitoksen tai poistat sovelluksen tiedot</td></tr>
+<tr><td>Sovellustiedot ja viennit</td><td>Laite ja valittu vientikohde</td><td>Poistamiseen saakka järjestelmän ja vastaanottajan sääntöjen mukaan. Erillisiä kopioita voi jäädä.</td></tr>
+<tr><td>Odottava pariliitos</td><td>Cloudflaren pariliitospalvelu</td><td>Vanhenee noin 10 minuutissa.</td></tr>
+<tr><td>Synkronoidut tiedot ja metatiedot, kuten tunnisteet ja nimet</td><td>Pariliitospalvelu ja vastaanottajan laite</td><td>Pariliitostietue vanhenee 365 päivän käyttämättömyyden jälkeen. Käyttö aloittaa ajan uudelleen. Vastaanottajan kopiot, varmuuskopiot ja palveluntarjoajien lokit eivät poistu automaattisesti.</td></tr>
 <tr><td>Mainostunnus</td><td>Unity Ads -järjestelmät</td><td>Unityn säilytyskäytännön mukaisesti</td></tr>
 <tr><td>Sentryn kaatumistiedot</td><td>Sentryn järjestelmät</td><td>Moten nykyisessä Sentry-paketissa virhetapahtumia säilytetään 30 päivää; muiden tietojen säilytys riippuu asetuksista</td></tr>
 <tr><td>IAP-ostotunnus / kuitti</td><td>Laitteesi + Apple / Google</td><td>Kunnes poistat asennuksen; Apple / Google säilyttävät tapahtumarekisterit omien käytäntöjensä mukaisesti</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Oikeus päästä tietoihin (GDPR-asetuksen 15 artikla)</strong> — vahvistus siitä, käsittelemmekö tietojasi ja kopio niistä. Suurin osa tiedoistasi on jo laitteellasi; vie tiedot sovelluksesta tai kirjoita meille muista tiedoista.</li>
 <li><strong>Oikeus tietojen oikaisemiseen (GDPR-asetuksen 16 artikla)</strong> — epätarkkojen tietojen korjaaminen. Muokkaa tietoja suoraan sovelluksessa.</li>
-<li><strong>Oikeus tietojen poistamiseen / "oikeus tulla unohdetuksi" (GDPR-asetuksen 17 artikla)</strong> — poista paikalliset tiedot Asetukset → "Pyyhi kaikki tiedot" kautta tai poistamalla sovelluksen asennus. Pariliitosreleen tiedot vanhenevat automaattisesti. Jos sinulla on valinnainen tili (kirjautunut Applella tai Googlella), käytä Asetukset → "Poista tili" -toimintoa poistaaksesi palveluntarjoajan linkityksen, sisäisen tilitietueen, oikeustietueen ja salatun pilvivarmuuskopion palvelimiltamme sekä paikalliset tiedot — tämä eroaa "Uloskirjautumisesta", joka tyhjentää vain paikallisen istunnon. Jos poistopyyntöä ei voida vahvistaa offline-tilassa, ota yhteyttä osoitteeseen <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> vahvistaaksesi poiston palvelinpuolella.</li>
+<li><strong>Oikeus tietojen poistamiseen / "oikeus tulla unohdetuksi" (GDPR-asetuksen 17 artikla)</strong> — Poista paikalliset tiedot asetuksista tai poistamalla sovellus. Tämä ei takaa palvelin- tai vastaanottajakopioiden poistumista. Katso säilytysajat kohdasta 8. Voit poistaa valinnaisen tilin ja pilvivarmuuskopion verkkoyhteydellä kohdasta ”Poista tili”. Jos poistoa ei vahvisteta, kirjoita osoitteeseen <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Oikeus käsittelyn rajoittamiseen (GDPR-asetuksen 18 artikla)</strong> — pyydä väliaikaista keskeytystä; kirjoita meille.</li>
 <li><strong>Oikeus siirtää tiedot järjestelmästä toiseen (GDPR-asetuksen 20 artikla)</strong> — Asetukset → "Vie tiedot" tuottaa JSON- / Markdown-paketin.</li>
 <li><strong>Vastustamisoikeus (GDPR-asetuksen 21 artikla)</strong> — vastusta käsittelyä, joka perustuu oikeutettuun etuun, erityisesti profilointityyppisiin mainoksiin. Poista personoidut mainokset käytöstä sovelluksen asetuksista tai järjestelmän hallintalaitteilla.</li>
@@ -230,11 +227,10 @@
 <p>"Suunniteltu perheille" / "Ikä 5+" Apple / Google -merkintöjä <strong>ei</strong> ole asetettu Mote-sovellukseen — sovellus on luokiteltu yli 13-vuotiaille yleisöille.</p>
 <h2>12. Turvallisuus</h2>
 <ul>
-<li><strong>Paikallinen salaus levossa</strong> — merkinnät tallennetaan MMKV:hen laitekohtaisella avaimella, joka pidetään Apple Keychainissa (iOS) / Android Keystoressa (Android). Avain ei koskaan poistu laitteeltasi.</li>
-<li><strong>Päästä päähän -salaus siirron aikana</strong> — parien väliset viestit käyttävät <code>tweetnacl</code>-salausta (X25519 + XSalsa20-Poly1305). Jokainen laite luo oman avainparinsa; yksityiset avaimet eivät koskaan poistu laitteelta.</li>
+<li>Osa tiedoista tallennetaan salattuun MMKV-tietokantaan. Satunnainen avain säilytetään järjestelmän suojatussa tallennustilassa. Vienti luo luettavan tiedoston. Järjestelmä ja vastaanottava sovellus voivat säilyttää kopion.</li>
+<li>HTTPS suojaa yhteyden. Laitteiden avaimiin perustuva lisäsalaus kattaa vain osan tiedoista. Arvostusviestien tai vastausten teksti voidaan lähettää ilman lisäsalausta, jos avain puuttuu tai salaus epäonnistuu. Katso kohta 3.2.</li>
 <li><strong>Siirtoturvallisuus</strong> — kaikki verkkokutsut käyttävät HTTPS / TLS 1.2+ -protokollia.</li>
-<li><strong>Minimointi</strong> — keräämme vain sen, mikä on lueteltuihin tarkoituksiin välttämätöntä.</li>
-<li><strong>Varmuuskopiot</strong> — merkintöjäsi ei oletuksena varmuuskopioida Mote-infrastruktuuriin. Jos kirjaudut sisään ja sinulla on kelpoinen Premium-oikeus, voit halutessasi ottaa käyttöön salatun pilvivarmuuskopion (katso kohta 3.9); sovellus salaa varmuuskopion laitteellasi ennen lähetystä, eikä Mote voi lukea sen sisältöä. Valinnaiset järjestelmätason varmuuskopiot (iCloud Backup iOS:ssä, Auto Backup Androidissa) pysyvät joka tapauksessa täysin hallinnassasi.</li>
+<li><strong>Varmuuskopiot</strong> — Salattu pilvivarmuuskopio voi sisältää pariliitoksen palautustietoja, näyttönimen, avainmateriaalia ja sovelluksen sisältöä. Se ei sisällä Applen tai Googlen salasanaa. Uusi lähetys korvaa Mote-tilin nykyisen varmuuskopion.</li>
 </ul>
 <p>Mikään järjestelmä ei ole 100 % turvallinen; pidä laitteesi päivitettynä ja käytä vahvoja laitelukkoja.</p>
 <h2>13. Sovellusten seurantatoimintojen läpinäkyvyys (iOS) ja mainostunnus</h2>

@@ -72,23 +72,18 @@
 <h1>Politica de confidențialitate — Mote</h1>
 <p>Ultima actualizare: 2026-12-02 · Data intrării în vigoare: 2026-05-06</p>
 <h2>1. Cine suntem</h2>
-<p><strong>Mote</strong> este o aplicație mobilă pentru cupluri care ajută la împărtășirea momentelor cotidiene de apreciere între parteneri. Confidențialitatea este fundamentul produsului: datele sunt <strong>end-to-end encrypted</strong>, aplicația este <strong>offline-first</strong>, iar majoritatea conținutului nu părăsește niciodată dispozitivul dvs. într-o formă lizibilă de oricine altcineva în afară de dvs. și partenerul dvs.</p>
+<p><strong>Mote</strong> este o aplicație prin care cuplurile își pot exprima aprecierea. Unele funcții sunt locale. Asocierea, transferul și copia de rezervă opțională folosesc servicii online.</p>
 <p><strong>Operator de date:</strong> Maciej Siemiński — dezvoltatorul Mote. <strong>Contact:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Pentru versiunea aplicației distribuită prin Google Play, operatorul de date este LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Această Politică de confidențialitate explică ce date cu caracter personal procesează Mote, cum, de ce și ce drepturi aveți.</p>
 <h2>2. Rezumat în limbaj simplu</h2>
-<p>Nu stocăm conținutul intrărilor dvs. pe serverele noastre. Mesajele, fotografiile, verificările de dispoziție și etichetele dvs. sunt criptate pe dispozitivul dvs. și, atunci când sunt sincronizate cu partenerul dvs., sunt end-to-end encrypted în tranzit. Mote poate fi utilizat integral fără a crea un cont; autentificarea cu Apple sau Google este opțională și permite sincronizarea dreptului Premium și recuperarea copiei de rezervă criptate din cloud pe toate dispozitivele dvs. — nu primim niciodată conținutul copiei dvs. de rezervă din cloud în formă necriptată. Utilizăm Unity Ads pentru reclame banner neinvazive pe ecranele auxiliare și sistemul de facturare Apple/Google pentru a procesa achizițiile în aplicație. Sentry este utilizat numai atunci când este activat explicit într-o versiune pentru a raporta erorile. Aveți drepturi complete conform RGPD, inclusiv acces, ștergere și portabilitate — majoritatea exercitabile direct în aplicație.</p>
+<p>Mote stochează date pe dispozitiv și trimite o parte serviciului de asociere și celeilalte persoane. Criptarea suplimentară nu acoperă toate metadatele și toate textele. Autentificarea și backupul în cloud sunt opționale. Folosim Unity Ads, plățile Apple sau Google și Sentry când este activat. Drepturile tale sunt descrise în secțiunea 9.</p>
 <h2>3. Datele pe care le procesăm</h2>
-<h3>3.1 Date stocate doar local</h3>
-<p>Intrările, mesajele, etichetele, verificările de dispoziție, fotografiile pe care le adăugați sunt stocate <strong>local pe dispozitivul dvs.</strong> sub formă criptată (MMKV cu o cheie derivată de pe dispozitiv, păstrată în Apple Keychain / Android Keystore). Când sunt sincronizate cu dispozitivul partenerului dvs. asociat, conținutul este <strong>end-to-end encrypted</strong> utilizând chei <code>tweetnacl</code> generate pe fiecare dispozitiv — dezvoltatorul Mote nu vă poate citi intrările.</p>
+<h3>3.1 Date pe dispozitiv</h3>
+<p>O parte din date sunt păstrate într-o bază de date MMKV criptată. Cheia aleatorie se află în spațiul securizat al sistemului. Exportul creează un fișier care poate fi citit. Sistemul și aplicația destinatară pot păstra o copie.</p>
 <h3>3.2 Releu de asociere (Cloudflare)</h3>
-<p>Pentru a asocia două dispozitive, Mote utilizează un cod de invitație de 6 caractere sau un cod QR. Releul de asociere rulează pe un Cloudflare Worker + Durable Object (cu bază de date SQLite) găzduit de Cloudflare. Releul:</p>
-<ul>
-<li>reține un mesaj de handshake efemer, criptat, pentru cel mult 24 de ore,</li>
-<li>gestionează livrarea în timp real a mesajelor E2E encrypted între dispozitivele asociate (releul nu vede niciodată textul clar),</li>
-<li>nu stochează identitatea utilizatorului, niciun email, niciun număr de telefon, nicio analiză.</li>
-</ul>
-<p>Când două dispozitive sunt asociate, ele sunt conectate printr-un identificator opac aleatoriu care nu identifică o persoană.</p>
+<p>Mote asociază dispozitive printr-un cod de invitație de șase caractere sau un cod QR. Serviciul Cloudflare Worker și Durable Object prelucrează invitația, numele afișat, identificatorii aleatorii și alte metadate. Numele poate fi un pseudonim. Metadatele asociate pot privi o persoană. Cealaltă persoană poate vedea numele afișat.</p>
+<p>Sincronizarea are loc prin HTTPS. Serviciul poate citi numele afișate, identificatorii, stările de spirit, momentele, tipurile, reacțiile și alte metadate. Mote criptează textul mesajelor de apreciere și al răspunsurilor înainte de trimitere când cheia potrivită este disponibilă. Dacă cheia lipsește sau criptarea eșuează, textul poate fi trimis fără această protecție suplimentară. Furnizorii de infrastructură pot prelucra date de conectare. Jurnalele și perioada de păstrare depind de setările și politicile lor.</p>
 <h3>3.3 Date de diagnostic (Sentry)</h3>
 <p>Mote integrează Sentry (sentry.io) pentru raportarea erorilor și a blocărilor. Sentry colectează:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Fiecare permisiune este solicitată contextual. Puteți refuza orice permisiune și totuși utiliza funcționalitățile de bază (acolo unde este cazul).</p>
 <h3>3.7 Ce NU colectăm</h3>
 <ul>
-<li>Numele, numărul de telefon sau adresa dvs. — nu este necesar niciun cont pentru utilizarea de bază. Dacă alegeți să vă autentificați cu Apple sau Google, furnizorul poate partaja o adresă de e-mail cu noi; consultați secțiunea 3.8.</li>
+<li>Numărul de telefon și adresa poștală pentru utilizarea de bază. Asocierea folosește un nume afișat. Autentificarea opțională este descrisă în secțiunea 3.8.</li>
 <li>Lista de contacte, calendarul, SMS-urile, jurnalele de apeluri.</li>
 <li>Locația precisă.</li>
 <li>Istoricul de navigare în afara aplicației.</li>
 <li>Date biometrice (Face ID / Touch ID este utilizat doar ca blocare la nivel de sistem și nu părăsește niciodată dispozitivul dvs.).</li>
-<li>Date de sănătate sau ale cardului de plată.</li>
+<li>Datele cardului de plată. Înregistrările stărilor de spirit pot dezvălui informații sensibile.</li>
 </ul>
 <h3>3.8 Cont și autentificare opționale (Apple / Google)</h3>
-<p>Mote poate fi utilizat fără a crea sau a vă autentifica într-un cont. Asocierea și fluxul de bază de apreciere rămân disponibile în mod anonim. Autentificarea este opțională și este utilizată pentru sincronizarea dreptului Premium și recuperarea copiei de rezervă criptate din cloud pe mai multe dispozitive.</p>
+<p>Poți folosi Mote fără cont, inclusiv pentru asociere și funcțiile principale. Autentificarea opțională permite sincronizarea accesului Premium și restaurarea copiei criptate în cloud pe alte dispozitive.</p>
 <p>Când alegeți Autentificare cu Apple sau Autentificare cu Google:</p>
 <ul>
 <li>Apple sau Google vă autentifică și trimite către Mote un token de identitate;</li>
 <li>serviciul Mote verifică acest token și creează un ID intern de utilizator;</li>
-<li>furnizorul poate furniza adresa dvs. de e-mail. În cazul Apple, aceasta poate fi o adresă Apple private relay dacă ați selectat Ascunde adresa mea de e-mail;</li>
+<li>Furnizorul poate comunica adresa de e-mail. Tokenul Google poate include date de profil, cum ar fi numele. Apple poate furniza o adresă Private Relay.</li>
 <li>Mote returnează un JWT de sesiune semnat. Aplicația stochează tokenul în stocarea securizată a sistemului de operare și îl utilizează doar pentru solicitările autentificate către Mote.</li>
 </ul>
 <p>JWT-ul de sesiune este valabil timp de 30 de zile și poate fi reînnoit în ultimele șapte zile. Deconectarea elimină sesiunea stocată pe dispozitiv. Deconectarea nu șterge înregistrarea contului de pe server sau copia de rezervă criptată din cloud.</p>
 <p>Mote nu primește parola dvs. Apple sau Google.</p>
 <h3>3.9 Copie de rezervă criptată în cloud (Premium)</h3>
 <p>Copia de rezervă în cloud este opțională și necesită un drept Premium eligibil, autentificare, asociere și o frază de recuperare confirmată. Înainte de încărcare, aplicația criptează copia de rezervă pe dispozitiv utilizând o cheie derivată din fraza de recuperare. Serviciul primește text cifrat asociat cu ID-ul intern de utilizator Mote; acesta nu primește fraza de recuperare sau copia de rezervă în text simplu.</p>
-<p>Copia de rezervă criptată din cloud poate conține materialul de recuperare pentru asociere necesar pentru a restabili perechea, numele afișat utilizat în Mote și materialul de cheie criptat. Nu conține parola dvs. Apple sau Google. O nouă încărcare înlocuiește copia de rezervă curentă pentru acel cont Mote.</p>
+<p>Copia criptată în cloud poate include date pentru refacerea asocierii, numele afișat, material criptografic și conținutul aplicației. Nu conține parola Apple sau Google. O nouă încărcare înlocuiește copia curentă a contului Mote.</p>
 <p>Păstrați fraza de recuperare în siguranță. Copia de rezervă criptată din cloud nu poate fi restabilită fără aceasta.</p>
 <h3>3.10 Deconectare versus ștergerea contului</h3>
 <p>JWT-ul local de sesiune expiră după 30 de zile, cu excepția cazului în care este reînnoit, și este eliminat de pe dispozitiv atunci când vă deconectați. Legătura cu furnizorul, înregistrarea internă a utilizatorului, înregistrarea dreptului și copia de rezervă criptată curentă din cloud sunt păstrate până când utilizați <strong>Șterge contul</strong> sau solicitați asistenței să le șteargă.</p>
@@ -151,13 +146,14 @@
 <p><strong>Șterge contul</strong>, utilizat în timp ce sunteți online, trimite o solicitare de ștergere autentificată către serviciul Mote și apoi șterge contul local, materialul de criptare și datele aplicației. Dacă dispozitivul a fost offline sau solicitarea nu a putut fi confirmată, contactați <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> pentru a confirma ștergerea de pe server.</p>
 <p>Dezinstalarea aplicației elimină datele locale ale aplicației în funcție de sistemul de operare, dar nu garantează prin ea însăși ștergerea unui cont de server autentificat sau a unei copii de rezervă criptate.</p>
 <h3 id="remote-notifications">3.11 Notificări și actualizări</h3>
+<p>O notificare push poate include numele afișat și poate apărea pe dispozitivul destinatarului.</p>
 <p>Mementourile sunt programate pe dispozitiv. Pentru notificările de la persoana asociată, Mote trimite serviciului de asociere un token Expo, identificatorii perechii și ai utilizatorului, precum și limba. Expo și Apple (APNs) sau Google (FCM) livrează notificările. În versiunile cu opțiune pentru actualizări, poți activa sau dezactiva separat aceste notificări în setări.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Când serviciul de versiuni este configurat, Mote îi poate trimite un identificator de instalare aleatoriu și persistent, platforma, versiunea aplicației, buildul și canalul de lansare, independent de permisiunea pentru notificări. Înregistrarea statistică a versiunii este păstrată timp de 120 de zile de la ultima raportare acceptată; fiecare raportare acceptată reînnoiește perioada.</p>
 <h2>4. De ce prelucrăm aceste date (scopuri)</h2>
 <ul>
 <li><strong>Rularea aplicației pe dispozitivul dvs.</strong> — stocarea locală și (acolo unde este prezentă) criptarea permit datelor dvs. să persiste între sesiuni.</li>
-<li><strong>Sincronizarea cu partenerul dvs.</strong> — releul de asociere permite livrarea E2E în timp real a conținutului dvs. criptat.</li>
+<li><strong>Sincronizarea cu partenerul dvs.</strong> — Serviciul de asociere transmite datele și metadatele pentru funcția aleasă. Limitele criptării sunt descrise în secțiunile 3.2 și 12.</li>
 <li><strong>Îmbunătățirea stabilității</strong> — diagnosticele Sentry ajută la remedierea blocărilor care afectează utilizarea dvs.</li>
 <li><strong>Susținerea nivelului gratuit</strong> — Unity Ads livrează reclame neinvazive pentru a finanța utilizatorii care nu cumpără versiunea premium.</li>
 <li><strong>Procesarea achizițiilor</strong> — sistemul de facturare Apple / Google îndeplinește drepturile premium pe care alegeți să le cumpărați.</li>
@@ -173,13 +169,15 @@
 <li><strong>Obligație legală</strong> (Art. 6 alin. (1) lit. (c) RGPD) — numai atunci când trebuie să răspundem unei solicitări legale din partea autorităților.</li>
 </ul>
 <h2>6. Destinatari (cu cine partajăm datele)</h2>
-<p>Noi <strong>nu vindem</strong> date cu caracter personal. Categoriile de destinatari sunt limitate la furnizorii strict necesari pentru funcționarea aplicației:</p>
+<p>Noi <strong>nu vindem</strong> date cu caracter personal.</p>
 <table>
 <thead><tr><th>Destinatar</th><th>Scop</th><th>Categoria de date</th><th>Politica de confidențialitate</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Releu de asociere; serviciu opțional de cont/sesiune; sincronizarea dreptului; stocarea copiei de rezervă criptate din cloud</td><td>ID de pereche aleatoriu, blob criptat, identificator de sesiune, text cifrat al copiei de rezervă criptate (numai dacă vă autentificați și utilizați copia de rezervă din cloud)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Releu de asociere; serviciu opțional de cont/sesiune; sincronizarea dreptului; stocarea copiei de rezervă criptate din cloud</td><td>Nume afișat, stări de spirit, identificatori, metadate și conținut transmis (parțial criptat), plus identificator de sesiune și copie criptată, dacă sunt folosite</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Livrarea notificărilor push</td><td>Token push și conținutul notificării, care poate include numele afișat</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Livrarea notificărilor push</td><td>Identificatori de livrare și conținutul notificării, care poate include numele afișat</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autentificare opțională a contului</td><td>Token de identitate, adresă de e-mail (poate fi o adresă Apple private relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Autentificare opțională a contului</td><td>Token de identitate, adresă de e-mail</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Autentificare opțională a contului</td><td>Token de identitate, adresă de e-mail și, dacă apare în token, numele din profil.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Difuzare reclame</td><td>Advertising ID, valori dispozitiv și reclame</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Raportare blocări</td><td>Stack traces, metadate dispozitiv</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Procesarea achizițiilor în aplicație pe iOS</td><td>Token de achiziție, drept de utilizare la nivel de cont</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Date</th><th>Unde sunt stocate</th><th>Cât timp</th></tr></thead>
 <tbody>
-<tr><td>Datele dvs. din aplicație</td><td>Doar pe dispozitivul dvs. (criptate)</td><td>Până când le ștergeți, dezinstalați aplicația sau ștergeți datele aplicației</td></tr>
-<tr><td>Blob de handshake pentru asociere</td><td>Releu Cloudflare (criptat)</td><td>Până la 24 de ore, apoi expiră automat</td></tr>
-<tr><td>Mesaje E2E în timp real</td><td>Releu Cloudflare (criptat)</td><td>Stocate doar până la livrarea către dispozitivul asociat, apoi șterse</td></tr>
-<tr><td>ID de pereche aleatoriu</td><td>Ambele dispozitive + releu</td><td>Până când anulați asocierea sau ștergeți datele aplicației</td></tr>
+<tr><td>Datele aplicației și exporturile</td><td>Dispozitivul și destinația selectată pentru export</td><td>Până la ștergere, conform regulilor sistemului și ale destinatarului. Copii separate pot rămâne.</td></tr>
+<tr><td>Asociere în așteptare</td><td>Serviciul de asociere Cloudflare</td><td>Expiră după aproximativ 10 minute.</td></tr>
+<tr><td>Date sincronizate și metadate, inclusiv identificatori și nume</td><td>Serviciul de asociere și dispozitivul destinatarului</td><td>Înregistrarea perechii expiră după 365 de zile de inactivitate. Activitatea reînnoiește perioada. Copiile destinatarului, copiile de rezervă și jurnalele furnizorilor nu se șterg automat.</td></tr>
 <tr><td>Advertising ID</td><td>Sisteme Unity Ads</td><td>Conform politicii de păstrare a Unity</td></tr>
 <tr><td>Date de blocare Sentry</td><td>Sisteme Sentry</td><td>În planul Sentry actual al Mote, evenimentele de eroare sunt păstrate timp de 30 de zile; păstrarea altor date depinde de configurare</td></tr>
 <tr><td>Token / chitanță de achiziție IAP</td><td>Dispozitivul dvs. + Apple / Google</td><td>Până la dezinstalare; Apple / Google păstrează înregistrările tranzacțiilor conform propriilor politici</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Dreptul de acces (Art. 15 RGPD)</strong> — confirmarea dacă prelucrăm datele dvs. și o copie a acestora. Majoritatea datelor dvs. sunt deja pe dispozitivul dvs.; exportați din aplicație sau scrieți-ne pentru restul.</li>
 <li><strong>Dreptul la rectificare (Art. 16 RGPD)</strong> — corectarea datelor inexacte. Editați datele direct în aplicație.</li>
-<li><strong>Dreptul la ștergere / "dreptul de a fi uitat" (Art. 17 RGPD)</strong> — ștergeți datele locale prin Setări → "Șterge toate datele" sau prin dezinstalarea aplicației. Datele releului de asociere expiră automat. Dacă aveți un cont opțional (autentificat cu Apple sau Google), utilizați Setări → "Șterge contul" pentru a elimina de pe serverele noastre legătura cu furnizorul, înregistrarea internă a contului, înregistrarea dreptului și copia de rezervă criptată din cloud, precum și datele locale — aceasta este diferită de „Deconectare", care șterge doar sesiunea locală. Dacă solicitarea de ștergere nu poate fi confirmată offline, contactați <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> pentru a confirma ștergerea de pe server.</li>
+<li><strong>Dreptul la ștergere / "dreptul de a fi uitat" (Art. 17 RGPD)</strong> — Poți șterge datele locale din setări sau prin dezinstalare. Copiile de pe server sau ale destinatarului pot rămâne. Vezi secțiunea 8 pentru termene. Folosește „Șterge contul” online pentru a elimina contul opțional și copia de rezervă. Dacă ștergerea nu este confirmată, scrie la <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Dreptul la restricționarea prelucrării (Art. 18 RGPD)</strong> — solicitați o oprire temporară; scrieți-ne.</li>
 <li><strong>Dreptul la portabilitatea datelor (Art. 20 RGPD)</strong> — Setări → "Exportă date" produce un pachet JSON / Markdown.</li>
 <li><strong>Dreptul la opoziție (Art. 21 RGPD)</strong> — opuneți-vă prelucrării bazate pe interes legitim, în special reclamelor de tip profiling. Dezactivați reclamele personalizate în setările aplicației sau prin controalele sistemului.</li>
@@ -230,11 +227,10 @@
 <p>Etichetele Apple / Google "Designed for Families" / "Ages 5+" <strong>nu</strong> sunt setate pe Mote — aplicația este evaluată pentru publicul general de 13+.</p>
 <h2>12. Securitate</h2>
 <ul>
-<li><strong>Criptare locală la repaus</strong> — intrările sunt stocate în MMKV cu o cheie derivată de pe dispozitiv, păstrată în Apple Keychain (iOS) / Android Keystore (Android). Cheia nu părăsește niciodată dispozitivul dvs.</li>
-<li><strong>End-to-end encryption în tranzit</strong> — mesajele peer-to-peer utilizează <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305). Fiecare dispozitiv generează propria pereche de chei; cheile private nu părăsesc niciodată dispozitivul.</li>
+<li>O parte din date sunt păstrate într-o bază de date MMKV criptată. Cheia aleatorie se află în spațiul securizat al sistemului. Exportul creează un fișier care poate fi citit. Sistemul și aplicația destinatară pot păstra o copie.</li>
+<li>HTTPS protejează conexiunea. Criptarea suplimentară cu cheile dispozitivelor acoperă doar o parte din date. Textele de apreciere sau răspunsurile pot fi trimise fără această protecție dacă lipsește cheia potrivită sau criptarea eșuează. Vezi secțiunea 3.2.</li>
 <li><strong>Securitatea transportului</strong> — toate apelurile de rețea utilizează HTTPS / TLS 1.2+.</li>
-<li><strong>Minimizare</strong> — colectăm doar ceea ce este necesar pentru scopurile enumerate.</li>
-<li><strong>Copii de rezervă</strong> — intrările dvs. nu sunt salvate implicit pe infrastructura Mote. Dacă vă autentificați și aveți un drept Premium eligibil, puteți activa opțional copia de rezervă criptată din cloud (consultați secțiunea 3.9); aplicația criptează copia de rezervă pe dispozitivul dvs. înainte de încărcare, iar Mote nu poate citi conținutul acesteia. Copiile de rezervă opționale la nivel de sistem (iCloud Backup pe iOS, Auto Backup pe Android) rămân în întregime sub controlul dvs., indiferent de aceasta.</li>
+<li><strong>Copii de rezervă</strong> — Copia criptată în cloud poate include date pentru refacerea asocierii, numele afișat, material criptografic și conținutul aplicației. Nu conține parola Apple sau Google. O nouă încărcare înlocuiește copia curentă a contului Mote.</li>
 </ul>
 <p>Niciun sistem nu este 100% sigur; vă rugăm să vă mențineți dispozitivul actualizat și să utilizați blocări puternice ale dispozitivului.</p>
 <h2>13. App Tracking Transparency (iOS) și Advertising ID</h2>

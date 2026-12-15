@@ -72,23 +72,18 @@
 <h1>Adatvédelmi szabályzat — Mote</h1>
 <p>Utolsó frissítés: 2026-12-02 · Hatálybalépés dátuma: 2026-05-06</p>
 <h2>1. Kik vagyunk</h2>
-<p>A <strong>Mote</strong> egy mobilalkalmazás pároknak, amely segít megosztani egymással a mindennapi elismerő pillanatokat. Az adatvédelem a termék alapja: az adatok <strong>végpontok között titkosítottak</strong>, az alkalmazás <strong>offline-first</strong> megközelítésű, és a tartalom nagy része soha nem hagyja el az eszközt olyan formában, amely Önön és partnerén kívül bárki számára olvasható lenne.</p>
+<p><strong>Mote</strong> pároknak készült alkalmazás, amelyben megoszthatják egymással az elismerésüket. Egyes funkciók helyben működnek. A párosítás, az átvitel és a választható biztonsági mentés hálózati szolgáltatásokat használ.</p>
 <p><strong>Adatkezelő:</strong> Maciej Siemiński — a Mote fejlesztője. <strong>Kapcsolat:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>A Google Playen keresztül terjesztett alkalmazás verziójának adatkezelője a(z) LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Ez az Adatvédelmi szabályzat elmagyarázza, hogy a Mote milyen személyes adatokat kezel, hogyan, miért, és milyen jogai vannak.</p>
 <h2>2. Közérthető összefoglaló</h2>
-<p>Bejegyzései tartalmát nem tároljuk szervereinken. Üzenetei, fotói, hangulatjelentések és címkék titkosítva vannak az eszközén, és amikor szinkronizálja őket partnerével, végpontok között titkosítva továbbítódnak. A Mote teljes mértékben használható fiók létrehozása nélkül; az Apple-lel vagy Google-lal történő bejelentkezés opcionális, és lehetővé teszi a Prémium jogosultság szinkronizálását, valamint a titkosított felhő-biztonsági mentés helyreállítását az Ön eszközein — a felhő-biztonsági mentés tartalmát soha nem kapjuk meg titkosítatlanul. Unity Ads-ot használunk nem invazív szalaghirdetések megjelenítésére a kiegészítő képernyőkön, és Apple/Google számlázást az alkalmazáson belüli vásárlások feldolgozására. A Sentry-t csak akkor használjuk, ha egy adott buildben kifejezetten engedélyezve van a hibajelentéshez. Teljes GDPR jogai vannak, beleértve a hozzáférést, törlést és adathordozhatóságot — ezek többsége közvetlenül az alkalmazásban gyakorolható.</p>
+<p>A Mote adatokat tárol az eszközön, és egy részüket továbbítja a párosítási szolgáltatásnak és a másik személynek. A további titkosítás nem terjed ki minden metaadatra és szövegre. A bejelentkezés és a felhőmentés választható. Unity Ads hirdetéseket, Apple- vagy Google-fizetést és bekapcsolás esetén Sentryt használunk. Jogait a 9. szakasz ismerteti.</p>
 <h2>3. Az általunk kezelt adatok</h2>
-<h3>3.1 Kizárólag helyi adatok</h3>
-<p>Az Ön által hozzáadott bejegyzések, üzenetek, címkék, hangulatjelentések, fotók <strong>helyileg az eszközén</strong> titkosított formában tárolódnak (MMKV egy eszközről származtatott kulccsal, amelyet az Apple Keychain / Android Keystore tárol). Amikor szinkronizálja a párosított partnere eszközével, a tartalom <strong>végpontok között titkosított</strong> lesz az egyes eszközökön generált <code>tweetnacl</code> kulcsok használatával — a Mote fejlesztője nem olvashatja bejegyzéseit.</p>
+<h3>3.1 Az eszközön tárolt adatok</h3>
+<p>Az adatok egy része titkosított MMKV-adatbázisba kerül. A véletlenszerű kulcs a rendszer biztonságos tárolójában van. Az export olvasható fájlt készít. A rendszer és a fogadó alkalmazás megőrizhet egy másolatot.</p>
 <h3>3.2 Párosítási továbbító (Cloudflare)</h3>
-<p>Két eszköz párosításához a Mote egy 6 karakteres meghívó kódot vagy QR kódot használ. A párosítási továbbító egy Cloudflare Worker + Durable Object (SQLite-alapú) szerveren fut, amelyet a Cloudflare üzemeltet. A továbbító:</p>
-<ul>
-<li>egy ideiglenes, titkosított kézfogás üzenetet tart legfeljebb 24 órán keresztül,</li>
-<li>kezeli a valós idejű végpontok között titkosított üzenetküldést a párosított eszközök között (a továbbító soha nem látja a nyílt szöveget),</li>
-<li>nem tárol felhasználói azonosítót, e-mail címet, telefonszámot, és nem végez analitikát.</li>
-</ul>
-<p>Amikor két eszköz párosítva van, egy véletlenszerű, átláthatatlan azonosító köti össze őket, amely nem azonosít személyt.</p>
+<p>A Mote hat karakterből álló meghívókóddal vagy QR-kóddal párosítja az eszközöket. A Cloudflare Worker és Durable Object feldolgozza a meghívót, a megjelenített nevet, véletlenszerű azonosítókat és más metaadatokat. A név lehet álnév. A kapcsolódó metaadatok személyre vonatkozhatnak. A megjelenített nevet a másik személy is láthatja.</p>
+<p>A szinkronizálás HTTPS-en történik. A szolgáltatás elolvashatja a megjelenített neveket, azonosítókat, hangulatokat, időpontokat, típusokat, reakciókat és más metaadatokat. A Mote küldés előtt titkosítja az elismerések és válaszok szövegét, ha rendelkezésre áll a megfelelő kulcs. Hiányzó kulcs vagy sikertelen titkosítás esetén a szöveg e további védelem nélkül is továbbítható. Az infrastruktúra-szolgáltatók kezelhetnek kapcsolati adatokat. A naplózás és a megőrzés a beállításaiktól és a szabályzataiktól függ.</p>
 <h3>3.3 Diagnosztikai adatok (Sentry)</h3>
 <p>A Mote a Sentry-t (sentry.io) integrálja az összeomlási és hibaüzenetek jelentésére. A Sentry a következőket gyűjti:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Minden engedélyt kontextuálisan kérünk. Bármely engedélyt megtagadhatja, és továbbra is használhatja az alapvető funkciókat (adott esetben).</p>
 <h3>3.7 Amit NEM gyűjtünk</h3>
 <ul>
-<li>Neve, telefonszáma vagy címe — az alapvető használathoz nincs szükség fiókra. Ha úgy dönt, hogy bejelentkezik az Apple-lel vagy a Google-lal, a szolgáltató megoszthatja velünk az e-mail címét; lásd a 3.8. szakaszt.</li>
+<li>Az alapfunkciók használatához nem gyűjtünk telefonszámot vagy postacímet. A párosításhoz megjelenített név szükséges. A választható bejelentkezést a 3.8. szakasz ismerteti.</li>
 <li>Névjegyzék, naptár, SMS, hívásnaplók.</li>
 <li>Pontos helymeghatározás.</li>
 <li>Alkalmazáson kívüli böngészési előzmények.</li>
 <li>Biometrikus adatok (a Face ID / Touch ID kizárólag rendszer szintű zárolásként használatos, és soha nem hagyja el az eszközét).</li>
-<li>Egészségügyi vagy bankkártyaadatok.</li>
+<li>Fizetési kártyaadatok. A hangulatbejegyzések érzékeny információt fedhetnek fel.</li>
 </ul>
 <h3>3.8 Opcionális fiók és bejelentkezés (Apple / Google)</h3>
-<p>A Mote fiók létrehozása vagy bejelentkezés nélkül is használható. A párosítás és az alapvető elismerési folyamat továbbra is elérhető anonim módon. A bejelentkezés opcionális, és a Prémium jogosultság szinkronizálására, valamint a titkosított felhő-biztonsági mentés eszközök közötti helyreállítására szolgál.</p>
+<p>A Mote fiók nélkül is használható, beleértve a párosítást és az alapfunkciókat. A választható bejelentkezés a Premium-jogosultság szinkronizálását és a titkosított felhőmentés más eszközön való helyreállítását szolgálja.</p>
 <p>Amikor az Apple-lel vagy a Google-lal történő bejelentkezést választja:</p>
 <ul>
 <li>az Apple vagy a Google hitelesíti Önt, és egy azonosító tokent küld a Mote-nak;</li>
 <li>a Mote szolgáltatás ellenőrzi ezt a tokent, és létrehoz egy belső felhasználói azonosítót;</li>
-<li>a szolgáltató megadhatja az e-mail címét. Az Apple esetében ez lehet egy Apple magánközvetítő (private relay) cím, ha az „E-mail elrejtése” lehetőséget választotta;</li>
+<li>A szolgáltató átadhatja az e-mail-címet. A Google tokenje profiladatokat, például nevet is tartalmazhat. Az Apple privát továbbítási címet adhat meg.</li>
 <li>a Mote egy aláírt munkamenet-JWT-t ad vissza. Az alkalmazás a tokent az operációs rendszer biztonságos tárolójában tárolja, és kizárólag hitelesített Mote kérésekhez használja.</li>
 </ul>
 <p>A munkamenet-JWT 30 napig érvényes, és az utolsó hét napban megújítható. A kijelentkezés eltávolítja az eszközön tárolt munkamenetet. A kijelentkezés nem törli a szerveroldali fiókrekordot vagy a titkosított felhő-biztonsági mentést.</p>
 <p>A Mote nem kapja meg az Ön Apple vagy Google jelszavát.</p>
 <h3>3.9 Titkosított felhő-biztonsági mentés (Prémium)</h3>
 <p>A felhő-biztonsági mentés opcionális, és jogosult Prémium előfizetést, bejelentkezést, párosítást és megerősített helyreállítási kifejezést igényel. Feltöltés előtt az alkalmazás a helyreállítási kifejezésből származtatott kulccsal titkosítja a biztonsági mentést az eszközön. A szolgáltatás a belső Mote felhasználói azonosítóhoz kapcsolt titkosított szöveget kap; a helyreállítási kifejezést vagy a titkosítatlan biztonsági mentést nem kapja meg.</p>
-<p>A titkosított felhő-biztonsági mentés tartalmazhatja a pár helyreállításához szükséges párosítási helyreállítási anyagot, a Mote-ban használt megjelenítendő nevet és titkosított kulcsanyagot. Nem tartalmazza az Ön Apple vagy Google jelszavát. Egy új feltöltés lecseréli az adott Mote fiók aktuális biztonsági mentését.</p>
+<p>A titkosított felhőmentés tartalmazhatja a párosítás helyreállításához szükséges adatokat, a megjelenített nevet, kulcsanyagot és alkalmazástartalmat. Apple- vagy Google-jelszót nem tartalmaz. Az új feltöltés felülírja a Mote-fiók aktuális mentését.</p>
 <p>Őrizze meg biztonságosan a helyreállítási kifejezést. A titkosított felhő-biztonsági mentés nélküle nem állítható helyre.</p>
 <h3>3.10 Kijelentkezés vs. fiók törlése</h3>
 <p>A helyi munkamenet-JWT 30 nap után lejár, hacsak nem újítja meg, és eltávolításra kerül az eszközről, amikor kijelentkezik. A szolgáltatói kapcsolat, a belső felhasználói rekord, a jogosultsági rekord és az aktuális titkosított felhő-biztonsági mentés mindaddig megmarad, amíg Ön nem használja a <strong>Fiók törlése</strong> funkciót, vagy nem kéri a támogatástól azok törlését.</p>
@@ -151,13 +146,14 @@
 <p>A <strong>Fiók törlése</strong>, online használva, hitelesített törlési kérést küld a Mote szolgáltatásnak, majd törli a helyi fiókot, a titkosítási anyagot és az alkalmazás adatait. Ha az eszköz offline volt, vagy a kérést nem lehetett megerősíteni, vegye fel a kapcsolatot a <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> címmel a szerveroldali törlés megerősítéséhez.</p>
 <p>Az alkalmazás eltávolítása az operációs rendszer működésének megfelelően törli az alkalmazáson belüli helyi adatokat, de önmagában nem garantálja a bejelentkezett szerverfiók vagy a titkosított biztonsági mentés törlését.</p>
 <h3 id="remote-notifications">3.11 Értesítések és frissítések</h3>
+<p>A push-értesítés tartalmazhatja a megjelenített nevet, és látható lehet a fogadó eszközön.</p>
 <p>Az emlékeztetőket a készülék ütemezi. A párosított személytől érkező értesítésekhez a Mote elküldi az Expo push tokent, a pár és a felhasználó azonosítóját, valamint a nyelvet a párosítási szolgáltatásnak. Az értesítéseket az Expo és az Apple (APNs) vagy a Google (FCM) kézbesíti. A frissítési értesítéseket külön kapcsolóval ellátott verziókban a beállításokban lehet be- és kikapcsolni.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Ha a verziószolgáltatás konfigurálva van, a Mote állandó véletlenszerű telepítési azonosítót, platformot, alkalmazásverziót, buildet és kiadási csatornát küldhet neki, az értesítési engedélytől függetlenül. A verzióstatisztikai rekordot az utolsó elfogadott jelentést követő 120 napig őrizzük; minden elfogadott jelentés megújítja ezt az időszakot.</p>
 <h2>4. Miért kezeljük ezeket az adatokat (célok)</h2>
 <ul>
 <li><strong>Az alkalmazás futtatása az eszközén</strong> — a helyi tárolás és (adott esetben) a titkosítás lehetővé teszi, hogy adatai a munkamenetek között is megmaradjanak.</li>
-<li><strong>Szinkronizálás a partnerével</strong> — a párosítási továbbító lehetővé teszi a titkosított tartalom valós idejű, végpontok közötti továbbítását.</li>
+<li><strong>Szinkronizálás a partnerével</strong> — A párosítási szolgáltatás a választott funkcióhoz adatokat és metaadatokat továbbít. A titkosítás határait a 3.2. és 12. szakasz ismerteti.</li>
 <li><strong>Stabilitás javítása</strong> — a Sentry diagnosztika segít kijavítani az Ön használatát befolyásoló összeomlásokat.</li>
 <li><strong>Az ingyenes szint fenntartása</strong> — az Unity Ads nem invazív hirdetéseket szolgáltat, hogy finanszírozza azokat a felhasználókat, akik nem vásárolnak prémiumot.</li>
 <li><strong>Vásárlások feldolgozása</strong> — az Apple / Google számlázás teljesíti az Ön által megvásárolni kívánt prémium jogosultságokat.</li>
@@ -173,13 +169,15 @@
 <li><strong>Jogi kötelezettség</strong> (GDPR 6. cikk (1) bekezdés c) pontja) — csak akkor, ha hatóságok jogszerű kérésére válaszolnunk kell.</li>
 </ul>
 <h2>6. Címzettek (akikkel adatokat osztunk meg)</h2>
-<p><strong>Nem értékesítünk</strong> személyes adatokat. A címzettek kategóriái szigorúan az alkalmazás futtatásához szükséges szolgáltatókra korlátozódnak:</p>
+<p><strong>Nem értékesítünk</strong> személyes adatokat.</p>
 <table>
 <thead><tr><th>Címzett</th><th>Cél</th><th>Adatkategória</th><th>Adatvédelmi szabályzat</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Párosítási továbbító; opcionális fiók-/munkamenet-szolgáltatás; jogosultság-szinkronizálás; titkosított felhő-biztonsági mentés tárolása</td><td>Véletlenszerű páros azonosító, titkosított blob, munkamenet-azonosító, titkosított biztonsági mentés titkosított szövege (csak ha bejelentkezik és felhő-biztonsági mentést használ)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Párosítási továbbító; opcionális fiók-/munkamenet-szolgáltatás; jogosultság-szinkronizálás; titkosított felhő-biztonsági mentés tárolása</td><td>Megjelenített név, hangulatok, azonosítók, metaadatok és továbbított tartalmak (részben titkosítva), továbbá adott esetben munkamenet-azonosító és titkosított mentés</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Push-értesítések kézbesítése</td><td>Push-token és az értesítés tartalma, amelyben megjelenített név is lehet</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Push-értesítések kézbesítése</td><td>Kézbesítési azonosítók és az értesítés tartalma, amelyben megjelenített név is lehet</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Opcionális fiókhitelesítés</td><td>Azonosító token, e-mail cím (lehet Apple private relay cím)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Opcionális fiókhitelesítés</td><td>Azonosító token, e-mail cím</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Opcionális fiókhitelesítés</td><td>Azonosító token, e-mail-cím és a tokenben esetleg szereplő profilnév.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Hirdetések megjelenítése</td><td>Hirdetési azonosító, eszköz- és hirdetési metrikák</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Összeomlás-jelentés</td><td>Veremkövetések, eszköz metaadatok</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Alkalmazáson belüli vásárlás feldolgozása iOS-en</td><td>Vásárlási token, fiók szintű jogosultság</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Adat</th><th>Hol tárolódik</th><th>Meddig</th></tr></thead>
 <tbody>
-<tr><td>Az Ön alkalmazáson belüli adatai</td><td>Csak az Ön eszközén (titkosítva)</td><td>Amíg Ön nem törli, nem távolítja el az alkalmazást, vagy nem törli az alkalmazás adatait</td></tr>
-<tr><td>Párosítási kézfogás blob</td><td>Cloudflare továbbító (titkosítva)</td><td>Legfeljebb 24 óráig, majd automatikusan lejár</td></tr>
-<tr><td>Valós idejű E2E üzenetek</td><td>Cloudflare továbbító (titkosítva)</td><td>Csak addig tárolódik, amíg a párosított eszközre nem kézbesítik, majd törlődik</td></tr>
-<tr><td>Véletlenszerű páros azonosító</td><td>Mindkét eszköz + továbbító</td><td>Amíg nem szünteti meg a párosítást vagy nem törli az alkalmazás adatait</td></tr>
+<tr><td>Alkalmazásadatok és exportfájlok</td><td>Eszköz és választott exportcél</td><td>Törlésig a rendszer és a címzett szabályai szerint. Külön másolatok megmaradhatnak.</td></tr>
+<tr><td>Függő párosítás</td><td>Cloudflare párosítási szolgáltatás</td><td>Nagyjából 10 perc után lejár.</td></tr>
+<tr><td>Szinkronizált adatok és metaadatok, ideértve az azonosítókat és neveket</td><td>Párosítási szolgáltatás és a címzett eszköze</td><td>A párosítás rekordja 365 nap tétlenség után lejár. Az aktivitás újraindítja a határidőt. A címzett másolatai, a mentések és a szolgáltatói naplók nem törlődnek automatikusan.</td></tr>
 <tr><td>Hirdetési azonosító</td><td>Unity Ads rendszerek</td><td>A Unity adatmegőrzési szabályzata szerint</td></tr>
 <tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>A Mote jelenlegi Sentry-csomagjában a hibaeseményeket 30 napig őrzik; az egyéb adatok megőrzése a beállításoktól függ</td></tr>
 <tr><td>IAP vásárlási token / nyugta</td><td>Az Ön eszköze + Apple / Google</td><td>Amíg el nem távolítja; az Apple / Google a saját szabályzataik szerint őrzik meg a tranzakciós rekordokat</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Hozzáférési jog (GDPR 15. cikk)</strong> — megerősítés arról, hogy kezeljük-e az adatait, és azok másolata. Adatainak nagy része már az eszközén van; exportálja az alkalmazásból, vagy írjon nekünk a többiért.</li>
 <li><strong>Helyesbítéshez való jog (GDPR 16. cikk)</strong> — pontatlan adatok helyesbítése. Az adatokat közvetlenül az alkalmazásban szerkesztheti.</li>
-<li><strong>Törléshez való jog / „elfeledtetéshez való jog” (GDPR 17. cikk)</strong> — a helyi adatok törlése a Beállítások → „Összes adat törlése” menüpontban, vagy az alkalmazás eltávolításával. A párosítási továbbító adatai automatikusan lejárnak. Ha rendelkezik opcionális fiókkal (Apple-lel vagy Google-lal bejelentkezve), használja a Beállítások → „Fiók törlése” menüpontot, hogy eltávolítsa szervereinkről a szolgáltatói kapcsolatot, a belső fiókrekordot, a jogosultsági rekordot és a titkosított felhő-biztonsági mentést, valamint a helyi adatokat is — ez különbözik a „Kijelentkezéstől”, amely csak a helyi munkamenetet törli. Ha a törlési kérést offline állapotban nem lehet megerősíteni, vegye fel a kapcsolatot a <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> címmel a szerveroldali törlés megerősítéséhez.</li>
+<li><strong>Törléshez való jog / „elfeledtetéshez való jog” (GDPR 17. cikk)</strong> — A helyi adatok a beállításokban vagy az alkalmazás eltávolításával törölhetők. A szerveren vagy a címzettnél lévő másolatok megmaradhatnak. A határidőket a 8. szakasz ismerteti. A választható fiókot és a mentést online törölheti a „Fiók törlése” lehetőséggel. Visszaigazolás hiányában írjon ide: <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Adatkezelés korlátozásához való jog (GDPR 18. cikk)</strong> — ideiglenes leállítás kérése; írjon nekünk.</li>
 <li><strong>Adathordozhatósághoz való jog (GDPR 20. cikk)</strong> — Beállítások → „Adatok exportálása” menüponttal JSON / Markdown csomagot hozhat létre.</li>
 <li><strong>Tiltakozáshoz való jog (GDPR 21. cikk)</strong> — tiltakozás a jogos érdeken alapuló adatkezelés ellen, különösen a profilozó típusú hirdetések esetében. A személyre szabott hirdetéseket letilthatja az alkalmazás beállításaiban vagy a rendszervezérlőkön keresztül.</li>
@@ -230,11 +227,10 @@
 <p>A „Designed for Families” / „5+ év” Apple / Google jelzők <strong>nincsenek</strong> beállítva a Mote-on — az alkalmazás általános közönség (13+) számára van besorolva.</p>
 <h2>12. Biztonság</h2>
 <ul>
-<li><strong>Helyi titkosítás nyugalmi állapotban</strong> — az MMKV-ban tárolt bejegyzések eszközről származtatott kulccsal, melyet az Apple Keychain (iOS) / Android Keystore (Android) őriz. A kulcs soha nem hagyja el az eszközét.</li>
-<li><strong>Végpontok közötti titkosítás továbbítás közben</strong> — a párok közötti üzenetek <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305) titkosítást használnak. Minden eszköz saját kulcspárt generál; a privát kulcsok soha nem hagyják el az eszközt.</li>
+<li>Az adatok egy része titkosított MMKV-adatbázisba kerül. A véletlenszerű kulcs a rendszer biztonságos tárolójában van. Az export olvasható fájlt készít. A rendszer és a fogadó alkalmazás megőrizhet egy másolatot.</li>
+<li>A HTTPS védi a kapcsolatot. Az eszközkulcsokkal végzett további titkosítás csak az adatok egy részét fedi le. Az elismerések vagy válaszok szövege e védelem nélkül is továbbítható, ha nincs megfelelő kulcs vagy sikertelen a titkosítás. Lásd a 3.2. szakaszt.</li>
 <li><strong>Szállítási biztonság</strong> — minden hálózati hívás HTTPS / TLS 1.2+ protokollt használ.</li>
-<li><strong>Adatminimalizálás</strong> — csak azt gyűjtjük, ami a felsorolt célokhoz szükséges.</li>
-<li><strong>Biztonsági mentések</strong> — bejegyzései alapértelmezés szerint nem kerülnek biztonsági mentésre a Mote infrastruktúrájába. Ha bejelentkezik, és jogosult Prémium előfizetéssel rendelkezik, opcionálisan engedélyezheti a titkosított felhő-biztonsági mentést (lásd a 3.9. szakaszt); az alkalmazás feltöltés előtt titkosítja a biztonsági mentést az eszközén, és a Mote nem tudja elolvasni annak tartalmát. Az opcionális rendszer szintű biztonsági mentések (iCloud Backup iOS-en, Auto Backup Androidon) ettől függetlenül teljes mértékben az Ön ellenőrzése alatt maradnak.</li>
+<li><strong>Biztonsági mentések</strong> — A titkosított felhőmentés tartalmazhatja a párosítás helyreállításához szükséges adatokat, a megjelenített nevet, kulcsanyagot és alkalmazástartalmat. Apple- vagy Google-jelszót nem tartalmaz. Az új feltöltés felülírja a Mote-fiók aktuális mentését.</li>
 </ul>
 <p>Egyetlen rendszer sem 100%-ban biztonságos; kérjük, tartsa naprakészen eszközét és használjon erős eszközzárakat.</p>
 <h2>13. Alkalmazáskövetési átláthatóság (iOS) és hirdetési azonosító</h2>

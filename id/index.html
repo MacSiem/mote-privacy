@@ -72,23 +72,18 @@
 <h1>Kebijakan Privasi — Mote</h1>
 <p>Terakhir diperbarui: 2026-12-02 · Tanggal berlaku: 2026-05-06</p>
 <h2>1. Siapa kami</h2>
-<p><strong>Mote</strong> adalah aplikasi seluler untuk pasangan yang membantu berbagi momen apresiasi sehari-hari antar mitra. Privasi adalah fondasi produk ini: data <strong>dienkripsi ujung ke ujung</strong>, aplikasi ini <strong>mengutamakan offline</strong>, dan sebagian besar konten tidak pernah meninggalkan perangkat Anda dalam bentuk yang dapat dibaca oleh siapa pun selain Anda dan pasangan Anda.</p>
+<p><strong>Mote</strong> adalah aplikasi bagi pasangan untuk saling menyampaikan apresiasi. Sebagian fitur berjalan di perangkat. Pemasangan, transfer, dan pencadangan opsional menggunakan layanan daring.</p>
 <p><strong>Pengontrol data:</strong> Maciej Siemiński — pengembang Mote. <strong>Kontak:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Untuk versi aplikasi yang didistribusikan melalui Google Play, pengendali data adalah LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>Kebijakan Privasi ini menjelaskan data pribadi apa yang Mote proses, bagaimana, mengapa, dan hak-hak apa yang Anda miliki.</p>
 <h2>2. Ringkasan bahasa sederhana</h2>
-<p>Kami tidak menyimpan konten entri Anda di server kami. Pesan, foto, check-in suasana hati, dan tag Anda dienkripsi di perangkat Anda dan, saat disinkronkan dengan pasangan Anda, dienkripsi ujung ke ujung saat transit. Mote dapat digunakan sepenuhnya tanpa membuat akun; masuk dengan Apple atau Google bersifat opsional dan memungkinkan sinkronisasi hak Premium serta pemulihan cadangan cloud terenkripsi di seluruh perangkat Anda — kami tidak pernah menerima konten cadangan cloud Anda dalam bentuk tidak terenkripsi. Kami menggunakan Unity Ads untuk iklan banner yang tidak mengganggu di layar tambahan dan penagihan Apple/Google untuk memproses pembelian dalam aplikasi. Sentry hanya digunakan ketika secara eksplisit diaktifkan dalam build untuk melaporkan kerusakan. Anda memiliki hak GDPR penuh termasuk akses, penghapusan, dan portabilitas — sebagian besar dapat dilaksanakan langsung di aplikasi.</p>
+<p>Mote menyimpan data di perangkat dan mengirim sebagian data ke layanan pemasangan dan pasangan Anda. Enkripsi tambahan tidak mencakup semua metadata atau teks. Masuk dan pencadangan cloud bersifat opsional. Kami menggunakan Unity Ads, pembayaran Apple atau Google, serta Sentry jika diaktifkan. Hak Anda dijelaskan di bagian 9.</p>
 <h2>3. Data yang kami proses</h2>
-<h3>3.1 Data khusus lokal</h3>
-<p>Entri, pesan, tag, check-in suasana hati, foto, yang Anda tambahkan disimpan <strong>secara lokal di perangkat Anda</strong> dalam bentuk terenkripsi (MMKV dengan kunci turunan perangkat yang disimpan di Apple Keychain / Android Keystore). Saat disinkronkan dengan perangkat pasangan Anda yang terpasang, konten dienkripsi <strong>ujung ke ujung</strong> menggunakan kunci <code>tweetnacl</code> yang dibuat di setiap perangkat — pengembang Mote tidak dapat membaca entri Anda.</p>
+<h3>3.1 Data di perangkat Anda</h3>
+<p>Sebagian data tersimpan di basis data MMKV terenkripsi. Kunci acak disimpan di penyimpanan aman sistem. Ekspor menghasilkan file yang bisa dibaca. Sistem dan aplikasi penerima dapat menyimpan salinannya.</p>
 <h3>3.2 Relai pemasangan (Cloudflare)</h3>
-<p>Untuk memasangkan dua perangkat, Mote menggunakan kode undangan 6 karakter atau kode QR. Relai pemasangan berjalan pada Cloudflare Worker + Durable Object (didukung SQLite) yang di-host oleh Cloudflare. Relai ini:</p>
-<ul>
-<li>menyimpan pesan jabat tangan sementara yang terenkripsi selama paling lama 24 jam,</li>
-<li>menangani pengiriman pesan terenkripsi E2E secara real-time antar perangkat yang terpasang (relai tidak pernah melihat teks biasa),</li>
-<li>tidak menyimpan identitas pengguna, tidak ada email, tidak ada nomor telepon, tidak ada analitik.</li>
-</ul>
-<p>Ketika dua perangkat dipasangkan, mereka dihubungkan oleh pengidentifikasi opak acak yang tidak mengidentifikasi seseorang.</p>
+<p>Mote memasangkan perangkat dengan kode undangan enam karakter atau kode QR. Layanan Cloudflare Worker dan Durable Object memproses undangan, nama tampilan, pengenal acak, dan metadata lain. Nama tersebut dapat berupa nama samaran. Metadata terkait dapat berhubungan dengan seseorang. Orang yang dipasangkan dapat melihat nama tampilan.</p>
+<p>Sinkronisasi menggunakan HTTPS. Layanan dapat membaca nama tampilan, pengenal, suasana hati, waktu, jenis, reaksi, dan metadata lain. Mote mengenkripsi teks apresiasi dan balasan sebelum mengirimnya jika kunci yang sesuai tersedia. Jika kunci tidak ada atau enkripsi gagal, teks dapat dikirim tanpa perlindungan tambahan tersebut. Penyedia infrastruktur dapat memproses data koneksi. Log dan masa penyimpanannya bergantung pada pengaturan dan kebijakan mereka.</p>
 <h3>3.3 Data diagnostik (Sentry)</h3>
 <p>Mote mengintegrasikan Sentry (sentry.io) untuk pelaporan kerusakan dan kesalahan. Sentry mengumpulkan:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Setiap izin diminta secara kontekstual. Anda dapat menolak izin apa pun dan tetap menggunakan fitur inti (jika berlaku).</p>
 <h3>3.7 Apa yang TIDAK kami kumpulkan</h3>
 <ul>
-<li>Nama, nomor telepon, atau alamat Anda — tidak diperlukan akun untuk penggunaan inti. Jika Anda memilih untuk masuk dengan Apple atau Google, penyedia dapat membagikan alamat email kepada kami; lihat bagian 3.8.</li>
+<li>Nomor telepon dan alamat pos untuk penggunaan dasar. Pemasangan menggunakan nama tampilan. Masuk secara opsional dijelaskan di bagian 3.8.</li>
 <li>Daftar kontak, kalender, SMS, log panggilan.</li>
 <li>Lokasi yang tepat.</li>
 <li>Riwayat penjelajahan di luar aplikasi.</li>
 <li>Data biometrik (Face ID / Touch ID hanya digunakan sebagai kunci tingkat sistem dan tidak pernah meninggalkan perangkat Anda).</li>
-<li>Data kesehatan atau kartu pembayaran.</li>
+<li>Data kartu pembayaran. Catatan suasana hati dapat mengungkapkan informasi sensitif.</li>
 </ul>
 <h3>3.8 Akun dan masuk opsional (Apple / Google)</h3>
-<p>Mote dapat digunakan tanpa membuat akun atau masuk. Pemasangan dan alur apresiasi inti tetap tersedia secara anonim. Masuk bersifat opsional dan digunakan untuk sinkronisasi hak Premium serta pemulihan cadangan cloud terenkripsi di berbagai perangkat.</p>
+<p>Mote dapat digunakan tanpa akun, termasuk untuk pemasangan dan fitur dasar. Masuk secara opsional dapat menyinkronkan akses Premium dan memulihkan cadangan cloud terenkripsi di perangkat lain.</p>
 <p>Saat Anda memilih untuk Masuk dengan Apple atau Masuk dengan Google:</p>
 <ul>
 <li>Apple atau Google mengautentikasi Anda dan mengirimkan token identitas ke Mote;</li>
 <li>layanan Mote memverifikasi token tersebut dan membuat ID pengguna internal;</li>
-<li>penyedia dapat memberikan alamat email Anda. Dengan Apple, ini bisa berupa alamat private relay Apple jika Anda memilih Sembunyikan Email Saya;</li>
+<li>Penyedia dapat memberikan alamat email. Token Google dapat memuat informasi profil seperti nama. Apple dapat memberikan alamat Private Relay.</li>
 <li>Mote mengembalikan JWT sesi yang ditandatangani. Aplikasi menyimpan token tersebut di penyimpanan aman sistem operasi dan hanya menggunakannya untuk permintaan Mote yang terautentikasi.</li>
 </ul>
 <p>JWT sesi berlaku selama 30 hari dan dapat diperbarui selama tujuh hari terakhirnya. Keluar (sign out) menghapus sesi yang tersimpan di perangkat. Keluar tidak menghapus rekaman akun sisi server atau cadangan cloud terenkripsi.</p>
 <p>Mote tidak menerima kata sandi Apple atau Google Anda.</p>
 <h3>3.9 Cadangan cloud terenkripsi (Premium)</h3>
 <p>Cadangan cloud bersifat opsional dan memerlukan hak Premium yang memenuhi syarat, status masuk, pemasangan, dan frasa pemulihan yang telah dikonfirmasi. Sebelum diunggah, aplikasi mengenkripsi cadangan di perangkat menggunakan kunci yang diturunkan dari frasa pemulihan. Layanan menerima ciphertext yang terkait dengan ID pengguna internal Mote; layanan tidak menerima frasa pemulihan atau cadangan teks biasa.</p>
-<p>Cadangan cloud terenkripsi dapat berisi materi pemulihan pemasangan yang diperlukan untuk memulihkan pasangan, nama tampilan yang digunakan di dalam Mote, dan materi kunci terenkripsi. Cadangan ini tidak berisi kata sandi Apple atau Google Anda. Unggahan baru akan menggantikan cadangan terkini untuk akun Mote tersebut.</p>
+<p>Cadangan cloud terenkripsi dapat memuat data untuk memulihkan pemasangan, nama tampilan, materi kunci, dan isi aplikasi. Cadangan tidak memuat kata sandi Apple atau Google. Unggahan baru menggantikan cadangan saat ini untuk akun Mote.</p>
 <p>Simpan frasa pemulihan dengan aman. Cadangan cloud terenkripsi tidak dapat dipulihkan tanpanya.</p>
 <h3>3.10 Keluar vs. penghapusan akun</h3>
 <p>JWT sesi lokal kedaluwarsa setelah 30 hari kecuali diperbarui, dan dihapus dari perangkat saat Anda keluar. Tautan penyedia, rekaman pengguna internal, rekaman hak, dan cadangan cloud terenkripsi saat ini tetap disimpan sampai Anda menggunakan <strong>Hapus akun</strong> atau meminta dukungan untuk menghapusnya.</p>
@@ -151,13 +146,14 @@
 <p><strong>Hapus akun</strong>, saat digunakan dalam keadaan online, mengirimkan permintaan penghapusan yang terautentikasi ke layanan Mote, lalu membersihkan akun lokal, materi enkripsi, dan data aplikasi. Jika perangkat sedang offline atau permintaan tidak dapat dikonfirmasi, hubungi <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> untuk mengonfirmasi penghapusan sisi server.</p>
 <p>Menghapus instalasi aplikasi menghapus data lokal aplikasi sesuai cara kerja sistem operasi, tetapi tidak dengan sendirinya menjamin penghapusan akun server yang sedang masuk atau cadangan terenkripsi.</p>
 <h3 id="remote-notifications">3.11 Notifikasi dan pembaruan</h3>
+<p>Notifikasi push dapat memuat nama tampilan dan dapat muncul di perangkat penerima.</p>
 <p>Pengingat dijadwalkan pada perangkat. Untuk notifikasi dari pasangan yang terhubung, Mote mengirim token push Expo, pengenal pasangan dan pengguna, serta bahasa ke layanan pemasangan. Expo dan Apple (APNs) atau Google (FCM) mengirimkan notifikasi. Pada versi dengan sakelar pembaruan, notifikasi pembaruan dapat diaktifkan atau dinonaktifkan secara terpisah di Pengaturan.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Jika layanan versi dikonfigurasi, Mote dapat mengirim pengenal instalasi acak yang tetap, platform, versi aplikasi, build, dan kanal rilis ke layanan, terlepas dari izin notifikasi. Catatan statistik versi disimpan selama 120 hari setelah laporan terakhir yang diterima; setiap laporan yang diterima memperbarui jangka waktu tersebut.</p>
 <h2>4. Mengapa kami memproses data ini (tujuan)</h2>
 <ul>
 <li><strong>Menjalankan aplikasi di perangkat Anda</strong> — penyimpanan lokal dan (jika ada) enkripsi memungkinkan data Anda bertahan antar sesi.</li>
-<li><strong>Sinkronisasi dengan pasangan Anda</strong> — relai pemasangan memungkinkan pengiriman konten terenkripsi E2E secara real-time.</li>
+<li><strong>Sinkronisasi dengan pasangan Anda</strong> — Layanan pemasangan meneruskan data dan metadata untuk fitur yang dipilih. Batas enkripsi dijelaskan di bagian 3.2 dan 12.</li>
 <li><strong>Meningkatkan stabilitas</strong> — diagnostik Sentry membantu memperbaiki kerusakan yang memengaruhi penggunaan Anda.</li>
 <li><strong>Mempertahankan tingkatan gratis</strong> — Unity Ads menampilkan iklan yang tidak mengganggu untuk mendanai pengguna yang tidak membeli premium.</li>
 <li><strong>Memproses pembelian</strong> — penagihan Apple / Google memenuhi hak premium yang Anda pilih untuk dibeli.</li>
@@ -173,13 +169,15 @@
 <li><strong>Kewajiban hukum</strong> (GDPR Art. 6(1)(c)) — hanya ketika kami harus menanggapi permintaan yang sah dari pihak berwenang.</li>
 </ul>
 <h2>6. Penerima (dengan siapa kami berbagi data)</h2>
-<p>Kami <strong>tidak menjual</strong> data pribadi. Kategori penerima terbatas pada penyedia yang sangat diperlukan untuk menjalankan aplikasi:</p>
+<p>Kami <strong>tidak menjual</strong> data pribadi.</p>
 <table>
 <thead><tr><th>Penerima</th><th>Tujuan</th><th>Kategori data</th><th>Kebijakan privasi</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Relai pemasangan; layanan akun/sesi opsional; sinkronisasi hak; penyimpanan cadangan cloud terenkripsi</td><td>ID pasangan acak, blob terenkripsi, pengidentifikasi sesi, ciphertext cadangan terenkripsi (hanya jika Anda masuk dan menggunakan cadangan cloud)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Relai pemasangan; layanan akun/sesi opsional; sinkronisasi hak; penyimpanan cadangan cloud terenkripsi</td><td>Nama tampilan, suasana hati, pengenal, metadata, dan isi yang dikirim (sebagian terenkripsi), serta pengenal sesi dan cadangan terenkripsi jika digunakan</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Pengiriman notifikasi push</td><td>Token push dan isi notifikasi yang dapat memuat nama tampilan</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Pengiriman notifikasi push</td><td>Pengenal pengiriman dan isi notifikasi yang dapat memuat nama tampilan</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autentikasi akun opsional</td><td>Token identitas, alamat email (dapat berupa alamat private relay Apple)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Autentikasi akun opsional</td><td>Token identitas, alamat email</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Autentikasi akun opsional</td><td>Token identitas, alamat email, serta nama profil jika tercantum dalam token.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Menayangkan iklan</td><td>ID Iklan, metrik perangkat &amp; iklan</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Pelaporan kerusakan</td><td>Jejak tumpukan, metadata perangkat</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Pemrosesan pembelian dalam aplikasi di iOS</td><td>Token pembelian, hak tingkat akun</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Data</th><th>Tempat data berada</th><th>Berapa lama</th></tr></thead>
 <tbody>
-<tr><td>Data dalam aplikasi Anda</td><td>Hanya perangkat Anda (terenkripsi)</td><td>Sampai Anda menghapusnya, menghapus instalasi aplikasi, atau menghapus data aplikasi</td></tr>
-<tr><td>Blob jabat tangan pasangan</td><td>Relai Cloudflare (terenkripsi)</td><td>Hingga 24 jam, kemudian kedaluwarsa secara otomatis</td></tr>
-<tr><td>Pesan E2E real-time</td><td>Relai Cloudflare (terenkripsi)</td><td>Disimpan hanya sampai dikirim ke perangkat yang terpasang, lalu dihapus</td></tr>
-<tr><td>ID pasangan acak</td><td>Kedua perangkat + relai</td><td>Sampai Anda membatalkan pemasangan atau menghapus data aplikasi</td></tr>
+<tr><td>Data aplikasi dan hasil ekspor</td><td>Perangkat dan tujuan ekspor yang dipilih</td><td>Sampai dihapus sesuai aturan sistem dan penerima. Salinan terpisah dapat tetap tersimpan.</td></tr>
+<tr><td>Pemasangan tertunda</td><td>Layanan pemasangan Cloudflare</td><td>Kedaluwarsa setelah sekitar 10 menit.</td></tr>
+<tr><td>Data dan metadata tersinkron, termasuk pengenal dan nama</td><td>Layanan pemasangan dan perangkat penerima</td><td>Catatan pasangan kedaluwarsa setelah 365 hari tidak aktif. Aktivitas memperbarui jangka waktu. Salinan penerima, cadangan, dan log penyedia tidak otomatis terhapus.</td></tr>
 <tr><td>ID Iklan</td><td>Sistem Unity Ads</td><td>Sesuai kebijakan retensi Unity</td></tr>
 <tr><td>Data kerusakan Sentry</td><td>Sistem Sentry</td><td>Dalam paket Sentry Mote saat ini, peristiwa kesalahan disimpan selama 30 hari; penyimpanan data lain bergantung pada konfigurasi</td></tr>
 <tr><td>Token pembelian IAP / tanda terima</td><td>Perangkat Anda + Apple / Google</td><td>Sampai Anda menghapus instalasi; Apple / Google menyimpan catatan transaksi sesuai kebijakan mereka sendiri</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Hak akses (GDPR Art. 15)</strong> — konfirmasi apakah kami memproses data Anda dan salinannya. Sebagian besar data Anda sudah ada di perangkat Anda; ekspor dari aplikasi atau hubungi kami untuk sisanya.</li>
 <li><strong>Hak untuk perbaikan (GDPR Art. 16)</strong> — memperbaiki data yang tidak akurat. Edit data langsung di aplikasi.</li>
-<li><strong>Hak untuk penghapusan / "hak untuk dilupakan" (GDPR Art. 17)</strong> — hapus data lokal melalui Pengaturan → "Hapus semua data", atau dengan menghapus instalasi aplikasi. Data relai pasangan kedaluwarsa secara otomatis. Jika Anda memiliki akun opsional (masuk dengan Apple atau Google), gunakan Pengaturan → "Hapus akun" untuk menghapus tautan penyedia, rekaman akun internal, rekaman hak, dan cadangan cloud terenkripsi dari server kami serta data lokal — ini berbeda dari "Keluar", yang hanya menghapus sesi lokal. Jika permintaan penghapusan tidak dapat dikonfirmasi saat offline, hubungi <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> untuk mengonfirmasi penghapusan sisi server.</li>
+<li><strong>Hak untuk penghapusan / "hak untuk dilupakan" (GDPR Art. 17)</strong> — Hapus data lokal melalui pengaturan atau dengan menghapus aplikasi. Salinan di server atau pada penerima mungkin tetap ada. Lihat masa penyimpanan di bagian 8. Gunakan “Hapus akun” saat daring untuk menghapus akun opsional beserta cadangannya. Jika penghapusan belum terkonfirmasi, hubungi <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>Hak untuk membatasi pemrosesan (GDPR Art. 18)</strong> — meminta penghentian sementara; hubungi kami.</li>
 <li><strong>Hak atas portabilitas data (GDPR Art. 20)</strong> — Pengaturan → "Ekspor data" menghasilkan bundel JSON / Markdown.</li>
 <li><strong>Hak untuk keberatan (GDPR Art. 21)</strong> — keberatan terhadap pemrosesan berdasarkan kepentingan sah, terutama iklan bergaya profil. Nonaktifkan iklan personalisasi di pengaturan aplikasi atau melalui kontrol sistem.</li>
@@ -230,11 +227,10 @@
 <p>Tanda "Designed for Families" / "Ages 5+" Apple / Google <strong>tidak</strong> diatur pada Mote — aplikasi ini dinilai untuk audiens umum 13+.</p>
 <h2>12. Keamanan</h2>
 <ul>
-<li><strong>Enkripsi lokal saat diam</strong> — entri disimpan di MMKV dengan kunci turunan perangkat yang disimpan di Apple Keychain (iOS) / Android Keystore (Android). Kunci tidak pernah meninggalkan perangkat Anda.</li>
-<li><strong>Enkripsi ujung ke ujung saat transit</strong> — pesan pasangan-ke-pasangan menggunakan <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305). Setiap perangkat menghasilkan pasangan kuncinya sendiri; kunci privat tidak pernah meninggalkan perangkat.</li>
+<li>Sebagian data tersimpan di basis data MMKV terenkripsi. Kunci acak disimpan di penyimpanan aman sistem. Ekspor menghasilkan file yang bisa dibaca. Sistem dan aplikasi penerima dapat menyimpan salinannya.</li>
+<li>HTTPS melindungi koneksi. Enkripsi tambahan dengan kunci perangkat hanya mencakup sebagian data. Teks apresiasi atau balasan dapat dikirim tanpa perlindungan ini jika kunci yang sesuai tidak tersedia atau enkripsi gagal. Lihat bagian 3.2.</li>
 <li><strong>Keamanan transportasi</strong> — semua panggilan jaringan menggunakan HTTPS / TLS 1.2+.</li>
-<li><strong>Minimisasi</strong> — kami hanya mengumpulkan apa yang diperlukan untuk tujuan yang tercantum.</li>
-<li><strong>Cadangan</strong> — entri Anda secara default tidak dicadangkan ke infrastruktur Mote. Jika Anda masuk dan memiliki hak Premium yang memenuhi syarat, Anda dapat secara opsional mengaktifkan cadangan cloud terenkripsi (lihat bagian 3.9); aplikasi mengenkripsi cadangan di perangkat Anda sebelum diunggah, dan Mote tidak dapat membaca isinya. Cadangan tingkat sistem opsional (iCloud Backup di iOS, Auto Backup di Android) tetap sepenuhnya berada di bawah kendali Anda terlepas dari hal ini.</li>
+<li><strong>Cadangan</strong> — Cadangan cloud terenkripsi dapat memuat data untuk memulihkan pemasangan, nama tampilan, materi kunci, dan isi aplikasi. Cadangan tidak memuat kata sandi Apple atau Google. Unggahan baru menggantikan cadangan saat ini untuk akun Mote.</li>
 </ul>
 <p>Tidak ada sistem yang 100% aman; harap perbarui perangkat Anda dan gunakan kunci perangkat yang kuat.</p>
 <h2>13. App Tracking Transparency (iOS) dan ID Iklan</h2>

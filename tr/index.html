@@ -72,23 +72,18 @@
 <h1>Gizlilik Politikası — Mote</h1>
 <p>Son güncelleme: 2026-12-02 · Yürürlük tarihi: 2026-05-06</p>
 <h2>1. Kim olduğumuz</h2>
-<p><strong>Mote</strong>, çiftler için, partnerler arasında günlük takdir anlarını paylaşmaya yardımcı olan bir mobil uygulamadır. Gizlilik, ürünün temelidir: veriler <strong>uçtan uca şifrelidir</strong>, uygulama <strong>öncelikle çevrimdışı çalışır</strong> ve içeriğin çoğu, sizin ve partneriniz dışında hiç kimse tarafından okunabilir bir biçimde cihazınızdan asla ayrılmaz.</p>
+<p><strong>Mote</strong> çiftlerin birbirlerine takdirlerini iletebildiği bir uygulamadır. Bazı özellikler cihazda çalışır. Eşleştirme, aktarım ve isteğe bağlı yedekleme çevrimiçi hizmetleri kullanır.</p>
 <p><strong>Veri sorumlusu:</strong> Maciej Siemiński — Mote'un geliştiricisi. <strong>İletişim:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>Google Play aracılığıyla dağıtılan uygulama sürümü için veri denetleyicisi LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska'dır.</p>
 <p>Bu Gizlilik Politikası, Mote'un hangi kişisel verileri, nasıl, neden işlediğini ve sizin hangi haklara sahip olduğunuzu açıklamaktadır.</p>
 <h2>2. Basit dille özet</h2>
-<p>Girdilerinizin içeriğini sunucularımızda saklamıyoruz. Mesajlarınız, fotoğraflarınız, ruh hali kontrol girişleriniz ve etiketleriniz cihazınızda şifrelenir ve partnerinizle senkronize edildiğinde, aktarım sırasında uçtan uca şifrelenir. Mote, hesap oluşturmadan tamamen kullanılabilir; Apple veya Google ile oturum açmak isteğe bağlıdır ve Premium yetkilendirme senkronizasyonu ile cihazlarınız arasında şifreli bulut yedeği kurtarmayı etkinleştirir — bulut yedeğinizin içeriğini asla şifresi çözülmüş olarak almayız. Yardımcı ekranlarda rahatsız edici olmayan banner reklamlar için Unity Ads'u ve uygulama içi satın alımları işlemek için Apple/Google faturalandırmasını kullanırız. Sentry, yalnızca çökmeleri bildirmek üzere bir derlemede açıkça etkinleştirildiğinde kullanılır. Erişim, silme ve taşınabilirlik dahil tüm GDPR haklarına sahipsiniz — çoğu doğrudan uygulama içinde kullanılabilir.</p>
+<p>Mote verileri cihazda saklar ve bazı verileri eşleştirme hizmetine ve diğer kişiye iletir. Ek şifreleme tüm üst verileri ve metinleri kapsamaz. Oturum açma ve bulut yedekleme isteğe bağlıdır. Unity Ads, Apple veya Google ödeme hizmetleri ve etkinleştirildiğinde Sentry kullanılır. Haklarınız 9. bölümde açıklanır.</p>
 <h2>3. İşlediğimiz veriler</h2>
-<h3>3.1 Yalnızca yerel veriler</h3>
-<p>Eklediğiniz girdiler, mesajlar, etiketler, ruh hali kontrol girişleri, fotoğraflar, <strong>yerel olarak cihazınızda</strong> şifreli biçimde (Apple Keychain / Android Keystore'da tutulan, cihazdan türetilmiş bir anahtarla MMKV) saklanır. Eşleşmiş partnerinizin cihazıyla senkronize edildiğinde, içerik her cihazda oluşturulan <code>tweetnacl</code> anahtarları kullanılarak <strong>uçtan uca şifrelenir</strong> — Mote'un geliştiricisi girdilerinizi okuyamaz.</p>
+<h3>3.1 Cihazınızdaki veriler</h3>
+<p>Bazı veriler şifreli bir MMKV veritabanındadır. Rastgele anahtar, sistemin güvenli depolama alanındadır. Dışa aktarma okunabilir bir dosya oluşturur. Sistem ve alıcı uygulama bir kopyasını tutabilir.</p>
 <h3>3.2 Eşleştirme rölesi (Cloudflare)</h3>
-<p>İki cihazı eşleştirmek için Mote, 6 karakterli bir davet kodu veya QR kodu kullanır. Eşleştirme rölesi, Cloudflare tarafından barındırılan bir Cloudflare Worker + Durable Object (SQLite destekli) üzerinde çalışır. Röle:</p>
-<ul>
-<li>en fazla 24 saat boyunca geçici, şifrelenmiş bir el sıkışma mesajını tutar,</li>
-<li>eşleşmiş cihazlar arasında gerçek zamanlı uçtan uca şifrelenmiş mesaj teslimini yönetir (röle hiçbir zaman düz metin görmez),</li>
-<li>hiçbir kullanıcı kimliği, e-posta, telefon numarası, analitik verisi saklamaz.</li>
-</ul>
-<p>İki cihaz eşleştirildiğinde, bir kişiyi tanımlamayan rastgele, opak bir tanımlayıcı ile birbirine bağlanır.</p>
+<p>Mote cihazları altı karakterli davet kodu veya QR kodu ile eşleştirir. Cloudflare Worker ve Durable Object hizmeti daveti, görünen adı, rastgele tanımlayıcıları ve diğer üst verileri işler. Ad bir takma ad olabilir. İlgili üst veriler bir kişiyle bağlantılı olabilir. Eşleştiğiniz kişi görünen adı görebilir.</p>
+<p>Eşitleme HTTPS üzerinden yapılır. Hizmet görünen adları, tanımlayıcıları, ruh hâli kayıtlarını, zamanları, türleri, tepkileri ve diğer üst verileri okuyabilir. Mote, uygun anahtar varsa takdir ve yanıt metnini göndermeden önce şifreler. Anahtar yoksa veya şifreleme başarısız olursa metin bu ek koruma olmadan gönderilebilir. Altyapı sağlayıcıları bağlantı verilerini işleyebilir. Günlükler ve saklama süreleri ayarlarına ve politikalarına bağlıdır.</p>
 <h3>3.3 Tanı verileri (Sentry)</h3>
 <p>Mote, çökme ve hata raporlaması için Sentry (sentry.io) ile entegre edilmiştir. Sentry şunları toplar:</p>
 <ul>
@@ -123,27 +118,27 @@
 <p>Her izin durumsal olarak istenir. Herhangi bir izni reddedebilir ve yine de temel özellikleri kullanabilirsiniz (uygulanabildiği yerlerde).</p>
 <h3>3.7 Toplamadığımız veriler</h3>
 <ul>
-<li>Adınızı, telefon numaranızı veya adresinizi — temel kullanım için hesap gerekmez. Apple veya Google ile oturum açmayı seçerseniz, sağlayıcı bizimle bir e-posta adresi paylaşabilir; bkz. bölüm 3.8.</li>
+<li>Temel kullanımda telefon numarası ve posta adresi. Eşleştirmede görünen ad kullanılır. İsteğe bağlı oturum açma için 3.8. bölüme bakın.</li>
 <li>Kişi listesi, takvim, SMS, arama kayıtları.</li>
 <li>Hassas konum.</li>
 <li>Uygulama dışındaki göz atma geçmişi.</li>
 <li>Biyometrik veriler (Face ID / Touch ID yalnızca sistem düzeyinde bir kilit olarak kullanılır ve cihazınızdan asla ayrılmaz).</li>
-<li>Sağlık veya ödeme kartı verileri.</li>
+<li>Ödeme kartı bilgileri. Ruh hâli kayıtları hassas bilgileri açığa çıkarabilir.</li>
 </ul>
 <h3>3.8 İsteğe bağlı hesap ve oturum açma (Apple / Google)</h3>
-<p>Mote, hesap oluşturmadan veya oturum açmadan kullanılabilir. Eşleştirme ve temel takdir akışı anonim olarak kullanılabilir durumda kalır. Oturum açma isteğe bağlıdır ve Premium yetkilendirme senkronizasyonu ile cihazlar arasında şifreli bulut yedeği kurtarma için kullanılır.</p>
+<p>Mote, eşleştirme ve temel işlevler dâhil olmak üzere, hesap olmadan kullanılabilir. İsteğe bağlı oturum açma, Premium erişimini eşitler ve şifreli bulut yedeğini başka cihazlarda geri yüklemeye olanak verir.</p>
 <p>Apple ile Oturum Aç veya Google ile Oturum Aç'ı seçtiğinizde:</p>
 <ul>
 <li>Apple veya Google sizi kimlik doğrulamasından geçirir ve Mote'a bir kimlik jetonu gönderir;</li>
 <li>Mote hizmeti bu jetonu doğrular ve dahili bir kullanıcı kimliği oluşturur;</li>
-<li>sağlayıcı e-posta adresinizi sağlayabilir. Apple ile bu, Hide My Email'i seçtiyseniz bir Apple private-relay adresi olabilir;</li>
+<li>Sağlayıcı e-posta adresinizi verebilir. Google belirteci ad gibi profil bilgilerini içerebilir. Apple, bir Private Relay adresi verebilir.</li>
 <li>Mote imzalı bir oturum JWT'si döndürür. Uygulama, jetonu işletim sisteminin güvenli deposunda saklar ve yalnızca kimliği doğrulanmış Mote istekleri için kullanır.</li>
 </ul>
 <p>Oturum JWT'si 30 gün geçerlidir ve son yedi günü içinde yenilenebilir. Oturumu kapatmak, cihazda depolanan oturumu kaldırır. Oturumu kapatmak, sunucu tarafındaki hesap kaydını veya şifreli bulut yedeğini silmez.</p>
 <p>Mote, Apple veya Google şifrenizi almaz.</p>
 <h3>3.9 Şifreli bulut yedeği (Premium)</h3>
 <p>Bulut yedeği isteğe bağlıdır ve uygun bir Premium yetkilendirme, oturum açma, eşleştirme ve onaylanmış bir kurtarma cümlesi gerektirir. Yüklemeden önce, uygulama yedeği cihazda kurtarma cümlesinden türetilen bir anahtar kullanarak şifreler. Hizmet, dahili Mote kullanıcı kimliğiyle ilişkilendirilmiş şifreli metni alır; kurtarma cümlesini veya düz metin yedeği almaz.</p>
-<p>Şifreli bulut yedeği, çifti geri yüklemek için gereken eşleştirme kurtarma materyalini, Mote içinde kullanılan görünen adı ve şifreli anahtar materyalini içerebilir. Apple veya Google şifrenizi içermez. Yeni bir yükleme, o Mote hesabı için mevcut yedeğin yerini alır.</p>
+<p>Şifreli bulut yedeği eşleştirmeyi geri yüklemek için gereken verileri, görünen adı, anahtar malzemesini ve uygulama içeriğini barındırabilir. Apple veya Google parolanızı içermez. Yeni yükleme Mote hesabının mevcut yedeğinin yerini alır.</p>
 <p>Kurtarma cümlesini güvenli tutun. Şifreli bulut yedeği onsuz geri yüklenemez.</p>
 <h3>3.10 Oturumu kapatma ile hesap silme karşılaştırması</h3>
 <p>Yerel oturum JWT'si, yenilenmedikçe 30 gün sonra sona erer ve oturumu kapattığınızda cihazdan kaldırılır. Sağlayıcı bağlantısı, dahili kullanıcı kaydı, yetkilendirme kaydı ve mevcut şifreli bulut yedeği, siz <strong>Hesabı sil</strong>'i kullanana veya destekten silmelerini isteyene kadar saklanır.</p>
@@ -151,13 +146,14 @@
 <p>Çevrimiçiyken kullanılan <strong>Hesabı sil</strong>, Mote hizmetine kimliği doğrulanmış bir silme isteği gönderir ve ardından yerel hesabı, şifreleme materyalini ve uygulama verilerini temizler. Cihaz çevrimdışıysa veya istek onaylanamadıysa, sunucu tarafı silme işlemini onaylamak için <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> adresiyle iletişime geçin.</p>
 <p>Uygulamayı kaldırmak, işletim sistemine göre uygulama yerel verilerini kaldırır, ancak tek başına oturum açılmış bir sunucu hesabının veya şifreli yedeğin silinmesini garanti etmez.</p>
 <h3 id="remote-notifications">3.11 Bildirimler ve güncellemeler</h3>
+<p>Anlık bildirim görünen adı içerebilir ve alıcının cihazında görüntülenebilir.</p>
 <p>Hatırlatıcılar cihazda zamanlanır. Mote, eşleştirilen kişiden bildirim almak için eşleştirme hizmetine bir Expo bildirim belirteci, çift ve kullanıcı tanımlayıcıları ile dil bilgisini gönderir. Bildirimleri Expo ve Apple (APNs) veya Google (FCM) iletir. Güncelleme bildirimleri için ayrı bir seçenek sunan sürümlerde bu bildirimleri ayarlardan açabilir veya kapatabilirsiniz.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Sürüm hizmeti yapılandırıldığında Mote, bildirim izninden bağımsız olarak kalıcı rastgele kurulum tanımlayıcısını, platformu, uygulama sürümünü, derlemeyi ve yayın kanalını hizmete gönderebilir. Sürüm istatistiği kaydı, kabul edilen son bildirimden sonra 120 gün saklanır; kabul edilen her bildirim bu süreyi yeniler.</p>
 <h2>4. Bu verileri neden işliyoruz (amaçlar)</h2>
 <ul>
 <li><strong>Uygulamayı cihazınızda çalıştırmak</strong> — yerel depolama ve (varsa) şifreleme, verilerinizin oturumlar arasında kalıcı olmasını sağlar.</li>
-<li><strong>Partnerinizle senkronize olmak</strong> — eşleştirme rölesi, şifreli içeriğinizin gerçek zamanlı E2E teslimini sağlar.</li>
+<li><strong>Partnerinizle senkronize olmak</strong> — Eşleştirme hizmeti seçilen işlev için verileri ve üst verileri iletir. Şifrelemenin sınırları 3.2 ve 12. bölümlerde açıklanır.</li>
 <li><strong>Stabiliteyi iyileştirmek</strong> — Sentry tanıları, kullanımınızı etkileyen çökmeleri düzeltmeye yardımcı olur.</li>
 <li><strong>Ücretsiz katmanı sürdürmek</strong> — Unity Ads, premium satın almayan kullanıcıları finanse etmek için rahatsız edici olmayan reklamlar sunar.</li>
 <li><strong>Satın alımları işlemek</strong> — Apple / Google faturalandırması, satın almayı seçtiğiniz premium yetkilendirmeleri yerine getirir.</li>
@@ -173,13 +169,15 @@
 <li><strong>Yasal yükümlülük</strong> (GDPR Art. 6(1)(c)) — yalnızca yetkililerden gelen yasal bir talebe yanıt vermemiz gerektiğinde.</li>
 </ul>
 <h2>6. Alıcılar (verileri kimlerle paylaşıyoruz)</h2>
-<p>Kişisel verileri <strong>satmayız</strong>. Alıcı kategorileri, uygulamayı çalıştırmak için kesinlikle gerekli olan sağlayıcılarla sınırlıdır:</p>
+<p>Kişisel verileri <strong>satmayız</strong>.</p>
 <table>
 <thead><tr><th>Alıcı</th><th>Amaç</th><th>Veri kategorisi</th><th>Gizlilik politikası</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Eşleştirme rölesi; isteğe bağlı hesap/oturum hizmeti; yetkilendirme senkronizasyonu; şifreli bulut yedeği depolama</td><td>Rastgele eşleştirme kimliği, şifreli blob, oturum tanımlayıcısı, şifreli yedek metni (yalnızca oturum açar ve bulut yedeğini kullanırsanız)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Eşleştirme rölesi; isteğe bağlı hesap/oturum hizmeti; yetkilendirme senkronizasyonu; şifreli bulut yedeği depolama</td><td>Görünen ad, ruh hâlleri, tanımlayıcılar, üst veriler ve gönderilen içerik (kısmen şifreli), kullanılıyorsa oturum tanımlayıcısı ve şifreli yedek</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Anlık bildirimlerin iletilmesi</td><td>Bildirim belirteci ve görünen adı içerebilen bildirim içeriği</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Anlık bildirimlerin iletilmesi</td><td>Teslimat tanımlayıcıları ve görünen adı içerebilen bildirim içeriği</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>İsteğe bağlı hesap kimlik doğrulaması</td><td>Kimlik jetonu, e-posta adresi (bir Apple private-relay adresi olabilir)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>İsteğe bağlı hesap kimlik doğrulaması</td><td>Kimlik jetonu, e-posta adresi</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>İsteğe bağlı hesap kimlik doğrulaması</td><td>Kimlik belirteci, e-posta adresi ve belirteçte varsa profil adı.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Reklam sunma</td><td>Advertising ID, cihaz ve reklam metrikleri</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Çökme raporlama</td><td>Yığın izleri, cihaz meta verileri</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>iOS'ta uygulama içi satın alma işleme</td><td>Satın alma jetonu, hesap düzeyinde yetkilendirme</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -198,10 +196,9 @@
 <table>
 <thead><tr><th>Veri</th><th>Nerede saklanır</th><th>Ne kadar süreyle</th></tr></thead>
 <tbody>
-<tr><td>Uygulama içi verileriniz</td><td>Yalnızca cihazınız (şifreli)</td><td>Siz silene, uygulamayı kaldırana veya uygulama verilerini temizleyene kadar</td></tr>
-<tr><td>Eşleştirme el sıkışma blobu</td><td>Cloudflare rölesi (şifreli)</td><td>En fazla 24 saat, ardından otomatik olarak sona erer</td></tr>
-<tr><td>Gerçek zamanlı E2E mesajlar</td><td>Cloudflare rölesi (şifreli)</td><td>Yalnızca eşleştirilmiş cihaza teslim edilene kadar saklanır, sonra silinir</td></tr>
-<tr><td>Rastgele eşleştirme kimliği</td><td>Her iki cihaz + röle</td><td>Eşleştirmeyi kaldırana veya uygulama verilerini silene kadar</td></tr>
+<tr><td>Uygulama verileri ve dışa aktarımlar</td><td>Cihaz ve seçilen dışa aktarma hedefi</td><td>Sistem ve alıcı kurallarına göre silinene kadar. Ayrı kopyalar kalabilir.</td></tr>
+<tr><td>Bekleyen eşleştirme</td><td>Cloudflare eşleştirme hizmeti</td><td>Yaklaşık 10 dakika sonra sona erer.</td></tr>
+<tr><td>Tanımlayıcılar ve adlar dâhil, eşitlenen veriler ve üst veriler</td><td>Eşleştirme hizmeti ve alıcının cihazı</td><td>Eşleştirme kaydı 365 gün boyunca işlem yapılmadığında sona erer. Yeni işlem süreyi yeniler. Alıcı kopyaları, yedekler ve sağlayıcı günlükleri otomatik silinmez.</td></tr>
 <tr><td>Reklam Kimliği</td><td>Unity Ads sistemleri</td><td>Unity'ın saklama politikasına göre</td></tr>
 <tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Mote’un mevcut Sentry planında hata olayları 30 gün saklanır; diğer verilerin saklanması yapılandırmaya bağlıdır</td></tr>
 <tr><td>Uygulama İçi Satın Alma jetonu / makbuzu</td><td>Cihazınız + Apple / Google</td><td>Siz kaldırana kadar; Apple / Google, işlem kayıtlarını kendi politikalarına göre tutar</td></tr>
@@ -214,7 +211,7 @@
 <ul>
 <li><strong>Erişim hakkı (GDPR Art. 15)</strong> — verilerinizi işleyip işlemediğimizin onayı ve bir kopyası. Verilerinizin çoğu zaten cihazınızdadır; uygulamanın içinden dışa aktarın veya geri kalanı için bize yazın.</li>
 <li><strong>Düzeltme hakkı (GDPR Art. 16)</strong> — yanlış verileri düzeltme. Verileri doğrudan uygulama içinde düzenleyin.</li>
-<li><strong>Silme hakkı / "unutulma hakkı" (GDPR Art. 17)</strong> — Ayarlar → "Tüm verileri sil" aracılığıyla veya uygulamayı kaldırarak yerel verileri silme. Eşleştirme röle verileri otomatik olarak sona erer. İsteğe bağlı bir hesabınız varsa (Apple veya Google ile oturum açılmış), sağlayıcı bağlantınızı, dahili hesap kaydınızı, yetkilendirme kaydınızı ve şifreli bulut yedeğinizi sunucularımızdan ve yerel verilerinizden kaldırmak için Ayarlar → "Hesabı sil"i kullanın — bu, yalnızca yerel oturumu temizleyen "Oturumu kapat"tan farklıdır. Silme isteği çevrimdışıyken onaylanamıyorsa, sunucu tarafı silme işlemini onaylamak için <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> adresiyle iletişime geçin.</li>
+<li><strong>Silme hakkı / "unutulma hakkı" (GDPR Art. 17)</strong> — Yerel verileri ayarlardan veya uygulamayı kaldırarak silebilirsiniz. Sunucudaki veya alıcıdaki kopyalar kalabilir. Saklama süreleri için 8. bölüme bakın. İsteğe bağlı hesap ve yedeği silmek için çevrimiçiyken “Hesabı sil” seçeneğini kullanın. Silme doğrulanmazsa şu adrese yazın: <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>.</li>
 <li><strong>İşlemeyi kısıtlama hakkı (GDPR Art. 18)</strong> — geçici bir durdurma talep etme; bize yazın.</li>
 <li><strong>Veri taşınabilirliği hakkı (GDPR Art. 20)</strong> — Ayarlar → "Verileri dışa aktar" bir JSON / Markdown paketi oluşturur.</li>
 <li><strong>İtiraz hakkı (GDPR Art. 21)</strong> — meşru menfaate dayalı işlemeye, özellikle profil oluşturma tarzı reklamlara itiraz etme. Kişiselleştirilmiş reklamları uygulama ayarlarında veya sistem kontrolleri aracılığıyla devre dışı bırakın.</li>
@@ -230,11 +227,10 @@
 <p>"Designed for Families" / "Ages 5+" Apple / Google işaretleri Mote üzerinde <strong>ayarlanmamıştır</strong> — uygulama 13 yaş ve üzeri genel kitleler için derecelendirilmiştir.</p>
 <h2>12. Güvenlik</h2>
 <ul>
-<li><strong>Yerel durağan şifreleme</strong> — girdiler, Apple Keychain (iOS) / Android Keystore (Android)'da tutulan, cihazdan türetilmiş bir anahtarla MMKV'de saklanır. Anahtar asla cihazınızdan ayrılmaz.</li>
-<li><strong>Aktarımda uçtan uca şifreleme</strong> — eşten eşe mesajlar <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305) kullanır. Her cihaz kendi anahtar çiftini oluşturur; özel anahtarlar asla cihazdan ayrılmaz.</li>
+<li>Bazı veriler şifreli bir MMKV veritabanındadır. Rastgele anahtar, sistemin güvenli depolama alanındadır. Dışa aktarma okunabilir bir dosya oluşturur. Sistem ve alıcı uygulama bir kopyasını tutabilir.</li>
+<li>HTTPS bağlantıyı korur. Cihaz anahtarlarıyla ek şifreleme verilerin yalnızca bir bölümünü kapsar. Uygun anahtar yoksa veya şifreleme başarısız olursa takdir veya yanıt metni bu koruma olmadan gönderilebilir. Bkz. bölüm 3.2.</li>
 <li><strong>Taşıma güvenliği</strong> — tüm ağ çağrıları HTTPS / TLS 1.2+ kullanır.</li>
-<li><strong>Minimizasyon</strong> — yalnızca listelenen amaçlar için gerekeni toplarız.</li>
-<li><strong>Yedeklemeler</strong> — girdileriniz varsayılan olarak Mote altyapısına yedeklenmez. Oturum açarsanız ve uygun bir Premium yetkilendirmeniz varsa, isteğe bağlı olarak şifreli bulut yedeğini etkinleştirebilirsiniz (bkz. bölüm 3.9); uygulama, yedeği yüklemeden önce cihazınızda şifreler ve Mote içeriğini okuyamaz. İsteğe bağlı sistem düzeyinde yedeklemeler (iOS'ta iCloud Backup, Android'de Auto Backup) buna bakılmaksızın tamamen sizin kontrolünüzde kalır.</li>
+<li><strong>Yedeklemeler</strong> — Şifreli bulut yedeği eşleştirmeyi geri yüklemek için gereken verileri, görünen adı, anahtar malzemesini ve uygulama içeriğini barındırabilir. Apple veya Google parolanızı içermez. Yeni yükleme Mote hesabının mevcut yedeğinin yerini alır.</li>
 </ul>
 <p>Hiçbir sistem %100 güvenli değildir; lütfen cihazınızı güncel tutun ve güçlü cihaz kilitleri kullanın.</p>
 <h2>13. Uygulama İzleme Şeffaflığı (iOS) ve Reklam Kimliği</h2>
