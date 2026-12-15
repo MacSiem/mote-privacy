@@ -84,11 +84,11 @@
 <h3>3.2 Przekaźnik parowania (Cloudflare)</h3>
 <p>Aby sparować dwa urządzenia, Mote używa 6-znakowego kodu zaproszenia lub kodu QR. Przekaźnik parowania działa na Cloudflare Worker + Durable Object (storage SQLite) hostowanym przez Cloudflare. Przekaźnik:</p>
 <ul>
-<li>przechowuje efemeryczną, zaszyfrowaną wiadomość handshake przez maksymalnie 24 godziny,</li>
-<li>obsługuje real-time dostarczanie wiadomości E2E między sparowanymi urządzeniami (przekaźnik nigdy nie widzi danych w postaci jawnej),</li>
-<li>nie przechowuje tożsamości użytkownika, adresu e-mail, numeru telefonu ani danych analitycznych.</li>
+<li>przetwarza zaproszenie do parowania i związane z nim metadane,</li>
+<li>obsługuje dostarczanie zaszyfrowanych treści; może odczytać nazwę i część metadanych parowania,</li>
+<li>przechowuje nazwę wyświetlaną oraz losowe identyfikatory uczestnika i pary, aby obsługiwać połączenie.</li>
 </ul>
-<p>Po sparowaniu dwa urządzenia są powiązane losowym, anonimowym identyfikatorem, który sam w sobie nie identyfikuje osoby.</p>
+<p>Wybierasz nazwę wyświetlaną, która może być pseudonimem. Podczas parowania aplikacja przesyła ją wraz z losowym identyfikatorem uczestnika szyfrowanym połączeniem do usługi Cloudflare, która pokazuje nazwę drugiej osobie. Losowy identyfikator pary i związane z nim metadane mogą dotyczyć użytkownika.</p>
 <h3>3.3 Dane diagnostyczne (Sentry)</h3>
 <p>Mote integruje Sentry (sentry.io) do raportowania awarii i błędów. Sentry zbiera:</p>
 <ul>
@@ -123,7 +123,7 @@
 <p>Każde uprawnienie jest proszone kontekstowo. Możesz odmówić dowolnego uprawnienia bez utraty dostępu do podstawowych funkcji (gdy to ma zastosowanie).</p>
 <h3>3.7 Czego NIE zbieramy</h3>
 <ul>
-<li>Twojego imienia, numeru telefonu ani adresu — konto nie jest wymagane do podstawowego korzystania z aplikacji. Jeśli zdecydujesz się zalogować przez Apple lub Google, dostawca może przekazać nam adres e-mail; zobacz sekcję 3.8.</li>
+<li>Numeru telefonu ani adresu pocztowego do podstawowego korzystania. Konto nie jest wymagane do podstawowego korzystania. Nazwa wyświetlana jest używana przy parowaniu — zobacz sekcję 3.2; logowanie opisuje sekcja 3.8.</li>
 <li>Listy kontaktów, kalendarza, SMS, historii połączeń.</li>
 <li>Precyzyjnej lokalizacji.</li>
 <li>Historii przeglądania spoza aplikacji.</li>
@@ -140,6 +140,7 @@
 <li>Mote zwraca podpisany token sesji JWT. Aplikacja przechowuje go w bezpiecznym magazynie systemu i używa wyłącznie do uwierzytelnionych żądań Mote.</li>
 </ul>
 <p>Sesja JWT jest ważna przez 30 dni i może zostać odświeżona w ciągu ostatnich siedmiu dni ważności. Wylogowanie usuwa sesję zapisaną na urządzeniu. Wylogowanie nie usuwa rekordu konta ani szyfrowanej kopii z serwera.</p>
+<p>Token tożsamości Google może również zawierać informacje profilowe, takie jak nazwa.</p>
 <p>Mote nie otrzymuje hasła do konta Apple ani Google.</p>
 <h3>3.9 Szyfrowana kopia w chmurze (Premium)</h3>
 <p>Kopia w chmurze jest dobrowolna i wymaga odpowiedniego uprawnienia Premium, zalogowania, sparowania oraz potwierdzenia zapisania frazy odzyskiwania. Przed wysłaniem aplikacja szyfruje kopię na urządzeniu kluczem wyprowadzonym z frazy odzyskiwania. Usługa otrzymuje szyfrogram powiązany z wewnętrznym identyfikatorem Mote; nie otrzymuje frazy odzyskiwania ani jawnej treści kopii.</p>
@@ -151,7 +152,7 @@
 <p><strong>Usuń konto</strong>, użyte podczas połączenia z internetem, wysyła uwierzytelnione żądanie usunięcia do usługi Mote, a następnie czyści lokalne konto, materiał szyfrujący i dane aplikacji. Jeśli urządzenie było offline albo nie udało się potwierdzić żądania, napisz na <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>, aby potwierdzić usunięcie danych serwerowych.</p>
 <p>Odinstalowanie aplikacji usuwa dane lokalne zgodnie z działaniem systemu, ale samo w sobie nie gwarantuje usunięcia zalogowanego konta ani szyfrowanej kopii na serwerze.</p>
 <h3 id="remote-notifications">3.11 Powiadomienia i aktualizacje</h3>
-<p>Przypomnienia są planowane na urządzeniu. Do powiadomień od sparowanej osoby Mote przekazuje token Expo, identyfikator pary i użytkownika oraz język do usługi parowania. Powiadomienia dostarczają Expo i Apple (APNs) lub Google (FCM). Powiadomienia o aktualizacjach możesz osobno włączyć i wyłączyć w Ustawieniach w wersjach z tym przełącznikiem.</p>
+<p>Przypomnienia są planowane na urządzeniu. Do powiadomień od sparowanej osoby Mote przekazuje token Expo, identyfikator pary i użytkownika oraz język do usługi parowania. Treść powiadomienia może zawierać nazwę wyświetlaną partnera; otrzymują ją Expo i odpowiednio Apple (APNs) lub Google (FCM), aby dostarczyć powiadomienie, które może pojawić się na urządzeniu odbiorcy. Powiadomienia o aktualizacjach możesz osobno włączyć i wyłączyć w Ustawieniach w wersjach z tym przełącznikiem.</p>
 <p>Po włączeniu powiadomień o aktualizacjach aplikacja przesyła do usługi powiadomień token Expo, losowy identyfikator instalacji, język, platformę, wersję aplikacji, numer kompilacji, kanał wydania, kategorię aktualizacji i stan Premium. Wyłączenie tej opcji powoduje żądanie wyrejestrowania po uzyskaniu połączenia. Uprawnienie do powiadomień możesz także cofnąć w ustawieniach systemowych.</p>
 <p>Jeśli usługa wersji jest skonfigurowana, Mote może przesyłać do niej trwały losowy identyfikator instalacji, platformę, wersję aplikacji, numer kompilacji i kanał wydania, niezależnie od zgody na powiadomienia. Rekord statystyki wersji jest przechowywany przez 120 dni od ostatniego przyjętego zgłoszenia; każde przyjęte zgłoszenie odnawia ten okres.</p>
 <h2>4. W jakim celu przetwarzamy te dane</h2>
@@ -177,9 +178,11 @@
 <table>
 <thead><tr><th>Odbiorca</th><th>Cel</th><th>Kategoria danych</th><th>Polityka prywatności</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Przekaźnik parowania; opcjonalna usługa konta/sesji; synchronizacja uprawnień; przechowywanie szyfrowanej kopii w chmurze</td><td>Losowy ID pary, zaszyfrowany blob, identyfikator sesji, zaszyfrowany szyfrogram kopii zapasowej (tylko jeśli się zalogujesz i użyjesz kopii w chmurze)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Przekaźnik parowania; opcjonalna usługa konta/sesji; synchronizacja uprawnień; przechowywanie szyfrowanej kopii w chmurze</td><td>Nazwa wyświetlana, losowe identyfikatory uczestnika i pary oraz inne metadane parowania; zaszyfrowane treści; identyfikator sesji i zaszyfrowana kopia zapasowa (jeśli używane)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Dostarczanie powiadomień zdalnych</td><td>Token push i treść powiadomienia, która może zawierać nazwę wyświetlaną</td><td><a href="https://expo.dev/privacy">https://expo.dev/privacy</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Dostarczanie powiadomień zdalnych</td><td>Treść powiadomienia, która może zawierać nazwę, oraz identyfikatory dostarczenia</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Opcjonalne uwierzytelnianie konta</td><td>Token tożsamości, adres e-mail (może to być adres Private Relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Opcjonalne uwierzytelnianie konta</td><td>Token tożsamości, adres e-mail</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Opcjonalne uwierzytelnianie konta</td><td>Token tożsamości (może zawierać dane profilu), adres e-mail</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Serwowanie reklam</td><td>Identyfikator reklamowy, metryki urządzenia i reklam</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Raportowanie awarii</td><td>Stack traces, metadane urządzenia</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>Realizacja zakupów na iOS</td><td>Token zakupu, uprawnienia konta</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -199,9 +202,9 @@
 <thead><tr><th>Dane</th><th>Gdzie są przechowywane</th><th>Jak długo</th></tr></thead>
 <tbody>
 <tr><td>Twoje dane w aplikacji</td><td>Wyłącznie Twoje urządzenie (zaszyfrowane)</td><td>Do momentu usunięcia, odinstalowania aplikacji lub wyczyszczenia danych aplikacji</td></tr>
-<tr><td>Pair handshake blob</td><td>Przekaźnik Cloudflare (zaszyfrowany)</td><td>Do 24 godzin, potem automatycznie wygaszany</td></tr>
+<tr><td>Pair handshake blob</td><td>Przekaźnik Cloudflare (zaszyfrowany)</td><td>Rekord oczekującego parowania wygasa po około 10 minutach</td></tr>
 <tr><td>Wiadomości E2E real-time</td><td>Przekaźnik Cloudflare (zaszyfrowane)</td><td>Tylko do dostarczenia do urządzenia partnera, potem usuwane</td></tr>
-<tr><td>Losowy ID pary</td><td>Oba urządzenia + przekaźnik</td><td>Do momentu rozparowania lub wyczyszczenia danych aplikacji</td></tr>
+<tr><td>ID pary, identyfikatory uczestników i nazwy wyświetlane</td><td>Oba urządzenia + przekaźnik</td><td>Rekord aktywnej pary wygasa po 365 dniach bez aktywności; aktywność odnawia termin. Samo usunięcie danych lokalnych nie gwarantuje usunięcia kopii na serwerze ani u partnera.</td></tr>
 <tr><td>Identyfikator reklamowy</td><td>Systemy Unity Ads</td><td>Zgodnie z polityką retencji Unity</td></tr>
 <tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>W obecnym planie Sentry Mote zdarzenia błędów są przechowywane przez 30 dni; okres przechowywania innych danych zależy od konfiguracji</td></tr>
 <tr><td>Token zakupu / paragon IAP</td><td>Twoje urządzenie + Apple / Google</td><td>Do odinstalowania; Apple / Google przechowują rekordy transakcji wg własnych polityk</td></tr>
@@ -214,7 +217,7 @@
 <ul>
 <li><strong>Prawo dostępu (art. 15 RODO)</strong> — potwierdzenie, czy przetwarzamy Twoje dane, oraz ich kopia. Większość Twoich danych znajduje się już na Twoim urządzeniu; eksportuj je z aplikacji lub napisz do nas.</li>
 <li><strong>Prawo do sprostowania (art. 16 RODO)</strong> — poprawa nieprawidłowych danych. Edytuj dane bezpośrednio w aplikacji.</li>
-<li><strong>Prawo do usunięcia / "prawo do bycia zapomnianym" (art. 17 RODO)</strong> — usuń dane lokalne przez Ustawienia → "Usuń wszystkie dane" lub odinstaluj aplikację. Dane przekaźnika parowania wygasają automatycznie. Jeśli masz opcjonalne konto (zalogowane przez Apple lub Google), użyj Ustawienia → "Usuń konto", aby usunąć z serwera powiązanie z dostawcą logowania, wewnętrzny rekord konta, zapis uprawnienia i szyfrowaną kopię w chmurze — to inna operacja niż "Wyloguj", które czyści wyłącznie lokalną sesję. Jeśli żądania usunięcia nie da się potwierdzić offline, napisz na <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>, aby potwierdzić usunięcie danych serwerowych.</li>
+<li><strong>Prawo do usunięcia / "prawo do bycia zapomnianym" (art. 17 RODO)</strong> — usuń dane lokalne przez Ustawienia → "Usuń wszystkie dane" lub odinstaluj aplikację. Rekordy parowania wygasają zgodnie z sekcją 8; samo usunięcie danych lokalnych nie gwarantuje usunięcia kopii na serwerze ani u partnera. Aby poprosić o usunięcie danych serwerowych, skontaktuj się z nami. Jeśli masz opcjonalne konto (zalogowane przez Apple lub Google), użyj Ustawienia → "Usuń konto", aby usunąć z serwera powiązanie z dostawcą logowania, wewnętrzny rekord konta, zapis uprawnienia i szyfrowaną kopię w chmurze — to inna operacja niż "Wyloguj", które czyści wyłącznie lokalną sesję. Jeśli żądania usunięcia nie da się potwierdzić offline, napisz na <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a>, aby potwierdzić usunięcie danych serwerowych.</li>
 <li><strong>Prawo do ograniczenia przetwarzania (art. 18 RODO)</strong> — żądanie czasowego wstrzymania; napisz do nas.</li>
 <li><strong>Prawo do przenoszenia danych (art. 20 RODO)</strong> — Ustawienia → "Eksportuj dane" tworzy plik JSON / Markdown.</li>
 <li><strong>Prawo do sprzeciwu (art. 21 RODO)</strong> — sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie, w szczególności reklam o charakterze profilującym. Wyłącz reklamy spersonalizowane w ustawieniach aplikacji lub przez ustawienia systemowe.</li>

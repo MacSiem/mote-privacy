@@ -84,11 +84,11 @@
 <h3>3.2 Pairing relay (Cloudflare)</h3>
 <p>To pair two devices, Mote uses a 6-character invitation code or QR code. The pairing relay runs on a Cloudflare Worker + Durable Object (SQLite-backed) hosted by Cloudflare. The relay:</p>
 <ul>
-<li>holds an ephemeral, encrypted handshake message for at most 24 hours,</li>
-<li>handles real-time E2E encrypted message delivery between paired devices (the relay never sees plaintext),</li>
-<li>stores no user identity, no email, no phone number, no analytics.</li>
+<li>processes the pairing invitation and its associated metadata,</li>
+<li>handles encrypted content delivery between paired devices; the relay can read the display name and some pairing metadata,</li>
+<li>stores the display name and random participant and pair identifiers to establish and operate the connection.</li>
 </ul>
-<p>When two devices are paired, they are linked by a random opaque identifier that does not identify a person.</p>
+<p>You choose a display name, which can be a pseudonym. When you pair, the app sends that name and a random participant identifier over an encrypted connection to the Cloudflare pairing service, which shows the name to the other person. Pair identifiers are random, but associated metadata can relate to a user.</p>
 <h3>3.3 Diagnostic data (Sentry)</h3>
 <p>Mote integrates Sentry (sentry.io) for crash and error reporting. Sentry collects:</p>
 <ul>
@@ -123,7 +123,7 @@
 <p>Each permission is requested contextually. You can deny any permission and still use the core features (where applicable).</p>
 <h3>3.7 What we do NOT collect</h3>
 <ul>
-<li>Your name, phone number, or address — no account is required for core use. If you choose to sign in with Apple or Google, the provider may share an email address with us; see section 3.8.</li>
+<li>Phone number or postal address for core use. No account is required for core use. A display name is used for pairing; see section 3.2. If you choose sign-in, see section 3.8.</li>
 <li>Contacts list, calendar, SMS, call logs.</li>
 <li>Precise location.</li>
 <li>Browsing history outside the app.</li>
@@ -136,7 +136,7 @@
 <ul>
 <li>Apple or Google authenticates you and sends Mote an identity token;</li>
 <li>the Mote service verifies that token and creates an internal user ID;</li>
-<li>the provider may supply your email address. With Apple this can be an Apple private-relay address if you selected Hide My Email;</li>
+<li>the provider may supply your email address. A Google identity token may also contain profile information such as a name. With Apple the email can be a private-relay address if you selected Hide My Email;</li>
 <li>Mote returns a signed session JWT. The app stores the token in the operating system's secure storage and uses it only for authenticated Mote requests.</li>
 </ul>
 <p>The session JWT is valid for 30 days and may be refreshed during its final seven days. Signing out removes the session stored on the device. Signing out does not delete the server-side account record or encrypted cloud backup.</p>
@@ -151,7 +151,7 @@
 <p><strong>Delete account</strong>, used while online, sends an authenticated deletion request to the Mote service and then clears the local account, encryption material and app data. If the device was offline or the request could not be confirmed, contact <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> to confirm server-side deletion.</p>
 <p>Uninstalling the app removes app-local data according to the operating system, but does not by itself guarantee deletion of a signed-in server account or encrypted backup.</p>
 <h3 id="remote-notifications">3.11 Notifications and app updates</h3>
-<p>Reminders are scheduled on your device. For notifications from your partner, Mote sends an Expo push token, pair and user identifiers, and your language to its pairing service. Expo and Apple (APNs) or Google (FCM) deliver remote notifications. In versions with an app updates switch, you can separately turn update notifications on or off in Settings.</p>
+<p>Reminders are scheduled on your device. For notifications from your partner, Mote sends an Expo push token, pair and user identifiers, and your language to its pairing service. Notification content may include your partner’s display name; it is sent to Expo and, as applicable, Apple (APNs) or Google (FCM) for delivery and can appear on the recipient’s device. In versions with an app updates switch, you can separately turn update notifications on or off in Settings.</p>
 <p>When you turn on app update notifications, the app sends its notification service an Expo push token, a random installation identifier, language, platform, app version, build number, release channel, update category and Premium status. Turning this option off requests removal of the registration once connected. You can also revoke notification permission in your system settings.</p>
 <p>When the version service is configured, Mote may send a persistent random installation identifier, platform, app version, build and release channel to the service, independently of notification permission. The version statistics record is retained for 120 days after the last accepted report; each accepted report renews that period.</p>
 <h2>4. Why we process this data (purposes)</h2>
@@ -177,9 +177,11 @@
 <table>
 <thead><tr><th>Recipient</th><th>Purpose</th><th>Data category</th><th>Privacy policy</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Pairing relay; optional account/session service; entitlement sync; encrypted cloud-backup storage</td><td>Random pair ID, encrypted blob, session identifier, encrypted backup ciphertext (only if you sign in and use cloud backup)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Pairing relay; optional account/session service; entitlement sync; encrypted cloud-backup storage</td><td>Display name, random participant and pair identifiers and other pairing metadata; encrypted content; session identifier and encrypted backup ciphertext (if used)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Expo</td><td>Remote notification delivery</td><td>Push token and notification content, which may include a display name</td><td><a href="https://expo.dev/privacy">https://expo.dev/privacy</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Remote notification delivery</td><td>Notification content, which may include a display name, and delivery identifiers</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Optional account authentication</td><td>Identity token, email address (may be an Apple private-relay address)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
-<tr><td>Google LLC (Google Sign-In)</td><td>Optional account authentication</td><td>Identity token, email address</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
+<tr><td>Google LLC (Google Sign-In)</td><td>Optional account authentication</td><td>Identity token (which may contain profile information), email address</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Serve ads</td><td>Advertising ID, device &amp; ad metrics</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
 <tr><td>Functional Software Inc. (Sentry)</td><td>Crash reporting</td><td>Stack traces, device metadata</td><td><a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a></td></tr>
 <tr><td>Apple Inc. (App Store / IAP)</td><td>In-app purchase processing on iOS</td><td>Purchase token, account-level entitlement</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -199,9 +201,9 @@
 <thead><tr><th>Data</th><th>Where it lives</th><th>How long</th></tr></thead>
 <tbody>
 <tr><td>Your in-app data</td><td>Your device only (encrypted)</td><td>Until you delete it, uninstall the app, or wipe app data</td></tr>
-<tr><td>Pair handshake blob</td><td>Cloudflare relay (encrypted)</td><td>Up to 24 hours, then automatically expired</td></tr>
+<tr><td>Pair handshake blob</td><td>Cloudflare relay (encrypted)</td><td>A pending pairing record expires after approximately 10 minutes</td></tr>
 <tr><td>Real-time E2E messages</td><td>Cloudflare relay (encrypted)</td><td>Stored only until delivered to the paired device, then deleted</td></tr>
-<tr><td>Random pair ID</td><td>Both devices + relay</td><td>Until you unpair or delete app data</td></tr>
+<tr><td>Pair ID, participant identifiers and display names</td><td>Both devices + relay</td><td>An active pair record expires after 365 days without activity; activity renews that period. Deleting local app data alone does not guarantee deletion of server or partner copies.</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads systems</td><td>Per Unity's retention policy</td></tr>
 <tr><td>Sentry crash data</td><td>Sentry systems</td><td>In Mote’s current Sentry plan, error events are retained for 30 days; retention of other data depends on the configuration</td></tr>
 <tr><td>IAP purchase token / receipt</td><td>Your device + Apple / Google</td><td>Until you uninstall; Apple / Google keep transaction records per their own policies</td></tr>
@@ -214,7 +216,7 @@
 <ul>
 <li><strong>Right of access (Art. 15)</strong> — confirmation whether we process your data and a copy of it. Most of your data is already on your device; export from the app or write to us for the rest.</li>
 <li><strong>Right to rectification (Art. 16)</strong> — correct inaccurate data. Edit data directly in the app.</li>
-<li><strong>Right to erasure / "right to be forgotten" (Art. 17)</strong> — delete local data via Settings → "Erase all data", or by uninstalling the app. Pair relay data expires automatically. If you have an optional account (signed in with Apple or Google), use Settings → "Delete account" to remove your provider link, internal account record, entitlement record and encrypted cloud backup from our servers as well as local data — this is distinct from "Sign out", which only clears the local session. If the deletion request cannot be confirmed while offline, contact <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> to confirm server-side deletion.</li>
+<li><strong>Right to erasure / "right to be forgotten" (Art. 17)</strong> — delete local data via Settings → "Erase all data", or by uninstalling the app. Pair records expire as described in section 8; deleting local data does not itself guarantee removal of server or partner copies. Contact us to request server-side deletion. If you have an optional account (signed in with Apple or Google), use Settings → "Delete account" to remove your provider link, internal account record, entitlement record and encrypted cloud backup from our servers as well as local data — this is distinct from "Sign out", which only clears the local session. If the deletion request cannot be confirmed while offline, contact <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> to confirm server-side deletion.</li>
 <li><strong>Right to restrict processing (Art. 18)</strong> — request a temporary halt; write to us.</li>
 <li><strong>Right to data portability (Art. 20)</strong> — Settings → "Export data" produces a JSON / Markdown bundle.</li>
 <li><strong>Right to object (Art. 21)</strong> — object to processing based on legitimate interest, especially profiling-style ads. Disable personalized ads in app settings or via system controls.</li>
