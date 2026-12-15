@@ -72,23 +72,24 @@
 <h1>Privacy Policy — Mote</h1>
 <p>Last updated: 2026-12-02 · Effective date: 2026-05-06</p>
 <h2>1. Who we are</h2>
-<p><strong>Mote</strong> is a mobile app for couples that helps share everyday moments of appreciation between partners. Privacy is the foundation of the product: data is <strong>end-to-end encrypted</strong>, the app is <strong>offline-first</strong>, and most content never leaves your device in a form readable by anyone other than you and your partner.</p>
+<p><strong>Mote</strong> is a mobile app for couples to share everyday moments of appreciation. Some features work locally; pairing, data transfer and optional cloud backup use network services.</p>
 <p><strong>Data controller:</strong> Maciej Siemiński — the developer of Mote. <strong>Contact:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
 <p>For the version of the app distributed via Google Play, the data controller is LICENCEPRO POLSKA Sp. z o.o., ul. Huculska 6, 00-730 Warszawa, Polska.</p>
 <p>This Privacy Policy explains what personal data Mote processes, how, why, and what rights you have.</p>
 <h2>2. Plain-language summary</h2>
-<p>We do not store the content of your entries on our servers. Your messages, photos, mood check-ins and tags are encrypted on your device and, when synced with your partner, end-to-end encrypted in transit. Mote can be used fully without creating an account; signing in with Apple or Google is optional and enables Premium entitlement sync and encrypted cloud-backup recovery across your devices — we never receive your cloud backup content unencrypted. We use Unity Ads for non-invasive banner ads on auxiliary screens and Apple/Google billing to process in-app purchases. Sentry is used only when explicitly enabled in a build to report crashes. You have full GDPR rights including access, deletion, and portability — most exercisable directly in the app.</p>
+<p>Mote stores some data on your device and sends selected data to the pairing service and the other person. Content encryption has limits described below: it does not cover all metadata and does not always cover appreciation text. Apple or Google sign-in and cloud backup are optional. We use Unity Ads, Apple or Google billing and, when enabled, Sentry diagnostics. Your rights are described in section 9.</p>
 <h2>3. Data we process</h2>
-<h3>3.1 Local-only data</h3>
-<p>Entries, messages, tags, mood check-ins, photos you add are stored <strong>locally on your device</strong> in encrypted form (MMKV with a device-derived key kept in Apple Keychain / Android Keystore). When synced with your paired partner's device, content is <strong>end-to-end encrypted</strong> using <code>tweetnacl</code> keys generated on each device — Mote's developer cannot read your entries.</p>
+<h3>3.1 Data on your device</h3>
+<p>Some app data is stored locally in an encrypted MMKV database. A random key for that database is kept using the system secure store. This does not mean every file is encrypted by the app: for example, export creates a separate file with readable content. The system and the receiving app you select may retain a copy.</p>
 <h3>3.2 Pairing relay (Cloudflare)</h3>
 <p>To pair two devices, Mote uses a 6-character invitation code or QR code. The pairing relay runs on a Cloudflare Worker + Durable Object (SQLite-backed) hosted by Cloudflare. The relay:</p>
 <ul>
 <li>processes the pairing invitation and its associated metadata,</li>
-<li>handles encrypted content delivery between paired devices; the relay can read the display name and some pairing metadata,</li>
+<li>handles data delivery between devices and may process names, moods and other metadata and, in the cases described below, readable text,</li>
 <li>stores the display name and random participant and pair identifiers to establish and operate the connection.</li>
 </ul>
 <p>You choose a display name, which can be a pseudonym. When you pair, the app sends that name and a random participant identifier over an encrypted connection to the Cloudflare pairing service, which shows the name to the other person. Pair identifiers are random, but associated metadata can relate to a user.</p>
+<p>Sync may include display names, identifiers, moods, times, types, reactions and other metadata readable by the service, sent over HTTPS. The app encrypts appreciation or reply text before sending when the appropriate key is available; if the key or encryption is unavailable, the code can send that text without this additional encryption. Remote notifications may contain a display name and are delivered through Expo and Apple or Google. Infrastructure providers may process connection information. Logs and their retention depend on configuration and provider policies.</p>
 <h3>3.3 Diagnostic data (Sentry)</h3>
 <p>Mote integrates Sentry (sentry.io) for crash and error reporting. Sentry collects:</p>
 <ul>
@@ -143,7 +144,7 @@
 <p>Mote does not receive your Apple or Google password.</p>
 <h3>3.9 Encrypted cloud backup (Premium)</h3>
 <p>Cloud backup is optional and requires an eligible Premium entitlement, sign-in, pairing and an acknowledged recovery phrase. Before upload, the app encrypts the backup on the device using a key derived from the recovery phrase. The service receives ciphertext associated with the internal Mote user ID; it does not receive the recovery phrase or plaintext backup.</p>
-<p>The encrypted cloud backup can contain the pairing recovery material needed to restore the pair, the display name used inside Mote and encrypted key material. It does not contain your Apple or Google password. A new upload replaces the current backup for that Mote account.</p>
+<p>The encrypted cloud backup can contain the pairing recovery material needed to restore the pair, the display name used inside Mote, key material and app content. It does not contain your Apple or Google password. A new upload replaces the current backup for that Mote account.</p>
 <p>Keep the recovery phrase safe. The encrypted cloud backup cannot be restored without it.</p>
 <h3>3.10 Sign out vs. account deletion</h3>
 <p>The local session JWT expires after 30 days unless refreshed and is removed from the device when you sign out. The provider link, internal user record, entitlement record and current encrypted cloud backup are retained until you use <strong>Delete account</strong> or ask support to delete them.</p>
@@ -157,7 +158,7 @@
 <h2>4. Why we process this data (purposes)</h2>
 <ul>
 <li><strong>Run the app on your device</strong> — local storage and (where present) encryption let your data persist between sessions.</li>
-<li><strong>Sync with your partner</strong> — pairing relay enables real-time E2E delivery of your encrypted content.</li>
+<li><strong>Sync with your partner</strong> — the relay delivers data and metadata needed for the selected feature; encryption limits are described in sections 3.2 and 12.</li>
 <li><strong>Improve stability</strong> — Sentry diagnostics help fix crashes that affect your usage.</li>
 <li><strong>Sustain the free tier</strong> — Unity Ads delivers non-invasive ads to fund users who do not buy premium.</li>
 <li><strong>Process purchases</strong> — Apple / Google billing fulfils premium entitlements you choose to buy.</li>
@@ -177,7 +178,7 @@
 <table>
 <thead><tr><th>Recipient</th><th>Purpose</th><th>Data category</th><th>Privacy policy</th></tr></thead>
 <tbody>
-<tr><td>Cloudflare, Inc.</td><td>Pairing relay; optional account/session service; entitlement sync; encrypted cloud-backup storage</td><td>Display name, random participant and pair identifiers and other pairing metadata; encrypted content; session identifier and encrypted backup ciphertext (if used)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
+<tr><td>Cloudflare, Inc.</td><td>Pairing relay; optional account/session service; entitlement sync; encrypted cloud-backup storage</td><td>Display name, moods, participant and pair identifiers, other metadata and transmitted content (some encrypted); session identifier and encrypted backup ciphertext (if used)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
 <tr><td>Expo</td><td>Remote notification delivery</td><td>Push token and notification content, which may include a display name</td><td><a href="https://expo.dev/privacy">https://expo.dev/privacy</a></td></tr>
 <tr><td>Apple (APNs) / Google (FCM)</td><td>Remote notification delivery</td><td>Notification content, which may include a display name, and delivery identifiers</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Optional account authentication</td><td>Identity token, email address (may be an Apple private-relay address)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
@@ -200,9 +201,9 @@
 <table>
 <thead><tr><th>Data</th><th>Where it lives</th><th>How long</th></tr></thead>
 <tbody>
-<tr><td>Your in-app data</td><td>Your device only (encrypted)</td><td>Until you delete it, uninstall the app, or wipe app data</td></tr>
+<tr><td>App data and exports</td><td>Your device; exports also in the selected destination or receiving app</td><td>Until deleted according to the system and recipient; separately created copies may remain</td></tr>
 <tr><td>Pair handshake blob</td><td>Cloudflare relay (encrypted)</td><td>A pending pairing record expires after approximately 10 minutes</td></tr>
-<tr><td>Real-time E2E messages</td><td>Cloudflare relay (encrypted)</td><td>Stored only until delivered to the paired device, then deleted</td></tr>
+<tr><td>Synced data and metadata</td><td>Pairing service and recipient device</td><td>The pair record expires after 365 days of inactivity; this does not automatically delete recipient copies, backups or provider logs</td></tr>
 <tr><td>Pair ID, participant identifiers and display names</td><td>Both devices + relay</td><td>An active pair record expires after 365 days without activity; activity renews that period. Deleting local app data alone does not guarantee deletion of server or partner copies.</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads systems</td><td>Per Unity's retention policy</td></tr>
 <tr><td>Sentry crash data</td><td>Sentry systems</td><td>In Mote’s current Sentry plan, error events are retained for 30 days; retention of other data depends on the configuration</td></tr>
@@ -232,11 +233,11 @@
 <p>The "Designed for Families" / "Ages 5+" Apple / Google flags are <strong>not</strong> set on Mote — the app is rated for general audiences 13+.</p>
 <h2>12. Security</h2>
 <ul>
-<li><strong>Local encryption at rest</strong> — entries stored in MMKV with a device-derived key kept in Apple Keychain (iOS) / Android Keystore (Android). The key never leaves your device.</li>
-<li><strong>End-to-end encryption in transit</strong> — pair-to-pair messages use <code>tweetnacl</code> (X25519 + XSalsa20-Poly1305). Each device generates its own key pair; private keys never leave the device.</li>
+<li><strong>Local storage</strong> — the MMKV database uses a random key kept in the system secure store. Exports and other files are stored separately.</li>
+<li><strong>Protection of transmitted content</strong> — some content is encrypted using device keys. This does not cover all data, and appreciation text encryption is not guaranteed when the appropriate key or encryption operation is unavailable. Section 3.2 describes data available to the service.</li>
 <li><strong>Transport security</strong> — all network calls use HTTPS / TLS 1.2+.</li>
 <li><strong>Minimization</strong> — we collect only what is required for the listed purposes.</li>
-<li><strong>Backups</strong> — your entries are not backed up to Mote infrastructure by default. If you sign in and hold an eligible Premium entitlement, you can optionally enable encrypted cloud backup (see section 3.9); the app encrypts the backup on your device before upload, and Mote cannot read its content. Optional system-level backups (iCloud Backup on iOS, Auto Backup on Android) remain entirely under your control regardless.</li>
+<li><strong>Backups</strong> — the optional cloud backup is encrypted on the device using a key derived from the recovery phrase. It may contain content and key material; the service receives ciphertext. System backups and exported copies are subject to the relevant system or recipient policies.</li>
 </ul>
 <p>No system is 100% secure; please keep your device updated and use strong device locks.</p>
 <h2>13. App Tracking Transparency (iOS) and Advertising ID</h2>
