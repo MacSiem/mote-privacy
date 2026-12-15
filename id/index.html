@@ -70,7 +70,7 @@
     </div>
 
 <h1>Kebijakan Privasi — Mote</h1>
-<p>Terakhir diperbarui: 2026-12-02 · Tanggal berlaku: 2026-05-06</p>
+<p>Terakhir diperbarui: 2026-12-15 · Tanggal berlaku: 2026-05-06</p>
 <h2>1. Siapa kami</h2>
 <p><strong>Mote</strong> adalah aplikasi bagi pasangan untuk saling menyampaikan apresiasi. Sebagian fitur berjalan di perangkat. Pemasangan, transfer, dan pencadangan opsional menggunakan layanan daring.</p>
 <p><strong>Pengontrol data:</strong> Maciej Siemiński — pengembang Mote. <strong>Kontak:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Hapus akun</strong>, saat digunakan dalam keadaan online, mengirimkan permintaan penghapusan yang terautentikasi ke layanan Mote, lalu membersihkan akun lokal, materi enkripsi, dan data aplikasi. Jika perangkat sedang offline atau permintaan tidak dapat dikonfirmasi, hubungi <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> untuk mengonfirmasi penghapusan sisi server.</p>
 <p>Menghapus instalasi aplikasi menghapus data lokal aplikasi sesuai cara kerja sistem operasi, tetapi tidak dengan sendirinya menjamin penghapusan akun server yang sedang masuk atau cadangan terenkripsi.</p>
 <h3 id="remote-notifications">3.11 Notifikasi dan pembaruan</h3>
-<p>Notifikasi push dapat memuat nama tampilan dan dapat muncul di perangkat penerima.</p>
 <p>Pengingat dijadwalkan pada perangkat. Untuk notifikasi dari pasangan yang terhubung, Mote mengirim token push Expo, pengenal pasangan dan pengguna, serta bahasa ke layanan pemasangan. Expo dan Apple (APNs) atau Google (FCM) mengirimkan notifikasi. Pada versi dengan sakelar pembaruan, notifikasi pembaruan dapat diaktifkan atau dinonaktifkan secara terpisah di Pengaturan.</p>
+<p>Notifikasi push dapat memuat nama tampilan dan jenis peristiwa. Data pengiriman untuk satu pembaruan suasana hati dapat memuat kategorinya. Satu notifikasi dapat menampilkan cuplikan apresiasi atau balasan jika teks sampai ke layanan pemasangan tanpa enkripsi tambahan. Notifikasi gabungan dapat menyertakan jumlah peristiwa.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Jika layanan versi dikonfigurasi, Mote dapat mengirim pengenal instalasi acak yang tetap, platform, versi aplikasi, build, dan kanal rilis ke layanan, terlepas dari izin notifikasi. Catatan statistik versi disimpan selama 120 hari setelah laporan terakhir yang diterima; setiap laporan yang diterima memperbarui jangka waktu tersebut.</p>
 <h2>4. Mengapa kami memproses data ini (tujuan)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Penerima</th><th>Tujuan</th><th>Kategori data</th><th>Kebijakan privasi</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Relai pemasangan; layanan akun/sesi opsional; sinkronisasi hak; penyimpanan cadangan cloud terenkripsi</td><td>Nama tampilan, suasana hati, pengenal, metadata, dan isi yang dikirim (sebagian terenkripsi), serta pengenal sesi dan cadangan terenkripsi jika digunakan</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Pengiriman notifikasi push</td><td>Token push dan isi notifikasi yang dapat memuat nama tampilan</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Pengiriman notifikasi push</td><td>Pengenal pengiriman dan isi notifikasi yang dapat memuat nama tampilan</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Pengiriman notifikasi push</td><td>Token push dan isi notifikasi yang dapat memuat nama tampilan <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Pengiriman notifikasi push</td><td>Pengenal pengiriman dan isi notifikasi yang dapat memuat nama tampilan <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autentikasi akun opsional</td><td>Token identitas, alamat email (dapat berupa alamat private relay Apple)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Autentikasi akun opsional</td><td>Token identitas, alamat email, serta nama profil jika tercantum dalam token.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Menayangkan iklan</td><td>ID Iklan, metrik perangkat &amp; iklan</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

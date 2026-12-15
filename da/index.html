@@ -70,7 +70,7 @@
     </div>
 
 <h1>Privatlivspolitik — Mote</h1>
-<p>Sidst opdateret: 2026-12-02 · Ikrafttrædelsesdato: 2026-05-06</p>
+<p>Sidst opdateret: 2026-12-15 · Ikrafttrædelsesdato: 2026-05-06</p>
 <h2>1. Hvem vi er</h2>
 <p><strong>Mote</strong> er en app, hvor par kan dele anerkendelse. Nogle funktioner virker lokalt. Parring, overførsel og valgfri sikkerhedskopiering bruger onlinetjenester.</p>
 <p><strong>Dataansvarlig:</strong> Maciej Siemiński — udvikleren af Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Slet konto</strong>, brugt mens du er online, sender en godkendt sletningsanmodning til Mote-tjenesten og rydder derefter den lokale konto, krypteringsmateriale og appdata. Hvis enheden var offline, eller anmodningen ikke kunne bekræftes, kontakt <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> for at bekræfte sletning på serversiden.</p>
 <p>Afinstallation af appen fjerner app-lokale data i overensstemmelse med operativsystemet, men garanterer ikke i sig selv sletning af en logget-ind serverkonto eller krypteret backup.</p>
 <h3 id="remote-notifications">3.11 Notifikationer og opdateringer</h3>
-<p>En pushbesked kan indeholde visningsnavnet og vises på modtagerens enhed.</p>
 <p>Påmindelser planlægges på enheden. Ved notifikationer fra den tilknyttede person sender Mote et Expo-token, parrets og brugerens id samt sproget til parringstjenesten. Expo og Apple (APNs) eller Google (FCM) leverer notifikationerne. I versioner med en knap til opdateringsnotifikationer kan de slås til eller fra separat i indstillingerne.</p>
+<p>Et push-varsel kan indeholde visningsnavn og hændelsestype. Dataene for en enkelt humøropdatering kan også indeholde humørkategorien. Et enkelt varsel kan vise et uddrag af en anerkendelse eller et svar, hvis teksten nåede parringstjenesten uden ekstra kryptering. Samlede varsler kan indeholde antallet af hændelser.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Når versionstjenesten er konfigureret, kan Mote sende et vedvarende tilfældigt installations-id, platform, appversion, build og udgivelseskanal til tjenesten uafhængigt af tilladelsen til notifikationer. Versionsstatistikposten opbevares i 120 dage efter den seneste accepterede indberetning; hver accepteret indberetning fornyer perioden.</p>
 <h2>4. Hvorfor vi behandler disse data (formål)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Modtager</th><th>Formål</th><th>Datakategori</th><th>Privatlivspolitik</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Parringsserver; valgfri konto-/sessionstjeneste; rettighedssynkronisering; opbevaring af krypteret cloud-backup</td><td>Visningsnavn, humør, id'er, metadata og overført indhold (delvist krypteret) samt eventuelt sessions-id og krypteret backup</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Levering af pushbeskeder</td><td>Push-token og beskedindhold, som kan indeholde et visningsnavn</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Levering af pushbeskeder</td><td>Leverings-id'er og beskedindhold, som kan indeholde et visningsnavn</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Levering af pushbeskeder</td><td>Push-token og beskedindhold, som kan indeholde et visningsnavn <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Levering af pushbeskeder</td><td>Leverings-id'er og beskedindhold, som kan indeholde et visningsnavn <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Valgfri kontogodkendelse</td><td>Identitetstoken, e-mailadresse (kan være en Apple private-relay-adresse)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Valgfri kontogodkendelse</td><td>Identitetstoken, e-mailadresse og eventuelt profilnavn i tokenet.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Vis annoncer</td><td>Annonce-ID, enheds- og annoncemetrik</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

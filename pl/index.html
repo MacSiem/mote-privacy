@@ -70,7 +70,7 @@
     </div>
 
 <h1>Polityka prywatności — Mote</h1>
-<p>Ostatnia aktualizacja: 2026-12-02 · Data wejścia w życie: 2026-05-06</p>
+<p>Ostatnia aktualizacja: 2026-12-15 · Data wejścia w życie: 2026-05-06</p>
 <h2>1. Kim jesteśmy</h2>
 <p><strong>Mote</strong> to aplikacja mobilna dla par, która pomaga dzielić się codziennymi momentami docenienia. Część funkcji działa lokalnie; parowanie, przesyłanie danych i opcjonalna kopia w chmurze korzystają z usług sieciowych.</p>
 <p><strong>Administrator danych:</strong> Maciej Siemiński — twórca aplikacji Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -154,6 +154,7 @@
 <p>Odinstalowanie aplikacji usuwa dane lokalne zgodnie z działaniem systemu, ale samo w sobie nie gwarantuje usunięcia zalogowanego konta ani szyfrowanej kopii na serwerze.</p>
 <h3 id="remote-notifications">3.11 Powiadomienia i aktualizacje</h3>
 <p>Przypomnienia są planowane na urządzeniu. Do powiadomień od sparowanej osoby Mote przekazuje token Expo, identyfikator pary i użytkownika oraz język do usługi parowania. Treść powiadomienia może zawierać nazwę wyświetlaną partnera; otrzymują ją Expo i odpowiednio Apple (APNs) lub Google (FCM), aby dostarczyć powiadomienie, które może pojawić się na urządzeniu odbiorcy. Powiadomienia o aktualizacjach możesz osobno włączyć i wyłączyć w Ustawieniach w wersjach z tym przełącznikiem.</p>
+<p>Powiadomienie push może zawierać nazwę wyświetlaną i typ zdarzenia. Dane dostawy pojedynczej aktualizacji nastroju mogą zawierać kategorię nastroju. Pojedyncze powiadomienie może pokazać fragment docenienia lub odpowiedzi, jeżeli tekst dotarł do usługi parowania bez dodatkowego szyfrowania. Powiadomienia zbiorcze mogą zawierać liczbę zdarzeń.</p>
 <p>Po włączeniu powiadomień o aktualizacjach aplikacja przesyła do usługi powiadomień token Expo, losowy identyfikator instalacji, język, platformę, wersję aplikacji, numer kompilacji, kanał wydania, kategorię aktualizacji i stan Premium. Wyłączenie tej opcji powoduje żądanie wyrejestrowania po uzyskaniu połączenia. Uprawnienie do powiadomień możesz także cofnąć w ustawieniach systemowych.</p>
 <p>Jeśli usługa wersji jest skonfigurowana, Mote może przesyłać do niej trwały losowy identyfikator instalacji, platformę, wersję aplikacji, numer kompilacji i kanał wydania, niezależnie od zgody na powiadomienia. Rekord statystyki wersji jest przechowywany przez 120 dni od ostatniego przyjętego zgłoszenia; każde przyjęte zgłoszenie odnawia ten okres.</p>
 <h2>4. W jakim celu przetwarzamy te dane</h2>
@@ -180,8 +181,8 @@
 <thead><tr><th>Odbiorca</th><th>Cel</th><th>Kategoria danych</th><th>Polityka prywatności</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Przekaźnik parowania; opcjonalna usługa konta/sesji; synchronizacja uprawnień; przechowywanie szyfrowanej kopii w chmurze</td><td>Nazwa wyświetlana, nastroje, identyfikatory uczestnika i pary, inne metadane oraz przesyłane treści (część szyfrowana); identyfikator sesji i zaszyfrowana kopia zapasowa (jeśli używane)</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Dostarczanie powiadomień zdalnych</td><td>Token push i treść powiadomienia, która może zawierać nazwę wyświetlaną</td><td><a href="https://expo.dev/privacy">https://expo.dev/privacy</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Dostarczanie powiadomień zdalnych</td><td>Treść powiadomienia, która może zawierać nazwę, oraz identyfikatory dostarczenia</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Dostarczanie powiadomień zdalnych</td><td>Token push i treść powiadomienia, która może zawierać nazwę wyświetlaną <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">https://expo.dev/privacy</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Dostarczanie powiadomień zdalnych</td><td>Treść powiadomienia, która może zawierać nazwę, oraz identyfikatory dostarczenia <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Opcjonalne uwierzytelnianie konta</td><td>Token tożsamości, adres e-mail (może to być adres Private Relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Opcjonalne uwierzytelnianie konta</td><td>Token tożsamości (może zawierać dane profilu), adres e-mail</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Serwowanie reklam</td><td>Identyfikator reklamowy, metryki urządzenia i reklam</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

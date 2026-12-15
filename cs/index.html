@@ -70,7 +70,7 @@
     </div>
 
 <h1>Zásady ochrany osobních údajů — Mote</h1>
-<p>Poslední aktualizace: 2026-12-02 · Datum účinnosti: 2026-05-06</p>
+<p>Poslední aktualizace: 2026-12-15 · Datum účinnosti: 2026-05-06</p>
 <h2>1. Kdo jsme</h2>
 <p><strong>Mote</strong> je aplikace pro páry, které si chtějí projevovat uznání. Některé funkce fungují místně. Párování, přenos a volitelné zálohování používají online služby.</p>
 <p><strong>Správce údajů:</strong> Maciej Siemiński — vývojář aplikace Mote. <strong>Kontakt:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Smazání účtu</strong>, použité online, odešle ověřenou žádost o smazání do služby Mote a poté vymaže místní účet, šifrovací materiál a data aplikace. Pokud bylo zařízení offline nebo se žádost nepodařilo potvrdit, kontaktujte <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> pro potvrzení smazání na straně serveru.</p>
 <p>Odinstalování aplikace odstraní místní data aplikace podle operačního systému, ale samo o sobě nezaručuje smazání přihlášeného účtu na serveru ani šifrované zálohy.</p>
 <h3 id="remote-notifications">3.11 Oznámení a aktualizace</h3>
-<p>Oznámení push může obsahovat zobrazované jméno a zobrazit se na zařízení příjemce.</p>
 <p>Připomínky se plánují v zařízení. Pro oznámení od spárované osoby odesílá Mote párovací službě token Expo, identifikátory páru a uživatele a jazyk. Oznámení doručuje Expo a Apple (APNs) nebo Google (FCM). Ve verzích s přepínačem aktualizací lze tato oznámení samostatně zapnout nebo vypnout v nastavení.</p>
+<p>Data oznámení mohou obsahovat zobrazované jméno a typ události, u jednotlivé změny nálady také označení nálady. Jednotlivé oznámení může zobrazit úryvek z poděkování nebo odpovědi, pokud text dorazil do služby párování bez dodatečného šifrování. Souhrnné oznámení může obsahovat počet událostí.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Je-li služba verzí nakonfigurována, může jí Mote zasílat trvalý náhodný identifikátor instalace, platformu, verzi aplikace, sestavení a distribuční kanál nezávisle na povolení oznámení. Záznam statistiky verzí se uchovává 120 dní od posledního přijatého hlášení; každé přijaté hlášení tuto lhůtu obnoví.</p>
 <h2>4. Proč tato data zpracováváme (účely)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Příjemce</th><th>Účel</th><th>Kategorie dat</th><th>Zásady ochrany soukromí</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Relé pro párování; volitelná služba účtu/relace; synchronizace oprávnění; ukládání šifrované zálohy v cloudu</td><td>Zobrazované jméno, nálady, identifikátory, metadata a přenášený obsah (zčásti šifrovaný), případně identifikátor relace a šifrovaná záloha</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Doručování oznámení push</td><td>Token push a obsah oznámení, který může zahrnovat zobrazované jméno</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Doručování oznámení push</td><td>Identifikátory doručení a obsah oznámení, který může zahrnovat zobrazované jméno</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Doručování oznámení push</td><td>Token push a obsah oznámení, který může zahrnovat zobrazované jméno <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Doručování oznámení push</td><td>Identifikátory doručení a obsah oznámení, který může zahrnovat zobrazované jméno <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Volitelné ověření účtu</td><td>Token identity, e-mailová adresa (může jít o adresu Private Relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Volitelné ověření účtu</td><td>Identifikační token, e-mailová adresa a případně jméno z profilu obsažené v tokenu.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Serve ads</td><td>Advertising ID, device &amp; ad metrics</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

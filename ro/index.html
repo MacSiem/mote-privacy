@@ -70,7 +70,7 @@
     </div>
 
 <h1>Politica de confidențialitate — Mote</h1>
-<p>Ultima actualizare: 2026-12-02 · Data intrării în vigoare: 2026-05-06</p>
+<p>Ultima actualizare: 2026-12-15 · Data intrării în vigoare: 2026-05-06</p>
 <h2>1. Cine suntem</h2>
 <p><strong>Mote</strong> este o aplicație prin care cuplurile își pot exprima aprecierea. Unele funcții sunt locale. Asocierea, transferul și copia de rezervă opțională folosesc servicii online.</p>
 <p><strong>Operator de date:</strong> Maciej Siemiński — dezvoltatorul Mote. <strong>Contact:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Șterge contul</strong>, utilizat în timp ce sunteți online, trimite o solicitare de ștergere autentificată către serviciul Mote și apoi șterge contul local, materialul de criptare și datele aplicației. Dacă dispozitivul a fost offline sau solicitarea nu a putut fi confirmată, contactați <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> pentru a confirma ștergerea de pe server.</p>
 <p>Dezinstalarea aplicației elimină datele locale ale aplicației în funcție de sistemul de operare, dar nu garantează prin ea însăși ștergerea unui cont de server autentificat sau a unei copii de rezervă criptate.</p>
 <h3 id="remote-notifications">3.11 Notificări și actualizări</h3>
-<p>O notificare push poate include numele afișat și poate apărea pe dispozitivul destinatarului.</p>
 <p>Mementourile sunt programate pe dispozitiv. Pentru notificările de la persoana asociată, Mote trimite serviciului de asociere un token Expo, identificatorii perechii și ai utilizatorului, precum și limba. Expo și Apple (APNs) sau Google (FCM) livrează notificările. În versiunile cu opțiune pentru actualizări, poți activa sau dezactiva separat aceste notificări în setări.</p>
+<p>O notificare push poate include numele afișat și tipul evenimentului. Datele de livrare pentru o singură actualizare a dispoziției pot include categoria acesteia. O notificare individuală poate afișa un fragment dintr-un mesaj de apreciere sau răspuns dacă textul a ajuns la serviciul de asociere fără criptare suplimentară. Notificările grupate pot indica numărul de evenimente.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Când serviciul de versiuni este configurat, Mote îi poate trimite un identificator de instalare aleatoriu și persistent, platforma, versiunea aplicației, buildul și canalul de lansare, independent de permisiunea pentru notificări. Înregistrarea statistică a versiunii este păstrată timp de 120 de zile de la ultima raportare acceptată; fiecare raportare acceptată reînnoiește perioada.</p>
 <h2>4. De ce prelucrăm aceste date (scopuri)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Destinatar</th><th>Scop</th><th>Categoria de date</th><th>Politica de confidențialitate</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Releu de asociere; serviciu opțional de cont/sesiune; sincronizarea dreptului; stocarea copiei de rezervă criptate din cloud</td><td>Nume afișat, stări de spirit, identificatori, metadate și conținut transmis (parțial criptat), plus identificator de sesiune și copie criptată, dacă sunt folosite</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Livrarea notificărilor push</td><td>Token push și conținutul notificării, care poate include numele afișat</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Livrarea notificărilor push</td><td>Identificatori de livrare și conținutul notificării, care poate include numele afișat</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Livrarea notificărilor push</td><td>Token push și conținutul notificării, care poate include numele afișat <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Livrarea notificărilor push</td><td>Identificatori de livrare și conținutul notificării, care poate include numele afișat <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autentificare opțională a contului</td><td>Token de identitate, adresă de e-mail (poate fi o adresă Apple private relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Autentificare opțională a contului</td><td>Token de identitate, adresă de e-mail și, dacă apare în token, numele din profil.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Difuzare reclame</td><td>Advertising ID, valori dispozitiv și reclame</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

@@ -70,7 +70,7 @@
     </div>
 
 <h1>Informativa sulla Privacy — Mote</h1>
-<p>Ultimo aggiornamento: 2026-12-02 · Data di entrata in vigore: 2026-05-06</p>
+<p>Ultimo aggiornamento: 2026-12-15 · Data di entrata in vigore: 2026-05-06</p>
 <h2>1. Chi siamo</h2>
 <p><strong>Mote</strong> è un'app per coppie che permette di condividere gesti di apprezzamento. Alcune funzioni sono locali. Associazione, trasferimento e backup facoltativo usano servizi online.</p>
 <p><strong>Titolare del trattamento dei dati:</strong> Maciej Siemiński — lo sviluppatore di Mote. <strong>Contatto:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Elimina account</strong>, utilizzato mentre sei online, invia una richiesta di eliminazione autenticata al servizio Mote e poi cancella l'account locale, il materiale di crittografia e i dati dell'app. Se il dispositivo era offline o la richiesta non ha potuto essere confermata, contatta <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> per confermare l'eliminazione lato server.</p>
 <p>La disinstallazione dell'app rimuove i dati locali dell'app in base al sistema operativo, ma non garantisce da sola l'eliminazione di un account server a cui hai effettuato l'accesso o del backup crittografato.</p>
 <h3 id="remote-notifications">3.11 Notifiche e aggiornamenti</h3>
-<p>La notifica push può contenere il nome visualizzato e comparire sul dispositivo che la riceve.</p>
 <p>I promemoria vengono programmati sul dispositivo. Per le notifiche della persona abbinata, Mote invia al servizio di abbinamento un token Expo, gli identificativi della coppia e dell’utente e la lingua. Expo e Apple (APNs) o Google (FCM) recapitano le notifiche. Nelle versioni con l’opzione per gli aggiornamenti, puoi attivare o disattivare separatamente questi avvisi nelle impostazioni.</p>
+<p>Una notifica push può includere il nome visualizzato e il tipo di evento. I dati di consegna di un singolo aggiornamento dell’umore possono includere la categoria dell’umore. Una singola notifica può mostrare un estratto del messaggio di apprezzamento o della risposta se il testo è arrivato al servizio di associazione senza crittografia aggiuntiva. Le notifiche raggruppate possono includere il numero di eventi.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Quando il servizio versioni è configurato, Mote può inviare un identificatore di installazione casuale e persistente, piattaforma, versione, build e canale di rilascio, indipendentemente dal permesso per le notifiche. Il record delle statistiche di versione viene conservato per 120 giorni dall’ultima segnalazione accettata; ogni segnalazione accettata rinnova tale periodo.</p>
 <h2>4. Perché trattiamo questi dati (finalità)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Destinatari</th><th>Finalità</th><th>Categoria di dati</th><th>Informativa sulla privacy</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Relay di abbinamento; servizio account/sessione opzionale; sincronizzazione dell'abilitazione; archiviazione del backup crittografato in cloud</td><td>Nome visualizzato, stati d'animo, identificativi, metadati e contenuti trasmessi (in parte cifrati), oltre a identificativo di sessione e backup cifrato se utilizzati</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Consegna di notifiche push</td><td>Token push e contenuto della notifica, che può includere il nome visualizzato</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Consegna di notifiche push</td><td>Identificativi di consegna e contenuto della notifica, che può includere il nome visualizzato</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Consegna di notifiche push</td><td>Token push e contenuto della notifica, che può includere il nome visualizzato <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Consegna di notifiche push</td><td>Identificativi di consegna e contenuto della notifica, che può includere il nome visualizzato <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Autenticazione account opzionale</td><td>Token di identità, indirizzo email (potrebbe essere un indirizzo Apple private-relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Autenticazione account opzionale</td><td>Token di identità, indirizzo email ed eventuale nome del profilo incluso nel token.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Pubblicazione di annunci</td><td>ID Pubblicitario, metriche dispositivo e annunci</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

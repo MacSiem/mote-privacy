@@ -70,7 +70,7 @@
     </div>
 
 <h1>سياسة الخصوصية — Mote</h1>
-<p>آخر تحديث: 2026-12-02 · تاريخ السريان: 2026-05-06</p>
+<p>آخر تحديث: 2026-12-15 · تاريخ السريان: 2026-05-06</p>
 <h2>1. من نحن</h2>
 <p><strong>Mote</strong> تطبيق يتيح للشريكين التعبير عن تقدير كل منهما للآخر. تعمل بعض الميزات محليًا، وتستخدم ميزات الاقتران والنقل والنسخ الاحتياطي الاختياري خدمات عبر الإنترنت.</p>
 <p><strong>مراقب البيانات:</strong> Maciej Siemiński — مطور Mote. <strong>الاتصال:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>حذف الحساب</strong>، عند استخدامه أثناء الاتصال بالإنترنت، يرسل طلب حذف موثقًا إلى خدمة Mote، ثم يمسح الحساب المحلي، ومواد التشفير، وبيانات التطبيق. إذا كان الجهاز غير متصل بالإنترنت أو تعذر تأكيد الطلب، فاتصل بـ <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> لتأكيد الحذف من جانب الخادم.</p>
 <p>يؤدي إلغاء تثبيت التطبيق إلى إزالة البيانات المحلية للتطبيق وفقًا لنظام التشغيل، لكنه لا يضمن بحد ذاته حذف حساب خادم مسجل الدخول إليه أو النسخة الاحتياطية المشفرة.</p>
 <h3 id="remote-notifications">3.11 الإشعارات وتحديثات التطبيق</h3>
-<p>قد يتضمن الإشعار الفوري الاسم المعروض وقد يظهر على جهاز الطرف المستلم.</p>
 <p>تُجدول التذكيرات على جهازك. لتلقي إشعارات من الشخص المقترن، يرسل Mote رمز دفع Expo ومعرّفي الاقتران والمستخدم واللغة إلى خدمة الاقتران. توصل Expo وApple ‏(APNs) أو Google ‏(FCM) الإشعارات. في الإصدارات التي تتضمن مفتاحًا لإشعارات التحديث، يمكنك تشغيل هذه الإشعارات أو إيقافها بشكل مستقل من الإعدادات.</p>
+<p>قد تتضمن حمولة إشعار الدفع الاسم المعروض ونوع الحدث، وقد تتضمن إحدى رسائل تحديث المزاج معرّف المزاج أو حالة المزاج. وقد يتضمن إشعار فردي مقتطفًا من نص الشكر أو الرد إذا وصل النص إلى خدمة الإقران من دون تشفير إضافي. وقد تتضمن الإشعارات المجمّعة عدد الأحداث.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>عند إعداد خدمة الإصدارات، قد يرسل Mote معرّف تثبيت عشوائيًا دائمًا والمنصة وإصدار التطبيق ورقم البناء وقناة الإصدار إلى الخدمة، بصرف النظر عن إذن الإشعارات. يُحتفظ بسجل إحصاءات الإصدار لمدة 120 يومًا منذ آخر بلاغ مقبول، وتُجدَّد هذه المدة مع كل بلاغ مقبول.</p>
 <h2>4. لماذا نعالج هذه البيانات (الأغراض)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>المستلم</th><th>الغرض</th><th>فئة البيانات</th><th>سياسة الخصوصية</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>مرحل الاقتران؛ خدمة الحساب/الجلسة الاختيارية؛ مزامنة الاستحقاق؛ تخزين النسخة الاحتياطية المشفرة في السحابة</td><td>الاسم المعروض والحالات المزاجية والمعرّفات والبيانات الوصفية والمحتوى المنقول (جزء منه مشفر)، ومعرّف الجلسة والنسخة الاحتياطية المشفرة عند استخدامهما</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>إيصال الإشعارات الفورية</td><td>رمز الإشعارات ومحتوى الإشعار الذي قد يتضمن الاسم المعروض</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>إيصال الإشعارات الفورية</td><td>معرّفات الإيصال ومحتوى الإشعار الذي قد يتضمن الاسم المعروض</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>إيصال الإشعارات الفورية</td><td>رمز الإشعارات ومحتوى الإشعار الذي قد يتضمن الاسم المعروض <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>إيصال الإشعارات الفورية</td><td>معرّفات الإيصال ومحتوى الإشعار الذي قد يتضمن الاسم المعروض <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>مصادقة الحساب الاختيارية</td><td>رمز الهوية، عنوان البريد الإلكتروني (قد يكون عنوان Private Relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>مصادقة الحساب الاختيارية</td><td>رمز الهوية، البريد الإلكتروني، وقد يتضمن الرمز اسم الملف الشخصي.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>عرض الإعلانات</td><td>معرف الإعلان، مقاييس الجهاز والإعلان</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

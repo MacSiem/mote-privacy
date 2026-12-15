@@ -70,7 +70,7 @@
     </div>
 
 <h1>Tietosuojakäytäntö — Mote</h1>
-<p>Viimeksi päivitetty: 2026-12-02 · Voimaantulopäivä: 2026-05-06</p>
+<p>Viimeksi päivitetty: 2026-12-15 · Voimaantulopäivä: 2026-05-06</p>
 <h2>1. Keitä olemme</h2>
 <p><strong>Mote</strong> on sovellus, jolla parit voivat osoittaa arvostusta toisilleen. Osa toiminnoista toimii paikallisesti. Pariliitos, tiedonsiirto ja valinnainen varmuuskopiointi käyttävät verkkopalveluja.</p>
 <p><strong>Rekisterinpitäjä:</strong> Maciej Siemiński — Mote-sovelluksen kehittäjä. <strong>Yhteyshenkilö:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Tilin poistaminen</strong>, kun käytät sitä verkossa, lähettää todennetun poistopyynnön Mote-palvelulle ja tyhjentää sen jälkeen paikallisen tilin, salausmateriaalin ja sovelluksen tiedot. Jos laite oli offline-tilassa tai pyyntöä ei voitu vahvistaa, ota yhteyttä osoitteeseen <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> vahvistaaksesi poiston palvelinpuolella.</p>
 <p>Sovelluksen asennuksen poistaminen poistaa sovelluskohtaiset paikalliset tiedot käyttöjärjestelmän toimintatavan mukaisesti, mutta ei sellaisenaan takaa kirjautuneen palvelintilin tai salatun varmuuskopion poistamista.</p>
 <h3 id="remote-notifications">3.11 Ilmoitukset ja päivitykset</h3>
-<p>Push-ilmoitus voi sisältää näyttönimen ja näkyä vastaanottajan laitteella.</p>
 <p>Muistutukset ajastetaan laitteessa. Pariksi liitetyn henkilön ilmoituksia varten Mote lähettää pariliitospalvelulle Expo-tunnisteen, parin ja käyttäjän tunnisteet sekä kielen. Ilmoitukset välittävät Expo ja Apple (APNs) tai Google (FCM). Jos versiossa on päivitysilmoitusten asetus, voit ottaa ne erikseen käyttöön tai poistaa ne käytöstä asetuksissa.</p>
+<p>Push-ilmoitus voi sisältää näyttönimen ja tapahtumatyypin. Yksittäisen mielialapäivityksen toimitustiedoissa voi olla myös mielialaluokka. Yksittäinen ilmoitus voi näyttää otteen kiitoksesta tai vastauksesta, jos teksti saapui pariliitospalveluun ilman lisäsalausta. Koosteilmoitus voi sisältää tapahtumien määrän.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Kun versiopalvelu on määritetty, Mote voi lähettää sille pysyvän satunnaisen asennustunnisteen, alustan, sovellusversion, koontinumeron ja julkaisukanavan ilmoitusluvasta riippumatta. Versiotilastotietuetta säilytetään 120 päivää viimeisestä hyväksytystä ilmoituksesta; jokainen hyväksytty ilmoitus uusii määräajan.</p>
 <h2>4. Miksi käsittelemme näitä tietoja (tarkoitukset)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Vastaanottaja</th><th>Tarkoitus</th><th>Tietoluokka</th><th>Tietosuojakäytäntö</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Pariliitosrele; valinnainen tili-/istuntopalvelu; oikeuden synkronointi; salatun pilvivarmuuskopion tallennus</td><td>Näyttönimi, mielialat, tunnisteet, metatiedot ja siirrettävä sisältö (osittain salattu) sekä tarvittaessa istuntotunniste ja salattu varmuuskopio</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Push-ilmoitusten lähettäminen</td><td>Push-tunniste ja ilmoituksen sisältö, jossa voi olla näyttönimi</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Push-ilmoitusten lähettäminen</td><td>Toimitustunnisteet ja ilmoituksen sisältö, jossa voi olla näyttönimi</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Push-ilmoitusten lähettäminen</td><td>Push-tunniste ja ilmoituksen sisältö, jossa voi olla näyttönimi <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Push-ilmoitusten lähettäminen</td><td>Toimitustunnisteet ja ilmoituksen sisältö, jossa voi olla näyttönimi <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Valinnainen tilin todennus</td><td>Identiteettitunniste, sähköpostiosoite (voi olla Applen private relay -osoite)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Valinnainen tilin todennus</td><td>Tunnistetunnus, sähköpostiosoite ja mahdollinen tunnuksen sisältämä profiilinimi.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Mainosten näyttäminen</td><td>Mainostunnus, laite- ja mainostilastot</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

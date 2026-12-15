@@ -70,7 +70,7 @@
     </div>
 
 <h1>Privacybeleid — Mote</h1>
-<p>Laatst bijgewerkt: 2026-12-02 · Ingangsdatum: 2026-05-06</p>
+<p>Laatst bijgewerkt: 2026-12-15 · Ingangsdatum: 2026-05-06</p>
 <h2>1. Wie we zijn</h2>
 <p><strong>Mote</strong> is een app waarmee partners hun waardering kunnen delen. Sommige functies werken lokaal. Koppeling, overdracht en de optionele back-up gebruiken online diensten.</p>
 <p><strong>Verwerkingsverantwoordelijke:</strong> Maciej Siemiński — de ontwikkelaar van Mote. <strong>Contact:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>Account verwijderen</strong>, gebruikt terwijl u online bent, stuurt een geverifieerd verwijderingsverzoek naar de Mote-service en wist vervolgens het lokale account, het versleutelingsmateriaal en de app-gegevens. Als het apparaat offline was of het verzoek niet kon worden bevestigd, neem dan contact op met <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> om de verwijdering aan de serverzijde te bevestigen.</p>
 <p>Het verwijderen van de app verwijdert lokale app-gegevens volgens het besturingssysteem, maar garandeert op zichzelf niet de verwijdering van een ingelogd serveraccount of versleutelde back-up.</p>
 <h3 id="remote-notifications">3.11 Meldingen en updates</h3>
-<p>Een pushmelding kan de weergavenaam bevatten en op het ontvangende apparaat verschijnen.</p>
 <p>Herinneringen worden op je apparaat gepland. Voor meldingen van de gekoppelde persoon stuurt Mote een Expo-pushtoken, de identificatie van het paar en de gebruiker, en de taal naar de koppelservice. Expo en Apple (APNs) of Google (FCM) bezorgen de meldingen. In versies met een schakelaar voor updatemeldingen kun je deze afzonderlijk in- of uitschakelen in de instellingen.</p>
+<p>Een pushmelding kan de weergavenaam en het type gebeurtenis bevatten. De bezorggegevens van één stemmingsupdate kunnen ook de stemmingscategorie bevatten. Een afzonderlijke melding kan een fragment van waardering of een antwoord tonen als de tekst zonder extra versleuteling bij de koppeldienst binnenkwam. Een gebundelde melding kan het aantal gebeurtenissen bevatten.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>Als de versiedienst is geconfigureerd, kan Mote een blijvende willekeurige installatie-ID, platform, appversie, build en uitgavekanaal naar de dienst sturen, onafhankelijk van de toestemming voor meldingen. De versiestatistiekregistratie wordt 120 dagen na de laatst geaccepteerde melding bewaard; elke geaccepteerde melding vernieuwt deze termijn.</p>
 <h2>4. Waarom we deze gegevens verwerken (doeleinden)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>Ontvanger</th><th>Doeleind</th><th>Gegevenscategorie</th><th>Privacybeleid</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>Koppeling-relay; optionele account-/sessiedienst; synchronisatie van rechten; opslag van versleutelde cloudback-up</td><td>Weergavenaam, stemmingen, identificatiecodes, metadata en verzonden inhoud (deels versleuteld), plus sessiecode en versleutelde back-up indien gebruikt</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>Bezorging van pushmeldingen</td><td>Pushtoken en meldingsinhoud, mogelijk met weergavenaam</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>Bezorging van pushmeldingen</td><td>Bezorgcodes en meldingsinhoud, mogelijk met weergavenaam</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>Bezorging van pushmeldingen</td><td>Pushtoken en meldingsinhoud, mogelijk met weergavenaam <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>Bezorging van pushmeldingen</td><td>Bezorgcodes en meldingsinhoud, mogelijk met weergavenaam <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>Optionele accountauthenticatie</td><td>Identiteitstoken, e-mailadres (kan een Apple private-relay-adres zijn)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>Optionele accountauthenticatie</td><td>Identiteitstoken, e-mailadres en eventueel de profielnaam in het token.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>Advertenties tonen</td><td>Reclame-ID, apparaat- &amp; advertentiemetrieken</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

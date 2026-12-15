@@ -70,7 +70,7 @@
     </div>
 
 <h1>מדיניות פרטיות — Mote</h1>
-<p>עודכן לאחרונה: 2026-12-02 · תאריך כניסה לתוקף: 2026-05-06</p>
+<p>עודכן לאחרונה: 2026-12-15 · תאריך כניסה לתוקף: 2026-05-06</p>
 <h2>1. מי אנחנו</h2>
 <p><strong>Mote</strong> היא אפליקציה שמאפשרת לבני זוג להביע הערכה זה לזה. חלק מהתכונות פועלות במכשיר עצמו. צימוד, העברה וגיבוי אופציונלי משתמשים בשירותים מקוונים.</p>
 <p><strong>בקר נתונים:</strong> Maciej Siemiński — מפתח Mote. <strong>יצירת קשר:</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p><strong>מחק חשבון</strong>, כאשר משתמשים בו במצב מקוון, שולח בקשת מחיקה מאומתת לשירות Mote, ולאחר מכן מנקה את החשבון המקומי, חומר ההצפנה ונתוני האפליקציה. אם המכשיר היה במצב לא מקוון או שלא ניתן היה לאשר את הבקשה, צרו קשר עם <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> כדי לאשר את המחיקה בצד השרת.</p>
 <p>הסרת ההתקנה של האפליקציה מסירה נתונים מקומיים של האפליקציה בהתאם למערכת ההפעלה, אך אין בכך כדי להבטיח כשלעצמה מחיקה של חשבון שרת מחובר או של הגיבוי המוצפן.</p>
 <h3 id="remote-notifications">3.11 התראות ועדכוני אפליקציה</h3>
-<p>הודעות דחיפה עשויות לכלול את שם התצוגה ולהופיע במכשיר הנמען.</p>
 <p>התזכורות מתוזמנות במכשיר. לצורך התראות מהאדם המקושר, Mote שולחת לשירות הקישור אסימון דחיפה של Expo, מזהי צמד ומשתמש ואת השפה. ההתראות נמסרות דרך Expo ודרך Apple ‏(APNs) או Google ‏(FCM). בגרסאות הכוללות מתג להתראות עדכון, ניתן להפעיל או לכבות אותן בנפרד בהגדרות.</p>
+<p>הודעת דחיפה עשויה לכלול את שם התצוגה ואת סוג האירוע. נתוני המסירה של עדכון מצב רוח יחיד עשויים לכלול את קטגוריית מצב הרוח. הודעה יחידה עשויה להציג קטע מהודעת הערכה או מתגובה כתובה אם הטקסט הגיע לשירות הצימוד ללא הצפנה נוספת. הודעה מקובצת עשויה לכלול את מספר האירועים.</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>כאשר שירות הגרסאות מוגדר, Mote עשויה לשלוח אליו מזהה התקנה אקראי וקבוע, פלטפורמה, גרסת אפליקציה, מספר build וערוץ הפצה, ללא תלות בהרשאה להתראות. רשומת סטטיסטיקת הגרסה נשמרת למשך 120 יום מהדיווח האחרון שהתקבל; כל דיווח שהתקבל מחדש את התקופה.</p>
 <h2>4. מדוע אנו מעבדים נתונים אלה (מטרות)</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>נתונים</th><th>היכן הם נשמרים</th><th>כמה זמן</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>ממסר התאמה; שירות חשבון/סשן אופציונלי; סנכרון זכאות; אחסון גיבוי מוצפן בענן</td><td>שם תצוגה, רישומי מצב רוח, מזהים, נתוני עזר ותוכן מועבר (מוצפן בחלקו), וכן מזהה הפעלה וגיבוי מוצפן אם נעשה בהם שימוש</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>מסירת הודעות דחיפה</td><td>אסימון דחיפה ותוכן הודעה שעשוי לכלול שם תצוגה</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>מסירת הודעות דחיפה</td><td>מזהי מסירה ותוכן הודעה שעשוי לכלול שם תצוגה</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>מסירת הודעות דחיפה</td><td>אסימון דחיפה ותוכן הודעה שעשוי לכלול שם תצוגה <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>מסירת הודעות דחיפה</td><td>מזהי מסירה ותוכן הודעה שעשוי לכלול שם תצוגה <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>אימות חשבון אופציונלי</td><td>אסימון זהות, כתובת דוא"ל (עשויה להיות כתובת Apple Private Relay)</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>אימות חשבון אופציונלי</td><td>אסימון זהות, כתובת דוא״ל ושם פרופיל אם הוא מופיע באסימון.</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>הצגת מודעות</td><td>Advertising ID, device &amp; ad metrics</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>

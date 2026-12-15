@@ -70,7 +70,7 @@
     </div>
 
 <h1>隐私政策 — Mote</h1>
-<p>最后更新日期：2026-12-02 · 生效日期：2026-05-06</p>
+<p>最后更新日期：2026-12-15 · 生效日期：2026-05-06</p>
 <h2>1. 我们是谁</h2>
 <p><strong>Mote</strong> 是一款让伴侣互相表达感谢的应用。部分功能在设备上运行。配对、传输和可选备份使用在线服务。</p>
 <p><strong>数据控制者：</strong> Maciej Siemiński — Mote 的开发者。 <strong>联系方式：</strong> <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a></p>
@@ -146,8 +146,8 @@
 <p>在联网状态下使用<strong>删除账户</strong>会向 Mote 服务发送经过身份验证的删除请求，然后清除本地账户、加密材料和应用数据。如果设备处于离线状态或请求无法确认，请联系 <a href="mailto:mail@macsiem.dev">mail@macsiem.dev</a> 以确认服务器端已删除。</p>
 <p>卸载应用会根据操作系统删除应用本地数据，但这本身并不能保证已登录的服务器账户或加密备份被删除。</p>
 <h3 id="remote-notifications">3.11 通知与应用更新</h3>
-<p>推送通知可能包含显示名称，并可能显示在接收方的设备上。</p>
 <p>提醒在设备上安排。为接收配对方的通知，Mote 会向配对服务发送 Expo 推送令牌、配对标识符、用户标识符和语言。通知由 Expo 与 Apple（APNs）或 Google（FCM）送达。在提供更新通知开关的版本中，可在设置中单独开启或关闭此类通知。</p>
+<p>推送通知可能包含显示名称和事件类型。单次心情更新的投递数据可能包含心情类别。如果感谢消息或回复在没有额外加密的情况下到达配对服务，单条通知可能显示部分文字。合并通知可能包含事件数量。</p>
 <p><a lang="en" hreflang="en" href="../en/#remote-notifications">Notification registration details (English)</a></p>
 <p>配置版本服务后，Mote 可能向该服务发送持久随机安装标识符、平台、应用版本、构建号和发布渠道，与通知权限无关。 版本统计记录在最近一次被接受的报告后保留 120 天；每次接受报告都会重新计算该期限。</p>
 <h2>4. 我们为何处理这些数据（目的）</h2>
@@ -174,8 +174,8 @@
 <thead><tr><th>接收方</th><th>目的</th><th>数据类别</th><th>隐私政策</th></tr></thead>
 <tbody>
 <tr><td>Cloudflare, Inc.</td><td>配对中继；可选的账户/会话服务；权益同步；加密云备份存储</td><td>显示名称、心情、标识符、元数据和传输的内容（部分加密），以及使用相关功能时的会话标识符和加密备份</td><td><a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></td></tr>
-<tr><td>Expo</td><td>投递推送通知</td><td>推送令牌以及可能包含显示名称的通知内容</td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
-<tr><td>Apple (APNs) / Google (FCM)</td><td>投递推送通知</td><td>投递标识符以及可能包含显示名称的通知内容</td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
+<tr><td>Expo</td><td>投递推送通知</td><td>推送令牌以及可能包含显示名称的通知内容 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://expo.dev/privacy">Expo</a></td></tr>
+<tr><td>Apple (APNs) / Google (FCM)</td><td>投递推送通知</td><td>投递标识符以及可能包含显示名称的通知内容 <a href="#remote-notifications">§ 3.11</a></td><td><a href="https://www.apple.com/legal/privacy/">Apple</a> / <a href="https://policies.google.com/privacy">Google</a></td></tr>
 <tr><td>Apple Inc. (Sign in with Apple)</td><td>可选的账户身份验证</td><td>身份令牌, 电子邮件地址（可能是 Apple 转发地址）</td><td><a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></td></tr>
 <tr><td>Google LLC (Google Sign-In)</td><td>可选的账户身份验证</td><td>身份令牌、电子邮件地址，以及令牌可能包含的个人资料名称。</td><td><a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></td></tr>
 <tr><td>Unity Technologies (Unity Ads)</td><td>提供广告</td><td>广告 ID, 设备和广告指标</td><td><a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a></td></tr>
