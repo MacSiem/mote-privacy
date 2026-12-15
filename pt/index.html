@@ -109,6 +109,7 @@
 <li>restaurar compras busca novamente seus direitos existentes de Apple / Google.</li>
 </ul>
 <p>Produtos disponíveis: assinatura anual, desbloqueio vitalício, gorjeta opcional.</p>
+<p id="family-premium">O Premium familiar no Android é opcional e exige uma conta Mote e confirmação para associar uma compra elegível. Além da validação local, Mote envia o ID do produto e o token de compra ao Cloudflare para verificação com o Google. O serviço guarda o token cifrado, seu hash, IDs de conta e associação, estado da compra e hora da verificação para fornecer acesso e prevenir abusos. Os registros de compra permanecem até excluir a conta; a associação, até sair ou ser revogada. Os hashes de convite expiram em 10 minutos e são limpos numa solicitação posterior. No iOS, o Compartilhamento Familiar da Apple usa StoreKit sem enviar recibos a esse serviço. Premium não compartilha entradas nem backups. Excluir a conta não cancela a assinatura da loja.</p>
 <h3>3.6 Permissões do dispositivo</h3>
 <ul>
 <li>Câmera: escanear um código QR para parear dispositivos (opcional).</li>
@@ -204,7 +205,7 @@
 <tr><td>Dados sincronizados e metadados, incluindo identificadores e nomes</td><td>Serviço de pareamento e dispositivo de destino</td><td>O registro do par expira após 365 dias sem atividade. A atividade renova esse prazo. Cópias do destinatário, backups e registros dos provedores não são excluídos automaticamente.</td></tr>
 <tr><td>ID de Publicidade</td><td>Sistemas Unity Ads</td><td>De acordo com a política de retenção de Unity</td></tr>
 <tr><td>Dados de falha Sentry</td><td>Sistemas Sentry</td><td>No plano atual do Sentry da Mote, os eventos de erro são mantidos por 30 dias; a retenção de outros dados depende da configuração</td></tr>
-<tr><td>Token de compra / recibo IAP</td><td>Seu dispositivo + Apple / Google</td><td>Até você desinstalar; Apple / Google mantêm registros de transação de acordo com suas próprias políticas</td></tr>
+<tr><td>Token de compra / recibo IAP</td><td>Seu dispositivo + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Até você desinstalar; Apple / Google mantêm registros de transação de acordo com suas próprias políticas; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>JWT de sessão</td><td>Seu dispositivo (armazenamento seguro)</td><td>Até 30 dias, renovável durante os últimos 7 dias; removido quando você sai</td></tr>
 <tr><td>Vínculo com o provedor, registro de conta interno, registro de direito</td><td>Backend do Mote (Cloudflare)</td><td>Até você usar Excluir conta ou pedir ao suporte para excluí-lo</td></tr>
 <tr><td>Backup criptografado na nuvem</td><td>Backend do Mote (Cloudflare)</td><td>Até você excluir sua conta, solicitar a exclusão, ou um novo backup substituí-lo</td></tr>

@@ -109,6 +109,7 @@
 <li>恢复购买会从 Apple / Google 重新获取您现有的授权。</li>
 </ul>
 <p>可用产品：年度订阅、终身解锁、可选打赏罐。</p>
+<p id="family-premium">Android 家庭 Premium 为可选功能，关联符合条件的购买需要 Mote 账户及确认。除本地验证外，Mote 会将产品 ID 和购买令牌发送至 Cloudflare 服务，由 Google 验证。服务保存加密令牌、令牌哈希、账户和成员 ID、购买状态及验证时间，用于提供访问权限和防止滥用。购买记录保留至账户删除；成员关系在退出或撤销时删除。邀请哈希在 10 分钟后失效，并在后续请求中清理。iOS 的 Apple 家人共享使用 StoreKit，不向此家庭服务发送收据。共享 Premium 不共享记录或备份。删除 Mote 账户不会取消商店订阅。</p>
 <h3>3.6 设备权限</h3>
 <ul>
 <li>相机：扫描二维码以配对设备（可选）。</li>
@@ -204,7 +205,7 @@
 <tr><td>同步的数据和元数据，包括标识符和名称</td><td>配对服务和接收方设备</td><td>配对记录在 365 天无活动后过期，活动会重置期限。接收方的副本、备份和提供商的日志不会因此自动删除。</td></tr>
 <tr><td>广告 ID</td><td>Unity Ads 系统</td><td>根据 Unity 的保留政策</td></tr>
 <tr><td>Sentry 崩溃数据</td><td>Sentry 系统</td><td>在 Mote 当前的 Sentry 方案中，错误事件保留 30 天；其他数据的保留期限取决于配置</td></tr>
-<tr><td>IAP 购买令牌 / 收据</td><td>您的设备 + Apple / Google</td><td>直到您卸载；Apple / Google 根据其自身政策保留交易记录</td></tr>
+<tr><td>IAP 购买令牌 / 收据</td><td>您的设备 + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>直到您卸载；Apple / Google 根据其自身政策保留交易记录; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>会话 JWT</td><td>您的设备（安全存储）</td><td>最长 30 天，可在最后 7 天内刷新；登出时移除</td></tr>
 <tr><td>服务提供方链接、内部账户记录、权益记录</td><td>Mote 后端（Cloudflare）</td><td>直到您使用删除账户或要求支持团队删除</td></tr>
 <tr><td>加密云备份</td><td>Mote 后端（Cloudflare）</td><td>直到您删除账户、请求删除，或新备份将其替换</td></tr>

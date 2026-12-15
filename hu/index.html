@@ -109,6 +109,7 @@
 <li>a vásárlások visszaállítása újra lekéri a meglévő jogosultságait az Apple / Google rendszerekből.</li>
 </ul>
 <p>Elérhető termékek: éves előfizetés, élettartamra szóló feloldás, opcionális borravaló.</p>
+<p id="family-premium">Az Android családi Premium választható, és Mote-fiókot, valamint a jogosult vásárlás összekapcsolásának megerősítését igényli. A helyi ellenőrzés mellett Mote a termékazonosítót és a vásárlási tokent a Cloudflare szolgáltatásnak küldi Google-ellenőrzésre. A szolgáltatás titkosított tokent, hashértéket, fiók- és tagsági azonosítókat, vásárlási állapotot és ellenőrzési időt tárol a hozzáféréshez és visszaélések megelőzéséhez. A vásárlási adatok a fiók törléséig, a tagság kilépésig vagy visszavonásig maradnak. A meghívóhashek 10 perc után lejárnak, és egy későbbi kéréskor törlődnek. Az Apple Családi megosztása iOS-en StoreKitet használ, bizonylatküldés nélkül e szolgáltatásnak. A Premium nem oszt meg bejegyzéseket vagy mentéseket. A fióktörlés nem mondja le az áruházi előfizetést.</p>
 <h3>3.6 Eszközengedélyek</h3>
 <ul>
 <li>Kamera: QR-kód beolvasása az eszközök párosításához (opcionális).</li>
@@ -204,7 +205,7 @@
 <tr><td>Szinkronizált adatok és metaadatok, ideértve az azonosítókat és neveket</td><td>Párosítási szolgáltatás és a címzett eszköze</td><td>A párosítás rekordja 365 nap tétlenség után lejár. Az aktivitás újraindítja a határidőt. A címzett másolatai, a mentések és a szolgáltatói naplók nem törlődnek automatikusan.</td></tr>
 <tr><td>Hirdetési azonosító</td><td>Unity Ads rendszerek</td><td>A Unity adatmegőrzési szabályzata szerint</td></tr>
 <tr><td>Sentry összeomlási adatok</td><td>Sentry rendszerek</td><td>A Mote jelenlegi Sentry-csomagjában a hibaeseményeket 30 napig őrzik; az egyéb adatok megőrzése a beállításoktól függ</td></tr>
-<tr><td>IAP vásárlási token / nyugta</td><td>Az Ön eszköze + Apple / Google</td><td>Amíg el nem távolítja; az Apple / Google a saját szabályzataik szerint őrzik meg a tranzakciós rekordokat</td></tr>
+<tr><td>IAP vásárlási token / nyugta</td><td>Az Ön eszköze + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Amíg el nem távolítja; az Apple / Google a saját szabályzataik szerint őrzik meg a tranzakciós rekordokat; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Munkamenet-JWT</td><td>Az Ön eszköze (biztonságos tároló)</td><td>Legfeljebb 30 nap, az utolsó 7 napban megújítható; kijelentkezéskor törlődik</td></tr>
 <tr><td>Szolgáltatói kapcsolat, belső fiókrekord, jogosultsági rekord</td><td>Mote backend (Cloudflare)</td><td>Amíg Ön nem használja a Fiók törlése funkciót, vagy nem kéri a támogatástól a törlést</td></tr>
 <tr><td>Titkosított felhő-biztonsági mentés</td><td>Mote backend (Cloudflare)</td><td>Amíg Ön nem törli a fiókját, nem kér törlést, vagy egy új biztonsági mentés le nem cseréli</td></tr>

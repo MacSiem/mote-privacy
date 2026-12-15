@@ -109,6 +109,7 @@
 <li>gjenopprett kjøp henter dine eksisterende rettigheter fra Apple / Google på nytt.</li>
 </ul>
 <p>Tilgjengelige produkter: årlig abonnement, livstidsopplåsing, valgfri tips-krukke.</p>
+<p id="family-premium">Familie-Premium på Android er valgfritt og krever Mote-konto og bekreftelse for å knytte et kvalifisert kjøp. I tillegg til lokal kontroll sender Mote produkt-ID og kjøpstoken til Cloudflare for kontroll hos Google. Tjenesten lagrer kryptert token, hash, konto- og medlems-ID-er, kjøpsstatus og kontrolltid for tilgang og misbruksvern. Kjøpsdata beholdes til kontoen slettes; medlemskap til utmelding eller tilbakekalling. Invitasjonshasher utløper etter 10 minutter og ryddes ved en senere forespørsel. Apples Familiedeling på iOS bruker StoreKit uten å sende kvitteringen til denne tjenesten. Premium deler ikke innlegg eller sikkerhetskopier. Kontosletting avslutter ikke butikkabonnementet.</p>
 <h3>3.6 Enhetstillatelser</h3>
 <ul>
 <li>Kamera: skann en QR-kode for å pare enheter (valgfritt).</li>
@@ -204,7 +205,7 @@
 <tr><td>Synkroniserte data og metadata, inkludert identifikatorer og navn</td><td>Paringstjenesten og mottakerens enhet</td><td>Paringsposten utløper etter 365 dager uten aktivitet. Aktivitet fornyer fristen. Kopier hos mottakeren, sikkerhetskopier og leverandørlogger slettes ikke automatisk.</td></tr>
 <tr><td>Annonserings-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys retningslinjer for oppbevaring</td></tr>
 <tr><td>Sentry krasjdata</td><td>Sentry-systemer</td><td>I Motes gjeldende Sentry-plan lagres feilhendelser i 30 dager; lagring av andre data avhenger av innstillingene</td></tr>
-<tr><td>IAP kjøpstoken / kvittering</td><td>Din enhet + Apple / Google</td><td>Til du avinstallerer; Apple / Google beholder transaksjonsposter i henhold til deres egne retningslinjer</td></tr>
+<tr><td>IAP kjøpstoken / kvittering</td><td>Din enhet + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Til du avinstallerer; Apple / Google beholder transaksjonsposter i henhold til deres egne retningslinjer; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Økt-JWT</td><td>Din enhet (sikker lagring)</td><td>Opptil 30 dager, kan fornyes i løpet av de siste 7 dagene; fjernes når du logger ut</td></tr>
 <tr><td>Leverandørkobling, intern kontopost, rettighetspost</td><td>Mote-backend (Cloudflare)</td><td>Til du bruker Slett konto eller ber support om å slette den</td></tr>
 <tr><td>Kryptert sikkerhetskopi i skyen</td><td>Mote-backend (Cloudflare)</td><td>Til du sletter kontoen din, ber om sletting, eller en ny sikkerhetskopi erstatter den</td></tr>

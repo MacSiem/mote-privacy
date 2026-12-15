@@ -109,6 +109,7 @@
 <li>la restauration des achats récupère vos droits existants auprès d'Apple / Google.</li>
 </ul>
 <p>Produits disponibles : abonnement annuel, déblocage à vie, pourboire facultatif.</p>
+<p id="family-premium">Premium familial sur Android est facultatif et nécessite un compte Mote et une confirmation pour associer un achat éligible. En plus de la validation locale, Mote transmet l’identifiant du produit et le jeton d’achat à Cloudflare pour vérification auprès de Google. Le service conserve le jeton chiffré, son empreinte, les identifiants de compte et d’adhésion, l’état d’achat et l’heure de vérification pour l’accès et la prévention des abus. Les achats sont conservés jusqu’à la suppression du compte, les adhésions jusqu’au départ ou à la révocation. Les empreintes d’invitation expirent après 10 minutes et sont nettoyées lors d’une requête ultérieure. Sur iOS, le partage familial Apple utilise StoreKit sans transmettre le reçu à ce service. Premium ne partage ni entrées ni sauvegardes. Supprimer le compte ne résilie pas l’abonnement du magasin.</p>
 <h3>3.6 Permissions de l'appareil</h3>
 <ul>
 <li>Appareil photo : scanner un code QR pour associer les appareils (facultatif).</li>
@@ -205,7 +206,7 @@
 <tr><td>Identifiants et noms de paire</td><td>Appareils et service</td><td>Le dossier actif expire après 365 jours sans activité ; l’activité renouvelle ce délai. La suppression locale ne garantit pas celle des copies du serveur ou du partenaire</td></tr>
 <tr><td>Identifiant publicitaire</td><td>Systèmes Unity Ads</td><td>Selon la politique de rétention de Unity</td></tr>
 <tr><td>Données de plantage Sentry</td><td>Systèmes Sentry</td><td>Dans le forfait Sentry actuel de Mote, les événements d’erreur sont conservés pendant 30 jours ; la conservation des autres données dépend de la configuration</td></tr>
-<tr><td>Jeton / reçu d'achat IAP</td><td>Votre appareil + Apple / Google</td><td>Jusqu'à la désinstallation ; Apple / Google conservent les enregistrements de transaction selon leurs propres politiques</td></tr>
+<tr><td>Jeton / reçu d'achat IAP</td><td>Votre appareil + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Jusqu'à la désinstallation ; Apple / Google conservent les enregistrements de transaction selon leurs propres politiques; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>JWT de session</td><td>Votre appareil (stockage sécurisé)</td><td>Jusqu'à 30 jours, renouvelable pendant les 7 derniers jours ; supprimé lors de la déconnexion</td></tr>
 <tr><td>Lien avec le fournisseur, enregistrement de compte interne, enregistrement de droit</td><td>Backend Mote (Cloudflare)</td><td>Jusqu'à ce que vous utilisiez Supprimer le compte ou demandiez au support de le supprimer</td></tr>
 <tr><td>Sauvegarde chiffrée dans le cloud</td><td>Backend Mote (Cloudflare)</td><td>Jusqu'à la suppression de votre compte, une demande de suppression, ou son remplacement par une nouvelle sauvegarde</td></tr>

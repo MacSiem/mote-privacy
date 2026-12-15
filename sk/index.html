@@ -109,6 +109,7 @@
 <li>obnovenie nákupov znovu získa vaše existujúce nároky od Apple / Google.</li>
 </ul>
 <p>Dostupné produkty: ročné predplatné, doživotné odomknutie, voliteľná darčeková nádoba.</p>
+<p id="family-premium">Rodinné Premium na Androide je voliteľné a vyžaduje účet Mote a potvrdenie prepojenia oprávneného nákupu. Okrem miestneho overenia Mote posiela ID produktu a nákupný token službe Cloudflare na overenie v Google. Služba uchováva šifrovaný token, hash, ID účtu a členstva, stav nákupu a čas overenia pre prístup a prevenciu zneužitia. Nákupné záznamy zostávajú do vymazania účtu; členstvo do odchodu či odvolania. Hashe pozvánok vypršia po 10 minútach a odstránia sa pri neskoršej požiadavke. Rodinné zdieľanie Apple na iOS používa StoreKit bez odoslania účtenky tejto službe. Premium nezdieľa záznamy ani zálohy. Vymazanie účtu neruší predplatné obchodu.</p>
 <h3>3.6 Povolenia zariadenia</h3>
 <ul>
 <li>Kamera: skenovanie QR kódu na spárovanie zariadení (voliteľné).</li>
@@ -204,7 +205,7 @@
 <tr><td>Synchronizované údaje a metadáta vrátane identifikátorov a mien</td><td>Párovacia služba a zariadenie príjemcu</td><td>Záznam páru vyprší po 365 dňoch nečinnosti. Aktivita obnoví lehotu. Kópie príjemcu, zálohy a protokoly poskytovateľov sa automaticky nevymažú.</td></tr>
 <tr><td>ID reklamy</td><td>Systémy Unity Ads</td><td>Podľa politiky uchovávania spoločnosti Unity</td></tr>
 <tr><td>Údaje o páde Sentry</td><td>Systémy Sentry</td><td>V súčasnom pláne Sentry pre Mote sa udalosti chýb uchovávajú 30 dní; uchovávanie ostatných údajov závisí od nastavení</td></tr>
-<tr><td>Nákupný token / potvrdenie IAP</td><td>Vaše zariadenie + Apple / Google</td><td>Kým neodinstalujete; Apple / Google uchovávajú záznamy transakcií podľa ich vlastných zásad</td></tr>
+<tr><td>Nákupný token / potvrdenie IAP</td><td>Vaše zariadenie + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Kým neodinstalujete; Apple / Google uchovávajú záznamy transakcií podľa ich vlastných zásad; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>JWT token relácie</td><td>Vaše zariadenie (bezpečné úložisko)</td><td>Až 30 dní, obnoviteľný počas posledných 7 dní; odstránený pri odhlásení</td></tr>
 <tr><td>Prepojenie s poskytovateľom, interný záznam účtu, záznam nároku</td><td>Backend Mote (Cloudflare)</td><td>Kým nepoužijete možnosť Vymazať účet alebo nepožiadate podporu o jeho vymazanie</td></tr>
 <tr><td>Šifrovaná záloha v cloude</td><td>Backend Mote (Cloudflare)</td><td>Kým nevymažete svoj účet, nepožiadate o vymazanie, alebo ju nenahradí nová záloha</td></tr>

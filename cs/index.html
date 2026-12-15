@@ -109,6 +109,7 @@
 <li>obnovení nákupů znovu načte vaše stávající oprávnění od Apple / Google.</li>
 </ul>
 <p>Dostupné produkty: roční předplatné, doživotní odemknutí, volitelná pokladnička na spropitné.</p>
+<p id="family-premium">Rodinné Premium na Androidu je volitelné a vyžaduje účet Mote a potvrzení propojení způsobilého nákupu. Vedle místního ověření Mote posílá ID produktu a nákupní token službě Cloudflare k ověření u Googlu. Služba ukládá šifrovaný token, hash, ID účtu a členství, stav nákupu a čas ověření pro přístup a prevenci zneužití. Nákupní záznamy zůstávají do smazání účtu; členství do odchodu či odvolání. Hashe pozvánek vyprší po 10 minutách a odstraní se při pozdějším požadavku. Rodinné sdílení Apple na iOS používá StoreKit bez odeslání účtenky této službě. Premium nesdílí záznamy ani zálohy. Smazání účtu neruší předplatné obchodu.</p>
 <h3>3.6 Oprávnění zařízení</h3>
 <ul>
 <li>Kamera: skenování QR kódu pro spárování (volitelné).</li>
@@ -204,7 +205,7 @@
 <tr><td>Synchronizovaná data a metadata včetně identifikátorů a jmen</td><td>Párovací služba a zařízení příjemce</td><td>Záznam páru vyprší po 365 dnech nečinnosti. Aktivita lhůtu obnoví. Kopie příjemce, zálohy a protokoly poskytovatelů se automaticky nemažou.</td></tr>
 <tr><td>Reklamní ID</td><td>Systémy Unity Ads</td><td>Dle zásad uchování Unity</td></tr>
 <tr><td>Data o pádech Sentry</td><td>Systémy Sentry</td><td>V současném tarifu Sentry pro Mote se události chyb uchovávají 30 dní; uchování ostatních dat závisí na nastavení</td></tr>
-<tr><td>Token nákupu IAP / potvrzení</td><td>Vaše zařízení + Apple / Google</td><td>Dokud neodinstalujete; Apple / Google uchovávají záznamy transakcí dle svých zásad</td></tr>
+<tr><td>Token nákupu IAP / potvrzení</td><td>Vaše zařízení + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Dokud neodinstalujete; Apple / Google uchovávají záznamy transakcí dle svých zásad; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Token relace JWT</td><td>Vaše zařízení (bezpečné úložiště)</td><td>Až 30 dní, lze obnovit během posledních 7 dní; odstraněno při odhlášení</td></tr>
 <tr><td>Propojení s poskytovatelem, interní záznam účtu, záznam oprávnění</td><td>Backend Mote (Cloudflare)</td><td>Dokud nepoužijete možnost Smazat účet nebo nepožádáte podporu o smazání</td></tr>
 <tr><td>Šifrovaná záloha v cloudu</td><td>Backend Mote (Cloudflare)</td><td>Dokud nesmažete účet, nepožádáte o smazání, nebo dokud ji nenahradí nová záloha</td></tr>

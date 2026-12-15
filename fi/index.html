@@ -109,6 +109,7 @@
 <li>ostosten palautus hakee uudelleen olemassa olevat oikeutesi Applelta / Googlelta.</li>
 </ul>
 <p>Saatavilla olevat tuotteet: vuosittainen tilaus, elinikäinen avaaminen, valinnainen tippi.</p>
+<p id="family-premium">Androidin perhe-Premium on valinnainen ja vaatii Mote-tilin sekä vahvistuksen kelvollisen ostoksen liittämiseksi. Paikallisen tarkistuksen lisäksi Mote lähettää tuotetunnuksen ja ostotunnisteen Cloudflare-palveluun Googlen tarkistusta varten. Palvelu tallentaa salatun tunnisteen, tiivisteen, tili- ja jäsentunnukset, ostotilan ja tarkistusajan käyttöoikeuksia ja väärinkäytösten estämistä varten. Ostotiedot säilyvät tilin poistamiseen, jäsenyys eroon tai perumiseen asti. Kutsutiivisteet vanhenevat 10 minuutissa ja poistetaan myöhemmän pyynnön yhteydessä. Applen Perhejako iOS:llä käyttää StoreKitiä lähettämättä kuittia tähän palveluun. Premium ei jaa merkintöjä tai varmuuskopioita. Tilin poistaminen ei peru kaupan tilausta.</p>
 <h3>3.6 Laitteen luvat</h3>
 <ul>
 <li>Kamera: skannaa QR-koodi laitteiden yhdistämiseksi (valinnainen).</li>
@@ -204,7 +205,7 @@
 <tr><td>Synkronoidut tiedot ja metatiedot, kuten tunnisteet ja nimet</td><td>Pariliitospalvelu ja vastaanottajan laite</td><td>Pariliitostietue vanhenee 365 päivän käyttämättömyyden jälkeen. Käyttö aloittaa ajan uudelleen. Vastaanottajan kopiot, varmuuskopiot ja palveluntarjoajien lokit eivät poistu automaattisesti.</td></tr>
 <tr><td>Mainostunnus</td><td>Unity Ads -järjestelmät</td><td>Unityn säilytyskäytännön mukaisesti</td></tr>
 <tr><td>Sentryn kaatumistiedot</td><td>Sentryn järjestelmät</td><td>Moten nykyisessä Sentry-paketissa virhetapahtumia säilytetään 30 päivää; muiden tietojen säilytys riippuu asetuksista</td></tr>
-<tr><td>IAP-ostotunnus / kuitti</td><td>Laitteesi + Apple / Google</td><td>Kunnes poistat asennuksen; Apple / Google säilyttävät tapahtumarekisterit omien käytäntöjensä mukaisesti</td></tr>
+<tr><td>IAP-ostotunnus / kuitti</td><td>Laitteesi + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Kunnes poistat asennuksen; Apple / Google säilyttävät tapahtumarekisterit omien käytäntöjensä mukaisesti; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Istunto-JWT</td><td>Laitteesi (suojattu tallennustila)</td><td>Enintään 30 päivää, uusittavissa viimeisten 7 päivän aikana; poistetaan uloskirjautuessa</td></tr>
 <tr><td>Palveluntarjoajan linkitys, sisäinen tilitietue, oikeustietue</td><td>Mote-taustajärjestelmä (Cloudflare)</td><td>Kunnes käytät Poista tili -toimintoa tai pyydät tukea poistamaan sen</td></tr>
 <tr><td>Salattu pilvivarmuuskopio</td><td>Mote-taustajärjestelmä (Cloudflare)</td><td>Kunnes poistat tilisi, pyydät poistoa tai uusi varmuuskopio korvaa sen</td></tr>

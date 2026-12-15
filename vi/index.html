@@ -109,6 +109,7 @@
 <li>khôi phục giao dịch mua lại lấy lại các quyền lợi hiện có của bạn từ Apple / Google.</li>
 </ul>
 <p>Các sản phẩm có sẵn: đăng ký hàng năm, mở khóa trọn đời, hộp tiền boa tùy chọn.</p>
+<p id="family-premium">Premium gia đình trên Android là tùy chọn, cần tài khoản Mote và xác nhận để liên kết giao dịch đủ điều kiện. Ngoài xác minh cục bộ, Mote gửi ID sản phẩm và mã thông báo mua hàng tới Cloudflare để Google xác minh. Dịch vụ lưu mã đã mã hóa, giá trị băm, ID tài khoản và thành viên, trạng thái mua và thời gian xác minh để cấp quyền và ngăn lạm dụng. Hồ sơ mua được giữ đến khi xóa tài khoản; tư cách thành viên đến khi rời hoặc bị thu hồi. Mã băm lời mời hết hạn sau 10 phút và được dọn trong yêu cầu tiếp theo. Chia sẻ trong gia đình Apple trên iOS dùng StoreKit, không gửi biên nhận tới dịch vụ này. Premium không chia sẻ mục ghi hay bản sao lưu. Xóa tài khoản không hủy đăng ký cửa hàng.</p>
 <h3>3.6 Quyền của thiết bị</h3>
 <ul>
 <li>Camera: quét mã QR để ghép nối thiết bị (tùy chọn).</li>
@@ -204,7 +205,7 @@
 <tr><td>Dữ liệu và siêu dữ liệu đã đồng bộ, gồm mã định danh và tên</td><td>Dịch vụ ghép đôi và thiết bị nhận</td><td>Bản ghi ghép đôi hết hạn sau 365 ngày không hoạt động. Hoạt động đặt lại thời hạn. Bản sao phía người nhận, bản sao lưu và nhật ký của nhà cung cấp không bị xóa tự động.</td></tr>
 <tr><td>ID quảng cáo</td><td>Hệ thống Unity Ads</td><td>Theo chính sách lưu trữ của Unity</td></tr>
 <tr><td>Dữ liệu sự cố Sentry</td><td>Hệ thống Sentry</td><td>Trong gói Sentry hiện tại của Mote, sự kiện lỗi được lưu trong 30 ngày; thời gian lưu dữ liệu khác phụ thuộc vào cấu hình</td></tr>
-<tr><td>Mã thông báo / biên nhận mua hàng IAP</td><td>Thiết bị của bạn + Apple / Google</td><td>Cho đến khi bạn gỡ cài đặt; Apple / Google giữ hồ sơ giao dịch theo chính sách riêng của họ</td></tr>
+<tr><td>Mã thông báo / biên nhận mua hàng IAP</td><td>Thiết bị của bạn + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Cho đến khi bạn gỡ cài đặt; Apple / Google giữ hồ sơ giao dịch theo chính sách riêng của họ; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>JWT phiên</td><td>Thiết bị của bạn (bộ nhớ an toàn)</td><td>Tối đa 30 ngày, có thể làm mới trong 7 ngày cuối cùng; bị xóa khi bạn đăng xuất</td></tr>
 <tr><td>Liên kết nhà cung cấp, bản ghi tài khoản nội bộ, bản ghi quyền lợi</td><td>Máy chủ Mote (Cloudflare)</td><td>Cho đến khi bạn sử dụng Xóa tài khoản hoặc yêu cầu bộ phận hỗ trợ xóa</td></tr>
 <tr><td>Bản sao lưu đám mây được mã hóa</td><td>Máy chủ Mote (Cloudflare)</td><td>Cho đến khi bạn xóa tài khoản, yêu cầu xóa, hoặc một bản sao lưu mới thay thế nó</td></tr>

@@ -109,6 +109,7 @@
 <li>aankopen herstellen haalt uw bestaande rechten opnieuw op bij Apple / Google.</li>
 </ul>
 <p>Beschikbare producten: jaarabonnement, levenslange ontgrendeling, optionele fooienpot.</p>
+<p id="family-premium">Familie-Premium op Android is optioneel en vereist een Mote-account en bevestiging om een geschikte aankoop te koppelen. Naast lokale controle verstuurt Mote product-ID en aankooptoken via Cloudflare voor verificatie bij Google. De dienst bewaart het versleutelde token, de hash, account- en lidmaatschaps-ID’s, aankoopstatus en controletijd voor toegang en misbruikpreventie. Aankoopgegevens blijven tot accountverwijdering; lidmaatschap tot vertrek of intrekking. Uitnodigingshashes verlopen na 10 minuten en worden bij een later verzoek opgeruimd. Apple Delen met gezin op iOS gebruikt StoreKit zonder aankoopbewijs naar deze dienst te sturen. Premium deelt geen notities of back-ups. Accountverwijdering beëindigt geen winkelabonnement.</p>
 <h3>3.6 Apparaatrechten</h3>
 <ul>
 <li>Camera: een QR-code scannen om apparaten te koppelen (optioneel).</li>
@@ -204,7 +205,7 @@
 <tr><td>Gesynchroniseerde gegevens en metadata, inclusief codes en namen</td><td>Koppeldienst en ontvangend apparaat</td><td>De koppelingsregistratie verloopt na 365 dagen zonder activiteit. Activiteit vernieuwt die termijn. Kopieën bij ontvangers, back-ups en logboeken van aanbieders worden niet automatisch verwijderd.</td></tr>
 <tr><td>Reclame-ID</td><td>Unity Ads systemen</td><td>Volgens het bewaarbeleid van Unity</td></tr>
 <tr><td>Sentry crashgegevens</td><td>Sentry systemen</td><td>In het huidige Sentry-abonnement van Mote worden foutgebeurtenissen 30 dagen bewaard; de bewaring van andere gegevens hangt af van de configuratie</td></tr>
-<tr><td>IAP aankooptoken / -bewijs</td><td>Uw apparaat + Apple / Google</td><td>Totdat u deïnstalleert; Apple / Google bewaren transactiegegevens volgens hun eigen beleid</td></tr>
+<tr><td>IAP aankooptoken / -bewijs</td><td>Uw apparaat + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Totdat u deïnstalleert; Apple / Google bewaren transactiegegevens volgens hun eigen beleid; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Sessie-JWT</td><td>Uw apparaat (beveiligde opslag)</td><td>Tot 30 dagen, vernieuwbaar tijdens de laatste 7 dagen; verwijderd bij uitloggen</td></tr>
 <tr><td>Koppeling met provider, intern accountrecord, rechtenrecord</td><td>Mote-backend (Cloudflare)</td><td>Totdat u Account verwijderen gebruikt of de klantenservice vraagt dit te verwijderen</td></tr>
 <tr><td>Versleutelde cloudback-up</td><td>Mote-backend (Cloudflare)</td><td>Totdat u uw account verwijdert, verwijdering aanvraagt, of een nieuwe back-up deze vervangt</td></tr>

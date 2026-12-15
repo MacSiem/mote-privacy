@@ -109,6 +109,7 @@
 <li>restabilirea achizițiilor re-extrage drepturile dvs. existente de la Apple / Google.</li>
 </ul>
 <p>Produse disponibile: abonament anual, deblocare pe viață, borcan de tips opțional.</p>
+<p id="family-premium">Premium pentru familie pe Android este opțional și necesită un cont Mote și confirmare pentru asocierea unei achiziții eligibile. Pe lângă verificarea locală, Mote trimite ID-ul produsului și tokenul achiziției către Cloudflare pentru verificare la Google. Serviciul păstrează tokenul criptat, hash-ul, ID-urile contului și apartenenței, starea achiziției și ora verificării pentru acces și prevenirea abuzurilor. Datele achiziției rămân până la ștergerea contului; apartenența până la ieșire sau revocare. Hash-urile invitațiilor expiră după 10 minute și sunt curățate la o solicitare ulterioară. Partajarea familială Apple pe iOS folosește StoreKit fără a trimite chitanța acestui serviciu. Premium nu partajează înregistrări sau copii de siguranță. Ștergerea contului nu anulează abonamentul magazinului.</p>
 <h3>3.6 Permisiuni ale dispozitivului</h3>
 <ul>
 <li>Cameră: scanarea unui cod QR pentru asocierea dispozitivelor (opțional).</li>
@@ -204,7 +205,7 @@
 <tr><td>Date sincronizate și metadate, inclusiv identificatori și nume</td><td>Serviciul de asociere și dispozitivul destinatarului</td><td>Înregistrarea perechii expiră după 365 de zile de inactivitate. Activitatea reînnoiește perioada. Copiile destinatarului, copiile de rezervă și jurnalele furnizorilor nu se șterg automat.</td></tr>
 <tr><td>Advertising ID</td><td>Sisteme Unity Ads</td><td>Conform politicii de păstrare a Unity</td></tr>
 <tr><td>Date de blocare Sentry</td><td>Sisteme Sentry</td><td>În planul Sentry actual al Mote, evenimentele de eroare sunt păstrate timp de 30 de zile; păstrarea altor date depinde de configurare</td></tr>
-<tr><td>Token / chitanță de achiziție IAP</td><td>Dispozitivul dvs. + Apple / Google</td><td>Până la dezinstalare; Apple / Google păstrează înregistrările tranzacțiilor conform propriilor politici</td></tr>
+<tr><td>Token / chitanță de achiziție IAP</td><td>Dispozitivul dvs. + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Până la dezinstalare; Apple / Google păstrează înregistrările tranzacțiilor conform propriilor politici; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>JWT de sesiune</td><td>Dispozitivul dvs. (stocare securizată)</td><td>Până la 30 de zile, se poate reînnoi în ultimele 7 zile; eliminat la deconectare</td></tr>
 <tr><td>Legătura cu furnizorul, înregistrarea internă a contului, înregistrarea dreptului</td><td>Backend Mote (Cloudflare)</td><td>Până când utilizați Șterge contul sau solicitați asistenței să îl șteargă</td></tr>
 <tr><td>Copie de rezervă criptată din cloud</td><td>Backend Mote (Cloudflare)</td><td>Până când vă ștergeți contul, solicitați ștergerea sau o nouă copie de rezervă o înlocuiește</td></tr>

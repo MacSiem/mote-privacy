@@ -115,6 +115,7 @@
 <li>przywracanie zakupów ponownie pobiera Twoje uprawnienia z Apple / Google.</li>
 </ul>
 <p>Dostępne produkty: subskrypcja roczna, jednorazowe odblokowanie Lifetime, opcjonalny tip jar.</p>
+<p id="family-premium">Rodzina Premium na Androidzie jest opcjonalna i wymaga konta Mote oraz potwierdzenia przed powiązaniem kwalifikującego się zakupu. W odróżnieniu od lokalnej weryfikacji Mote wysyła identyfikator produktu i token zakupu do usługi Cloudflare w celu sprawdzenia w Google. Usługa przechowuje zaszyfrowany token, jego skrót, identyfikatory kont i członkostwa, stan zakupu i czas weryfikacji, aby zapewnić dostęp i zapobiegać nadużyciom. Rekordy zakupu pozostają do usunięcia konta; członkostwo jest usuwane po wyjściu lub cofnięciu. Skróty zaproszeń tracą ważność po 10 minutach i są sprzątane przy kolejnym żądaniu. Chmura rodzinna Apple na iOS korzysta ze StoreKit; Mote nie wysyła jej paragonu do tej usługi rodzinnej. Premium nie udostępnia wpisów ani kopii zapasowych. Usunięcie konta Mote nie anuluje subskrypcji sklepowej.</p>
 <h3>3.6 Uprawnienia urządzenia</h3>
 <ul>
 <li>Aparat: skanowanie kodu QR w celu sparowania urządzeń (opcjonalnie).</li>
@@ -212,7 +213,7 @@
 <tr><td>ID pary, identyfikatory uczestników i nazwy wyświetlane</td><td>Oba urządzenia + przekaźnik</td><td>Rekord aktywnej pary wygasa po 365 dniach bez aktywności; aktywność odnawia termin. Samo usunięcie danych lokalnych nie gwarantuje usunięcia kopii na serwerze ani u partnera.</td></tr>
 <tr><td>Identyfikator reklamowy</td><td>Systemy Unity Ads</td><td>Zgodnie z polityką retencji Unity</td></tr>
 <tr><td>Dane awarii Sentry</td><td>Systemy Sentry</td><td>W obecnym planie Sentry Mote zdarzenia błędów są przechowywane przez 30 dni; okres przechowywania innych danych zależy od konfiguracji</td></tr>
-<tr><td>Token zakupu / paragon IAP</td><td>Twoje urządzenie + Apple / Google</td><td>Do odinstalowania; Apple / Google przechowują rekordy transakcji wg własnych polityk</td></tr>
+<tr><td>Token zakupu / paragon IAP</td><td>Twoje urządzenie + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Do odinstalowania; Apple / Google przechowują rekordy transakcji wg własnych polityk; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Token sesji JWT</td><td>Twoje urządzenie (bezpieczny magazyn)</td><td>Do 30 dni, odświeżalny w ciągu ostatnich 7 dni; usuwany przy wylogowaniu</td></tr>
 <tr><td>Powiązanie z dostawcą logowania, wewnętrzny rekord konta, zapis uprawnienia</td><td>Backend Mote (Cloudflare)</td><td>Do momentu użycia opcji Usuń konto lub zgłoszenia usunięcia do wsparcia</td></tr>
 <tr><td>Szyfrowana kopia w chmurze</td><td>Backend Mote (Cloudflare)</td><td>Do momentu usunięcia konta, zgłoszenia usunięcia albo zastąpienia nową kopią</td></tr>

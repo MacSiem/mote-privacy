@@ -109,6 +109,7 @@
 <li>satın alımları geri yükleme, mevcut yetkilendirmelerinizi Apple / Google'dan yeniden getirir.</li>
 </ul>
 <p>Mevcut ürünler: yıllık abonelik, yaşam boyu kilit açma, isteğe bağlı bağış kutusu.</p>
+<p id="family-premium">Android aile Premium isteğe bağlıdır; uygun satın alımı bağlamak için Mote hesabı ve onay gerekir. Yerel doğrulamaya ek olarak Mote, ürün kimliğini ve satın alma jetonunu Google doğrulaması için Cloudflare hizmetine gönderir. Hizmet erişim sağlamak ve kötüye kullanımı önlemek için şifreli jeton, özet, hesap ve üyelik kimlikleri, satın alma durumu ve doğrulama zamanını saklar. Satın alma kayıtları hesap silinene, üyelik ayrılma veya iptale kadar tutulur. Davet özetleri 10 dakika sonra geçersiz olur ve sonraki bir istekte temizlenir. iOS’ta Apple Aile Paylaşımı, bu hizmete makbuz göndermeden StoreKit kullanır. Premium kayıtları veya yedekleri paylaşmaz. Hesabı silmek mağaza aboneliğini iptal etmez.</p>
 <h3>3.6 Cihaz izinleri</h3>
 <ul>
 <li>Kamera: cihazları eşleştirmek için QR kodunu tarama (isteğe bağlı).</li>
@@ -204,7 +205,7 @@
 <tr><td>Tanımlayıcılar ve adlar dâhil, eşitlenen veriler ve üst veriler</td><td>Eşleştirme hizmeti ve alıcının cihazı</td><td>Eşleştirme kaydı 365 gün boyunca işlem yapılmadığında sona erer. Yeni işlem süreyi yeniler. Alıcı kopyaları, yedekler ve sağlayıcı günlükleri otomatik silinmez.</td></tr>
 <tr><td>Reklam Kimliği</td><td>Unity Ads sistemleri</td><td>Unity'ın saklama politikasına göre</td></tr>
 <tr><td>Sentry çökme verileri</td><td>Sentry sistemleri</td><td>Mote’un mevcut Sentry planında hata olayları 30 gün saklanır; diğer verilerin saklanması yapılandırmaya bağlıdır</td></tr>
-<tr><td>Uygulama İçi Satın Alma jetonu / makbuzu</td><td>Cihazınız + Apple / Google</td><td>Siz kaldırana kadar; Apple / Google, işlem kayıtlarını kendi politikalarına göre tutar</td></tr>
+<tr><td>Uygulama İçi Satın Alma jetonu / makbuzu</td><td>Cihazınız + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Siz kaldırana kadar; Apple / Google, işlem kayıtlarını kendi politikalarına göre tutar; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Oturum JWT'si</td><td>Cihazınız (güvenli depolama)</td><td>En fazla 30 gün, son 7 gün içinde yenilenebilir; oturumu kapattığınızda kaldırılır</td></tr>
 <tr><td>Sağlayıcı bağlantısı, dahili hesap kaydı, yetkilendirme kaydı</td><td>Mote arka ucu (Cloudflare)</td><td>Siz Hesabı sil'i kullanana veya destekten silmelerini isteyene kadar</td></tr>
 <tr><td>Şifreli bulut yedeği</td><td>Mote arka ucu (Cloudflare)</td><td>Hesabınızı silene, silme talep edene veya yeni bir yedek onun yerini alana kadar</td></tr>

@@ -109,6 +109,7 @@
 <li>gendan køb henter dine eksisterende rettigheder igen fra Apple / Google.</li>
 </ul>
 <p>Tilgængelige produkter: årsabonnement, livstidsoplåsning, valgfri drikkepenge.</p>
+<p id="family-premium">Familie-Premium på Android er valgfrit og kræver en Mote-konto og bekræftelse for at tilknytte et gyldigt køb. Ud over lokal kontrol sender Mote produkt-ID og købstoken til Cloudflare til kontrol hos Google. Tjenesten gemmer krypteret token, hash, konto- og medlems-ID’er, købsstatus og kontroltid for adgang og forebyggelse af misbrug. Købsdata gemmes indtil kontosletning; medlemskab indtil udmeldelse eller tilbagekaldelse. Invitationshash udløber efter 10 minutter og ryddes ved en senere anmodning. Apples Familiedeling på iOS bruger StoreKit uden at sende kvitteringen til denne tjeneste. Premium deler ikke indlæg eller sikkerhedskopier. Kontosletning opsiger ikke butikabonnementet.</p>
 <h3>3.6 Enhedstilladelser</h3>
 <ul>
 <li>Kamera: scan QR-koden til parring (valgfrit).</li>
@@ -204,7 +205,7 @@
 <tr><td>Synkroniserede data og metadata, herunder id'er og navne</td><td>Parringstjenesten og modtagerens enhed</td><td>Parringsposten udløber efter 365 dages inaktivitet. Aktivitet fornyer fristen. Modtagerens kopier, sikkerhedskopier og udbyderlogfiler slettes ikke automatisk.</td></tr>
 <tr><td>Annonce-ID</td><td>Unity Ads-systemer</td><td>I henhold til Unitys opbevaringspolitik</td></tr>
 <tr><td>Sentry nedbrudsdata</td><td>Sentry-systemer</td><td>I Motes nuværende Sentry-plan opbevares fejlhændelser i 30 dage; opbevaring af andre data afhænger af indstillingerne</td></tr>
-<tr><td>IAP-købstoken / kvittering</td><td>Din enhed + Apple / Google</td><td>Indtil du afinstallerer; Apple / Google opbevarer transaktionsoptegnelser i henhold til deres egne politikker</td></tr>
+<tr><td>IAP-købstoken / kvittering</td><td>Din enhed + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Indtil du afinstallerer; Apple / Google opbevarer transaktionsoptegnelser i henhold til deres egne politikker; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Sessions-JWT</td><td>Din enhed (sikker lagring)</td><td>Op til 30 dage, kan fornyes i løbet af de sidste 7 dage; fjernes når du logger ud</td></tr>
 <tr><td>Udbyderforbindelse, intern kontopost, rettighedspost</td><td>Mote-backend (Cloudflare)</td><td>Indtil du bruger Slet konto eller beder support om at slette den</td></tr>
 <tr><td>Krypteret cloud-backup</td><td>Mote-backend (Cloudflare)</td><td>Indtil du sletter din konto, anmoder om sletning, eller en ny backup erstatter den</td></tr>

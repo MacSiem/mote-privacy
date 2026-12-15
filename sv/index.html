@@ -110,6 +110,7 @@
 <li>återställ köp hämtar dina befintliga behörigheter från Apple / Google igen.</li>
 </ul>
 <p>Tillgängliga produkter: årsabonnemang, livstidsupplåsning, valfri dricksburk.</p>
+<p id="family-premium">Familje-Premium på Android är valfritt och kräver ett Mote-konto och bekräftelse för att koppla ett berättigat köp. Utöver lokal kontroll skickar Mote produkt-ID och köptoken till Cloudflare för kontroll hos Google. Tjänsten lagrar krypterad token, hash, konto- och medlems-ID, köpstatus och kontrolltid för åtkomst och skydd mot missbruk. Köpdata sparas tills kontot raderas; medlemskap tills utträde eller återkallelse. Inbjudningshashar förfaller efter 10 minuter och rensas vid en senare begäran. Apples Familjedelning på iOS använder StoreKit utan att skicka kvittot till tjänsten. Premium delar inga inlägg eller säkerhetskopior. Kontoradering avslutar inte butikens abonnemang.</p>
 <h3>3.6 Enhetsbehörigheter</h3>
 <ul>
 <li>Kamera: skanna en QR-kod för att parkoppla enheter (valfritt).</li>
@@ -205,7 +206,7 @@
 <tr><td>Synkroniserade data och metadata, inklusive identifierare och namn</td><td>Parkopplingstjänsten och mottagarens enhet</td><td>Parkopplingsposten upphör efter 365 dagars inaktivitet. Aktivitet förnyar tiden. Mottagarnas kopior, säkerhetskopior och leverantörernas loggar raderas inte automatiskt.</td></tr>
 <tr><td>Annonserings-ID</td><td>Unity Ads-system</td><td>Enligt Unitys lagringspolicy</td></tr>
 <tr><td>Sentry kraschdata</td><td>Sentry-system</td><td>I Motes nuvarande Sentry-plan lagras felhändelser i 30 dagar; lagring av andra uppgifter beror på inställningarna</td></tr>
-<tr><td>IAP-köptoken / kvitto</td><td>Din enhet + Apple / Google</td><td>Tills du avinstallerar; Apple / Google behåller transaktionshistorik enligt sina egna policyer</td></tr>
+<tr><td>IAP-köptoken / kvitto</td><td>Din enhet + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Tills du avinstallerar; Apple / Google behåller transaktionshistorik enligt sina egna policyer; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Sessions-JWT</td><td>Din enhet (säker lagring)</td><td>Upp till 30 dagar, förnybar under de sista 7 dagarna; tas bort när du loggar ut</td></tr>
 <tr><td>Leverantörskoppling, intern kontopost, behörighetspost</td><td>Mote-backend (Cloudflare)</td><td>Tills du använder Radera konto eller ber supporten att radera den</td></tr>
 <tr><td>Krypterad molnsäkerhetskopiering</td><td>Mote-backend (Cloudflare)</td><td>Tills du raderar ditt konto, begär radering, eller en ny säkerhetskopia ersätter den</td></tr>

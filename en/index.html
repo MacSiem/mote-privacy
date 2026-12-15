@@ -115,6 +115,7 @@
 <li>restore purchases re-fetches your existing entitlements from Apple / Google.</li>
 </ul>
 <p>Available products: annual subscription, lifetime unlock, optional tip jar.</p>
+<p id="family-premium">Android family Premium is optional and requires a Mote account and confirmation before linking an eligible purchase. Unlike local purchase validation, Mote sends the product ID and purchase token to its Cloudflare service for verification with Google. The service stores an encrypted token, token hash, account and membership IDs, purchase status and verification time to provide access and prevent misuse. Purchase records remain until account deletion; membership records are removed on leaving or revocation. Invitation hashes expire after 10 minutes and are cleaned up on a subsequent request. Apple Family Sharing on iOS uses StoreKit; Mote does not send its receipt to this family service. Sharing Premium does not share entries or backups. Deleting a Mote account does not cancel a store subscription.</p>
 <h3>3.6 Device permissions</h3>
 <ul>
 <li>Camera: scan a QR code to pair devices (optional).</li>
@@ -211,7 +212,7 @@
 <tr><td>Pair ID, participant identifiers and display names</td><td>Both devices + relay</td><td>An active pair record expires after 365 days without activity; activity renews that period. Deleting local app data alone does not guarantee deletion of server or partner copies.</td></tr>
 <tr><td>Advertising ID</td><td>Unity Ads systems</td><td>Per Unity's retention policy</td></tr>
 <tr><td>Sentry crash data</td><td>Sentry systems</td><td>In Mote’s current Sentry plan, error events are retained for 30 days; retention of other data depends on the configuration</td></tr>
-<tr><td>IAP purchase token / receipt</td><td>Your device + Apple / Google</td><td>Until you uninstall; Apple / Google keep transaction records per their own policies</td></tr>
+<tr><td>IAP purchase token / receipt</td><td>Your device + Apple / Google; <a href="#family-premium">Android / Cloudflare (§3.5)</a></td><td>Until you uninstall; Apple / Google keep transaction records per their own policies; <a href="#family-premium">Android (§3.5)</a></td></tr>
 <tr><td>Session JWT</td><td>Your device (secure storage)</td><td>Up to 30 days, refreshable during the final 7 days; removed when you sign out</td></tr>
 <tr><td>Provider link, internal account record, entitlement record</td><td>Mote backend (Cloudflare)</td><td>Until you use Delete account or ask support to delete it</td></tr>
 <tr><td>Encrypted cloud backup</td><td>Mote backend (Cloudflare)</td><td>Until you delete your account, request deletion, or a new backup replaces it</td></tr>
